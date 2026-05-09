@@ -1,0 +1,73 @@
+package com.astroweather.data.local
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.preferencesDataStore
+import com.astroweather.widget.AstroWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+private val Context.widgetDataStore: DataStore<Preferences> by preferencesDataStore(name = "widget_data")
+
+object WidgetDataKeys {
+    val CLOUD_PCT = intPreferencesKey("widget_cloud_pct")
+    val SEEING_INDEX = intPreferencesKey("widget_seeing_index")
+    val ASTRO_START = stringPreferencesKey("widget_astro_start")
+    val ASTRO_END = stringPreferencesKey("widget_astro_end")
+    val VERDICT = stringPreferencesKey("widget_verdict")
+    val LAST_UPDATE = stringPreferencesKey("widget_last_update")
+}
+
+data class WidgetData(
+    val cloudPct: Int = 0,
+    val seeingIndex: Int = 0,
+    val astroStart: String = "--:--",
+    val astroEnd: String = "--:--",
+    val verdict: String = "–",
+    val lastUpdate: String = "--:--"
+)
+
+class WidgetDataStore(private val context: Context) {
+
+    val data: Flow<WidgetData> = context.widgetDataStore.data.map { prefs ->
+        WidgetData(
+            cloudPct = prefs[WidgetDataKeys.CLOUD_PCT] ?: 0,
+            seeingIndex = prefs[WidgetDataKeys.SEEING_INDEX] ?: 0,
+            astroStart = prefs[WidgetDataKeys.ASTRO_START] ?: "--:--",
+            astroEnd = prefs[WidgetDataKeys.ASTRO_END] ?: "--:--",
+            verdict = prefs[WidgetDataKeys.VERDICT] ?: "–",
+            lastUpdate = prefs[WidgetDataKeys.LAST_UPDATE] ?: "--:--"
+        )
+    }
+
+    suspend fun read(): WidgetData = data.first()
+
+    suspend fun write(
+        cloudPct: Int,
+        seeingIndex: Int,
+        astroStart: String,
+        astroEnd: String,
+        verdict: String,
+        lastUpdate: String
+    ) {
+        context.widgetDataStore.edit { prefs ->
+            prefs[WidgetDataKeys.CLOUD_PCT] = cloudPct
+            prefs[WidgetDataKeys.SEEING_INDEX] = seeingIndex
+            prefs[WidgetDataKeys.ASTRO_START] = astroStart
+            prefs[WidgetDataKeys.ASTRO_END] = astroEnd
+            prefs[WidgetDataKeys.VERDICT] = verdict
+            prefs[WidgetDataKeys.LAST_UPDATE] = lastUpdate
+        }
+        // Trigger widget refresh
+        try {
+            val manager = GlanceAppWidgetManager(context)
+            val ids = manager.getGlanceIds(AstroWidget::class.java)
+            ids.forEach { id -> AstroWidget().update(context, id) }
+        } catch (_: Exception) {
+            // No widgets placed — ignore
+        }
+    }
+}

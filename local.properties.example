@@ -1,0 +1,8 @@
+# Meteoblue (get from https://www.meteoblue.com/en/weather-api)
+METEOBLUE_API_KEY=your_meteoblue_api_key_here
+
+# StormGlass (get from https://stormglass.io/)
+STORMGLASS_API_KEY=your_stormglass_api_key_here
+
+# DeepSeek (get from https://platform.deepseek.com/)
+DEEPSEEK_API_KEY=your_deepseek_api_key_here

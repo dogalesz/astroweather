@@ -1,0 +1,29 @@
+package com.astroweather.ui.pointer.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Text
+import com.astroweather.ui.theme.*
+
+@Composable
+fun InterferenceBanner(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(AccentRed.copy(alpha = 0.15f))
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "⚠ magnetic interference detected — readings may be inaccurate",
+            style = MonoData.copy(fontSize = 11.sp, color = AccentRed)
+        )
+    }
+}

@@ -1,0 +1,111 @@
+package com.astroweather.ui.tonight.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Text
+import com.astroweather.data.model.PlannedObject
+import com.astroweather.data.model.Priority
+import com.astroweather.ui.theme.*
+
+@Composable
+fun ObjectPlanRow(
+    obj: PlannedObject,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val priorityColor = when (obj.priority) {
+        Priority.HIGH -> AccentGreen
+        Priority.MEDIUM -> AccentAmber
+        Priority.LOW -> TextMuted
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() },
+                onClick = onClick
+            )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 14.dp)
+        ) {
+            // Row 1: priority dot + name + best time
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(priorityColor)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = obj.name,
+                        style = BodySmall.copy(
+                            fontSize = 15.sp,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+                            color = TextPrimary
+                        )
+                    )
+                }
+                Text(
+                    text = obj.bestTime,
+                    style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            // Row 2: type · reason
+            Row(modifier = Modifier.padding(start = 18.dp)) {
+                Text(
+                    text = "${obj.type.uppercase().replace("_", " ")} · ${obj.reason}",
+                    style = SectionLabel.copy(fontSize = 11.sp, color = TextMuted, letterSpacing = 0.5.sp),
+                    maxLines = 1
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Altitude bar
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 18.dp)
+                    .height(4.dp)
+                    .background(BarBackground)
+            ) {
+                val fraction = (obj.peakAltitudeDeg / 90.0).toFloat().coerceIn(0f, 1f)
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(fraction)
+                        .background(priorityColor)
+                )
+            }
+        }
+
+        // Bottom border
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(0.5.dp)
+                .background(DividerSubtle)
+        )
+    }
+}
