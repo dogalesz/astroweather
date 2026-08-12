@@ -16,6 +16,7 @@ object NotificationSettingsKeys {
     val ISS_PASSES = booleanPreferencesKey("iss_passes")
     val EVENTS_SHOWERS = booleanPreferencesKey("events_showers")
     val NEW_MOON_REMINDER = booleanPreferencesKey("new_moon_reminder")
+    val FIELD_MODE = booleanPreferencesKey("field_mode")
 }
 
 data class NotificationSettings(
@@ -23,7 +24,8 @@ data class NotificationSettings(
     val goodSeeingAlerts: Boolean = true,
     val issPasses: Boolean = true,
     val eventsShowers: Boolean = true,
-    val newMoonReminder: Boolean = true
+    val newMoonReminder: Boolean = true,
+    val fieldModeEnabled: Boolean = false
 )
 
 class NotificationSettingsStore(private val context: Context) {
@@ -34,7 +36,8 @@ class NotificationSettingsStore(private val context: Context) {
             goodSeeingAlerts = prefs[NotificationSettingsKeys.GOOD_SEEING_ALERTS] ?: true,
             issPasses = prefs[NotificationSettingsKeys.ISS_PASSES] ?: true,
             eventsShowers = prefs[NotificationSettingsKeys.EVENTS_SHOWERS] ?: true,
-            newMoonReminder = prefs[NotificationSettingsKeys.NEW_MOON_REMINDER] ?: true
+            newMoonReminder = prefs[NotificationSettingsKeys.NEW_MOON_REMINDER] ?: true,
+            fieldModeEnabled = prefs[NotificationSettingsKeys.FIELD_MODE] ?: false
         )
     }
 

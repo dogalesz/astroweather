@@ -14,6 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,17 +62,26 @@ fun SearchBar(
                         keyboardActions = KeyboardActions(onDone = { onSearch(query) }),
                         modifier = Modifier
                             .fillMaxWidth()
+                            .semantics { contentDescription = "Search astronomical objects" }
                             .onFocusChanged { state -> onFocusChanged?.invoke(state.isFocused) }
                     )
                 }
                 if (query.isNotEmpty()) {
-                    Text(
-                        text = "×",
-                        style = MonoData.copy(fontSize = 13.sp, color = TextMuted),
+                    Box(
                         modifier = Modifier
-                            .clickable { onClear() }
-                            .padding(start = 8.dp)
-                    )
+                            .size(48.dp)
+                            .semantics {
+                                role = Role.Button
+                                contentDescription = "Clear search"
+                            }
+                            .clickable { onClear() },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "×",
+                            style = MonoData.copy(fontSize = 18.sp, color = TextSecondary)
+                        )
+                    }
                 }
             }
         }

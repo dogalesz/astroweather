@@ -2,12 +2,14 @@ package com.astroweather.ui.tonight.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -30,11 +32,11 @@ fun ObjectPlanRow(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
-                indication = null,
-                interactionSource = remember { MutableInteractionSource() },
-                onClick = onClick
-            )
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                contentDescription = "${obj.name}, ${obj.priority.name.lowercase()} priority, best at ${obj.bestTime}, peak altitude ${obj.peakAltitudeDeg.toInt()} degrees. ${obj.reason}"
+            }
+            .clickable(onClick = onClick)
     ) {
         Column(
             modifier = Modifier

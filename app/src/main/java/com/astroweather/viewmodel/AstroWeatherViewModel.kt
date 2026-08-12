@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.astroweather.BuildConfig
 import com.astroweather.data.api.*
 import com.astroweather.data.local.NetworkMonitor
+import com.astroweather.data.local.ObservingSiteCalibrationStore
 import com.astroweather.data.model.AstroForecast
 import com.astroweather.domain.ForecastProcessor
 import com.google.android.gms.location.LocationServices
@@ -43,6 +44,7 @@ class AstroWeatherViewModel(application: Application) : AndroidViewModel(applica
     val uiState: StateFlow<AstroWeatherUiState> = _uiState.asStateFlow()
 
     private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(application)
+    private val siteCalibrationStore = ObservingSiteCalibrationStore(application)
 
     private val moshi = Moshi.Builder()
         .addLast(KotlinJsonAdapterFactory())
@@ -130,7 +132,7 @@ class AstroWeatherViewModel(application: Application) : AndroidViewModel(applica
                 val meteoblueResponse = meteoblueDeferred.await()
                 val stormGlassResponse = stormGlassDeferred.await()
 
-                val forecast = ForecastProcessor.process(
+                val rawForecast = ForecastProcessor.process(
                     openMeteo = openMeteoResponse,
                     meteoblueSeeing = meteoblueResponse?.data1h,
                     stormGlass = stormGlassResponse,
@@ -138,6 +140,55 @@ class AstroWeatherViewModel(application: Application) : AndroidViewModel(applica
                     latitude = lat,
                     longitude = lon
                 )
+                val correction = siteCalibrationStore.correctionFor(lat, lon)
+                val forecast = if (correction.sampleCount == 0) {
+                    rawForecast
+                } else {
+                    val correctedSeeing = correction.correctedSeeingScore(rawForecast.seeingScore)
+                    val correctedTonightHours = rawForecast.tonightHours.map { hour ->
+                        hour.copy(cloudPercent = correction.correctedCloudPercent(hour.cloudPercent))
+                    }
+                    val correctedNightCloud = correctedTonightHours
+                        .takeIf { it.isNotEmpty() }
+                        ?.map { it.cloudPercent }
+                        ?.average()
+                        ?: correction.correctedCloudPercent(rawForecast.currentCloudPercent).toDouble()
+                    val correctedVerdict = when {
+                        correctedNightCloud <= 15 -> "Clear"
+                        correctedNightCloud <= 40 -> "Fair"
+                        correctedNightCloud <= 70 -> "Cloudy"
+                        else -> "Socked in"
+                    }
+                    rawForecast.copy(
+                        siteCalibrationSamples = correction.sampleCount,
+                        siteCloudCorrectionPercent = correction.cloudOffsetPercent,
+                        siteSeeingCorrection = correction.seeingOffset,
+                        currentCloudPercent = correction.correctedCloudPercent(rawForecast.currentCloudPercent),
+                        seeingScore = correctedSeeing,
+                        seeingLabel = ForecastProcessor.seeingScoreLabel(correctedSeeing),
+                        tonightVerdict = correctedVerdict,
+                        tonightHours = correctedTonightHours,
+                        bestObservingWindow = rawForecast.bestObservingWindow?.let { window ->
+                            val correctedWindowSeeing = correction.correctedSeeingScore(window.seeingScore)
+                            val correctedWindowCloud = correction.correctedCloudPercent(window.averageCloudPercent)
+                            val correctedScore = (
+                                window.score - correction.cloudOffsetPercent * 0.48 +
+                                    correction.seeingOffset * 3.4
+                                ).toInt().coerceIn(0, 100)
+                            window.copy(
+                                averageCloudPercent = correctedWindowCloud,
+                                seeingScore = correctedWindowSeeing,
+                                score = correctedScore,
+                                label = when {
+                                    correctedScore >= 80 -> "excellent"
+                                    correctedScore >= 65 -> "good"
+                                    correctedScore >= 55 -> "mixed"
+                                    else -> "poor"
+                                }
+                            )
+                        }
+                    )
+                }
 
                 _uiState.value = AstroWeatherUiState(
                     forecast = forecast,

@@ -1,20 +1,22 @@
 package com.astroweather.ui.navigation
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.astroweather.R
 import com.astroweather.ui.theme.*
 
 enum class AppTab { WEATHER, OBJECTS, TONIGHT }
@@ -24,62 +26,60 @@ fun BottomNav(
     selectedTab: AppTab,
     onTabSelected: (AppTab) -> Unit
 ) {
-    Column {
-        // Top border
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(0.5.dp)
-                .background(Divider)
+    NavigationBar(
+        containerColor = BackgroundSurface,
+        contentColor = TextPrimary,
+        tonalElevation = 0.dp
+    ) {
+        NavItem(
+            label = stringResource(R.string.nav_weather),
+            isSelected = selectedTab == AppTab.WEATHER,
+            onClick = { onTabSelected(AppTab.WEATHER) },
+            drawIcon = { color -> drawWeatherIcon(color) }
         )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .background(BackgroundPrimary),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            NavItem(
-                isSelected = selectedTab == AppTab.WEATHER,
-                onClick = { onTabSelected(AppTab.WEATHER) },
-                drawIcon = { color -> drawWeatherIcon(color) }
-            )
-            NavItem(
-                isSelected = selectedTab == AppTab.OBJECTS,
-                onClick = { onTabSelected(AppTab.OBJECTS) },
-                drawIcon = { color -> drawObjectsIcon(color) }
-            )
-            NavItem(
-                isSelected = selectedTab == AppTab.TONIGHT,
-                onClick = { onTabSelected(AppTab.TONIGHT) },
-                drawIcon = { color -> drawTonightIcon(color) }
-            )
-        }
+        NavItem(
+            label = stringResource(R.string.nav_objects),
+            isSelected = selectedTab == AppTab.OBJECTS,
+            onClick = { onTabSelected(AppTab.OBJECTS) },
+            drawIcon = { color -> drawObjectsIcon(color) }
+        )
+        NavItem(
+            label = stringResource(R.string.nav_tonight),
+            isSelected = selectedTab == AppTab.TONIGHT,
+            onClick = { onTabSelected(AppTab.TONIGHT) },
+            drawIcon = { color -> drawTonightIcon(color) }
+        )
     }
 }
 
 @Composable
-private fun NavItem(
+private fun RowScope.NavItem(
+    label: String,
     isSelected: Boolean,
     onClick: () -> Unit,
     drawIcon: DrawScope.(Color) -> Unit
 ) {
-    val color = if (isSelected) TextPrimary else Color(0xFF444444)
-    Box(
-        modifier = Modifier
-            .size(56.dp)
-            .clickable(
-                indication = null,
-                interactionSource = remember { MutableInteractionSource() },
-                onClick = onClick
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Canvas(modifier = Modifier.size(20.dp)) {
-            drawIcon(color)
-        }
-    }
+    val color = if (isSelected) TextPrimary else TextMuted
+    NavigationBarItem(
+        selected = isSelected,
+        onClick = onClick,
+        icon = {
+            Canvas(modifier = Modifier.size(20.dp)) {
+                drawIcon(color)
+            }
+        },
+        label = {
+            Text(text = label)
+        },
+        alwaysShowLabel = true,
+        colors = NavigationBarItemDefaults.colors(
+            selectedIconColor = TextPrimary,
+            selectedTextColor = TextPrimary,
+            indicatorColor = BackgroundCard,
+            unselectedIconColor = TextMuted,
+            unselectedTextColor = TextMuted
+        )
+    )
 }
 
 // Three horizontal lines, stacked, 16dp wide, 2dp gaps

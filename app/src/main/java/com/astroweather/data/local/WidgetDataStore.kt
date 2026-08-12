@@ -19,6 +19,11 @@ object WidgetDataKeys {
     val ASTRO_END = stringPreferencesKey("widget_astro_end")
     val VERDICT = stringPreferencesKey("widget_verdict")
     val LAST_UPDATE = stringPreferencesKey("widget_last_update")
+    val BEST_WINDOW_START = stringPreferencesKey("widget_best_window_start")
+    val BEST_WINDOW_END = stringPreferencesKey("widget_best_window_end")
+    val BEST_WINDOW_SCORE = intPreferencesKey("widget_best_window_score")
+    val CONFIDENCE_SCORE = intPreferencesKey("widget_confidence_score")
+    val CONFIDENCE_LABEL = stringPreferencesKey("widget_confidence_label")
 }
 
 data class WidgetData(
@@ -27,7 +32,12 @@ data class WidgetData(
     val astroStart: String = "--:--",
     val astroEnd: String = "--:--",
     val verdict: String = "–",
-    val lastUpdate: String = "--:--"
+    val lastUpdate: String = "--:--",
+    val bestWindowStart: String = "--:--",
+    val bestWindowEnd: String = "--:--",
+    val bestWindowScore: Int = 0,
+    val confidenceScore: Int = 0,
+    val confidenceLabel: String = "unavailable"
 )
 
 class WidgetDataStore(private val context: Context) {
@@ -39,7 +49,12 @@ class WidgetDataStore(private val context: Context) {
             astroStart = prefs[WidgetDataKeys.ASTRO_START] ?: "--:--",
             astroEnd = prefs[WidgetDataKeys.ASTRO_END] ?: "--:--",
             verdict = prefs[WidgetDataKeys.VERDICT] ?: "–",
-            lastUpdate = prefs[WidgetDataKeys.LAST_UPDATE] ?: "--:--"
+            lastUpdate = prefs[WidgetDataKeys.LAST_UPDATE] ?: "--:--",
+            bestWindowStart = prefs[WidgetDataKeys.BEST_WINDOW_START] ?: "--:--",
+            bestWindowEnd = prefs[WidgetDataKeys.BEST_WINDOW_END] ?: "--:--",
+            bestWindowScore = prefs[WidgetDataKeys.BEST_WINDOW_SCORE] ?: 0,
+            confidenceScore = prefs[WidgetDataKeys.CONFIDENCE_SCORE] ?: 0,
+            confidenceLabel = prefs[WidgetDataKeys.CONFIDENCE_LABEL] ?: "unavailable"
         )
     }
 
@@ -51,7 +66,12 @@ class WidgetDataStore(private val context: Context) {
         astroStart: String,
         astroEnd: String,
         verdict: String,
-        lastUpdate: String
+        lastUpdate: String,
+        bestWindowStart: String = "--:--",
+        bestWindowEnd: String = "--:--",
+        bestWindowScore: Int = 0,
+        confidenceScore: Int = 0,
+        confidenceLabel: String = "unavailable"
     ) {
         context.widgetDataStore.edit { prefs ->
             prefs[WidgetDataKeys.CLOUD_PCT] = cloudPct
@@ -60,6 +80,11 @@ class WidgetDataStore(private val context: Context) {
             prefs[WidgetDataKeys.ASTRO_END] = astroEnd
             prefs[WidgetDataKeys.VERDICT] = verdict
             prefs[WidgetDataKeys.LAST_UPDATE] = lastUpdate
+            prefs[WidgetDataKeys.BEST_WINDOW_START] = bestWindowStart
+            prefs[WidgetDataKeys.BEST_WINDOW_END] = bestWindowEnd
+            prefs[WidgetDataKeys.BEST_WINDOW_SCORE] = bestWindowScore.coerceIn(0, 100)
+            prefs[WidgetDataKeys.CONFIDENCE_SCORE] = confidenceScore.coerceIn(0, 100)
+            prefs[WidgetDataKeys.CONFIDENCE_LABEL] = confidenceLabel
         }
         // Trigger widget refresh
         try {
