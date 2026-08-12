@@ -19,6 +19,7 @@ import com.google.android.gms.tasks.CancellationTokenSource
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.tasks.await
 import okhttp3.OkHttpClient
@@ -33,6 +34,7 @@ data class SuggestionItem(
     val isSimbadFallback: Boolean = false
 )
 
+@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 class ObjectTrackerViewModel(application: Application) : AndroidViewModel(application) {
 
     val query = MutableStateFlow("")
@@ -58,67 +60,107 @@ class ObjectTrackerViewModel(application: Application) : AndroidViewModel(applic
         .create(SimbadApi::class.java)
 
     private var tickerJob: Job? = null
-    private var lastQuery: String = ""
+
+    private data class SearchRequest(val value: String, val immediate: Boolean)
+
+    private data class CompletedSearch(
+        val query: String,
+        val result: SearchResult,
+        val latitude: Double,
+        val longitude: Double
+    )
+
+    private val searchRequests = MutableSharedFlow<SearchRequest>(
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    ).apply {
+        tryEmit(SearchRequest(value = "", immediate = true))
+    }
 
     init {
         recentSearches = recentsDataStore.recentSearches
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-        // Suggestions — local only, no debounce
+        // Suggestions are entirely local and stay responsive while a remote search
+        // is being debounced or cancelled.
         viewModelScope.launch {
             query
-                .filter { it.trim().length >= 1 }
-                .collect { q -> updateSuggestions(q) }
+                .map { it.trim() }
+                .distinctUntilChanged()
+                .collect(::updateSuggestions)
         }
 
-        // Actual search — debounced, hits Simbad if needed
+        // A single latest-wins search pipeline. Keeping short queries in the flow is
+        // deliberate: clearing/backspacing must also cancel an in-flight request.
         viewModelScope.launch {
-            query
-                .debounce(400L)
-                .filter { it.trim().length >= 2 }
-                .distinctUntilChanged()
-                .collect { q -> search(q) }
+            searchRequests
+                .map { request -> request.copy(value = request.value.trim()) }
+                .debounce { request ->
+                    if (request.immediate || request.value.length < MIN_SEARCH_LENGTH) {
+                        0L
+                    } else {
+                        SEARCH_DEBOUNCE_MS
+                    }
+                }
+                .mapLatest { request ->
+                    tickerJob?.cancel()
+
+                    if (request.value.length < MIN_SEARCH_LENGTH) {
+                        _result.value = null
+                        null
+                    } else {
+                        _result.value = SearchResult.Loading
+                        performSearch(request.value)
+                    }
+                }
+                .collect { completed ->
+                    if (completed == null) return@collect
+
+                    _result.value = completed.result
+                    if (completed.result.isResolvedObject()) {
+                        recentsDataStore.addRecent(completed.query)
+                        startPositionTicker(completed.latitude, completed.longitude)
+                    }
+                }
         }
     }
 
     fun search(queryText: String) {
-        query.value = queryText
-        if (queryText.length >= 2) {
-            viewModelScope.launch { performSearch(queryText) }
-        }
+        // Re-submitting unchanged text (for example, the keyboard Search action)
+        // is an explicit retry and should not wait for another edit.
+        submitSearch(queryText, immediate = query.value == queryText)
     }
 
     fun clearQuery() {
-        query.value = ""
+        submitSearch("", immediate = true)
         _result.value = null
         suggestions.value = emptyList()
         tickerJob?.cancel()
     }
 
     fun selectRecent(name: String) {
-        query.value = name
+        submitSearch(name, immediate = true)
         suggestions.value = emptyList()
-        viewModelScope.launch { performSearch(name) }
     }
 
     fun setInitialQuery(name: String) {
-        query.value = name
+        submitSearch(name, immediate = true)
         suggestions.value = emptyList()
-        viewModelScope.launch { performSearch(name) }
     }
 
     fun selectSuggestion(item: SuggestionItem) {
         suggestions.value = emptyList()
-        if (item.isSimbadFallback) {
-            viewModelScope.launch { search(item.displayName) }
-        } else {
-            query.value = item.displayName
-            viewModelScope.launch { search(item.displayName) }
-        }
+        submitSearch(item.displayName, immediate = true)
     }
 
     fun clearSuggestions() {
         suggestions.value = emptyList()
+    }
+
+    private fun submitSearch(value: String, immediate: Boolean) {
+        query.value = value
+        searchRequests.tryEmit(SearchRequest(value, immediate))
     }
 
     private fun updateSuggestions(q: String) {
@@ -177,24 +219,24 @@ class ObjectTrackerViewModel(application: Application) : AndroidViewModel(applic
         suggestions.value = results.take(6) // max 5 real + 1 simbad row
     }
 
-    private suspend fun performSearch(q: String) {
-        _result.value = SearchResult.Loading
-        lastQuery = q
-
-        try {
+    private suspend fun performSearch(q: String): CompletedSearch {
+        return try {
             val (lat, lon) = getLocation()
             val useCase = ObjectSearchUseCase(catalogueRepository, simbadApi, lat, lon)
             val searchResult = useCase.search(q)
-            _result.value = searchResult
-
-            if (searchResult !is SearchResult.NotFound && searchResult !is SearchResult.Loading) {
-                recentsDataStore.addRecent(q)
-                startPositionTicker(lat, lon)
-            }
-        } catch (e: Exception) {
-            _result.value = SearchResult.NotFound
+            currentCoroutineContext().ensureActive()
+            CompletedSearch(q, searchResult, lat, lon)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // SearchResult currently has no error variant, so keep the existing UI
+            // contract. Crucially, cancellation is not converted into "not found".
+            CompletedSearch(q, SearchResult.NotFound, 0.0, 0.0)
         }
     }
+
+    private fun SearchResult.isResolvedObject(): Boolean =
+        this !is SearchResult.NotFound && this !is SearchResult.Loading
 
     private fun startPositionTicker(lat: Double, lon: Double) {
         tickerJob?.cancel()
@@ -245,10 +287,15 @@ class ObjectTrackerViewModel(application: Application) : AndroidViewModel(applic
         if (!hasPermission) throw SecurityException("location permission not granted")
 
         val cancellationToken = CancellationTokenSource()
-        val location = fusedLocationClient.getCurrentLocation(
-            Priority.PRIORITY_BALANCED_POWER_ACCURACY,
-            cancellationToken.token
-        ).await()
+        val location = try {
+            fusedLocationClient.getCurrentLocation(
+                Priority.PRIORITY_BALANCED_POWER_ACCURACY,
+                cancellationToken.token
+            ).await()
+        } finally {
+            // Cancels the Play Services request too when mapLatest cancels this search.
+            cancellationToken.cancel()
+        }
 
         if (location != null) return location.latitude to location.longitude
 
@@ -261,5 +308,10 @@ class ObjectTrackerViewModel(application: Application) : AndroidViewModel(applic
     override fun onCleared() {
         super.onCleared()
         tickerJob?.cancel()
+    }
+
+    private companion object {
+        const val MIN_SEARCH_LENGTH = 2
+        const val SEARCH_DEBOUNCE_MS = 400L
     }
 }

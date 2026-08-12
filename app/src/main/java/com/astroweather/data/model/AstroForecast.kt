@@ -24,6 +24,11 @@ data class AstroForecast(
     val cloudLow: Int = 0,
     val astroDarkStart: String = "",
     val astroDarkEnd: String = "",
+    val bestObservingWindow: BestObservingWindow? = null,
+    val forecastConfidence: ForecastConfidence = ForecastConfidence(),
+    val siteCalibrationSamples: Int = 0,
+    val siteCloudCorrectionPercent: Double = 0.0,
+    val siteSeeingCorrection: Double = 0.0,
     val tonightHours: List<HourlyDataPoint> = emptyList(),
     val fiveDayOutlook: List<DayOutlook> = emptyList(),
     val lastUpdated: String = ""

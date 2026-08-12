@@ -10,21 +10,29 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import com.astroweather.data.model.SearchResult
+import com.astroweather.data.model.PointerTarget
 import com.astroweather.ui.objects.components.*
 import com.astroweather.ui.theme.*
 import com.astroweather.viewmodel.ObjectTrackerViewModel
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 
 @Composable
 fun ObjectTrackerScreen(
     viewModel: ObjectTrackerViewModel,
-    onPointTelescope: ((az: Double, alt: Double) -> Unit)? = null
+    astroDarkStart: String? = null,
+    astroDarkEnd: String? = null,
+    onPointTelescope: ((PointerTarget) -> Unit)? = null
 ) {
     val query by viewModel.query.collectAsState()
     val result by viewModel.result.collectAsState()
@@ -40,7 +48,7 @@ fun ObjectTrackerScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 390.dp)
+                .widthIn(max = 600.dp)
                 .align(Alignment.TopCenter),
             contentPadding = PaddingValues(top = 8.dp, bottom = 80.dp)
         ) {
@@ -118,12 +126,8 @@ fun ObjectTrackerScreen(
                     item { HorizontalDivider() }
 
                     if (info != null) {
-                        // Default astro dark times as fallback
-                        val astroDusk = LocalDateTime.now()
-                            .withHour(21).withMinute(0).withSecond(0)
-                        val astroDawn = LocalDateTime.now()
-                            .plusDays(1).withHour(4).withMinute(30).withSecond(0)
                         item {
+                            val (astroDusk, astroDawn) = observingWindow(astroDarkStart, astroDarkEnd)
                             TonightWindow(
                                 info = info,
                                 astroDuskLocal = astroDusk,
@@ -139,14 +143,12 @@ fun ObjectTrackerScreen(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(horizontal = 20.dp, vertical = 12.dp)
-                                            .height(48.dp)
+                                            .heightIn(min = 52.dp)
                                             .background(BackgroundCard)
                                             .border(0.5.dp, AccentAmber)
-                                            .clickable(
-                                                indication = null,
-                                                interactionSource = remember { MutableInteractionSource() }
-                                            ) {
-                                                onPointTelescope(info.azimuthDeg, info.altitudeDeg)
+                                            .semantics { role = Role.Button }
+                                            .clickable {
+                                                onPointTelescope(pointerTargetFor(res, info.azimuthDeg, info.altitudeDeg))
                                             },
                                         contentAlignment = Alignment.Center
                                     ) {
@@ -180,7 +182,7 @@ fun ObjectTrackerScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .widthIn(max = 390.dp)
+                    .widthIn(max = 600.dp)
                     .align(Alignment.TopCenter)
                     .padding(top = 57.dp) // 8dp top padding + 48dp search bar + 0.5dp divider
                     .zIndex(1f)
@@ -209,6 +211,47 @@ fun ObjectTrackerScreen(
             }
         }
     }
+}
+
+private fun observingWindow(start: String?, end: String?): Pair<LocalDateTime, LocalDateTime> {
+    val now = LocalDateTime.now()
+    val startTime = runCatching { LocalTime.parse(start) }.getOrDefault(LocalTime.of(21, 0))
+    val endTime = runCatching { LocalTime.parse(end) }.getOrDefault(LocalTime.of(4, 30))
+    val observingDate = if (now.hour < 12) LocalDate.now().minusDays(1) else LocalDate.now()
+    val dusk = observingDate.atTime(startTime)
+    val dawnDate = if (endTime.isAfter(startTime)) observingDate else observingDate.plusDays(1)
+    return dusk to dawnDate.atTime(endTime)
+}
+
+private fun pointerTargetFor(
+    result: SearchResult,
+    azimuthDeg: Double,
+    altitudeDeg: Double
+): PointerTarget = when (result) {
+    is SearchResult.SolarSystemObject -> PointerTarget(
+        initialAzimuthDeg = azimuthDeg,
+        initialAltitudeDeg = altitudeDeg,
+        solarBody = result.body
+    )
+    is SearchResult.StarObject -> PointerTarget(
+        initialAzimuthDeg = azimuthDeg,
+        initialAltitudeDeg = altitudeDeg,
+        raHours = result.catalogue.ra,
+        declinationDeg = result.catalogue.dec
+    )
+    is SearchResult.DsoObject -> PointerTarget(
+        initialAzimuthDeg = azimuthDeg,
+        initialAltitudeDeg = altitudeDeg,
+        raHours = result.catalogue.ra / 15.0,
+        declinationDeg = result.catalogue.dec
+    )
+    is SearchResult.SimbadObject -> PointerTarget(
+        initialAzimuthDeg = azimuthDeg,
+        initialAltitudeDeg = altitudeDeg,
+        raHours = result.result.ra / 15.0,
+        declinationDeg = result.result.dec
+    )
+    else -> PointerTarget(azimuthDeg, altitudeDeg)
 }
 
 @Composable

@@ -12,6 +12,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -81,28 +85,40 @@ fun SkyPointerScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = "← back",
-                    style = MonoData.copy(fontSize = 12.sp, color = AccentAmber),
-                    modifier = Modifier.clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() },
-                        onClick = onBack
+                Box(
+                    modifier = Modifier.clickable(onClick = onBack)
+                        .heightIn(min = 48.dp)
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = "Back"
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "← back",
+                        style = MonoData.copy(fontSize = 13.sp, color = AccentAmber)
                     )
-                )
+                }
                 Text(
                     text = "sky pointer",
                     style = SectionLabel.copy(letterSpacing = 1.5.sp)
                 )
-                Text(
-                    text = if (isMuted) "unmute" else "mute",
-                    style = MonoData.copy(fontSize = 12.sp, color = TextSecondary),
-                    modifier = Modifier.clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() },
-                        onClick = { viewModel.toggleMute() }
+                Box(
+                    modifier = Modifier.clickable { viewModel.toggleMute() }
+                        .heightIn(min = 48.dp)
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = if (isMuted) "Unmute sky pointer" else "Mute sky pointer"
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (isMuted) "unmute" else "mute",
+                        style = MonoData.copy(fontSize = 13.sp, color = TextSecondary)
                     )
-                )
+                }
             }
 
             // Interference banner
@@ -167,10 +183,8 @@ fun SkyPointerScreen(
                     .height(48.dp)
                     .background(BackgroundCard)
                     .border(0.5.dp, if (isCalibrated) AccentGreen else Divider)
-                    .clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() }
-                    ) { showCalibration = true },
+                    .semantics { role = Role.Button }
+                    .clickable { showCalibration = true },
                 contentAlignment = Alignment.Center
             ) {
                 Text(

@@ -1,15 +1,14 @@
 package com.astroweather.domain
 
-import java.time.LocalDate
+import io.github.cosinekitty.astronomy.Body
+import io.github.cosinekitty.astronomy.Direction
+import io.github.cosinekitty.astronomy.Observer
+import io.github.cosinekitty.astronomy.Time
+import io.github.cosinekitty.astronomy.searchAltitude
+import java.time.Instant
 import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import kotlin.math.acos
-import kotlin.math.asin
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.tan
 
 object TwilightCalculator {
 
@@ -27,66 +26,83 @@ object TwilightCalculator {
         longitude: Double,
         sunset: LocalDateTime,
         sunrise: LocalDateTime
+    ): TwilightTimes = calculate(
+        latitude = latitude,
+        longitude = longitude,
+        sunset = sunset,
+        sunrise = sunrise,
+        zoneId = ZoneId.systemDefault()
+    )
+
+    /**
+     * Calculates twilight using Astronomy Engine's topocentric solar altitude search.
+     *
+     * The forecast timestamps are local wall-clock times. Converting them through
+     * [zoneId] before the UTC astronomy calculation prevents the time-zone shift and
+     * longitude cancellation that affected the old approximation. The overload
+     * without [zoneId] is appropriate for the app's current-location workflow; this
+     * overload also supports deterministic tests and future manual locations.
+     */
+    fun calculate(
+        latitude: Double,
+        longitude: Double,
+        sunset: LocalDateTime,
+        sunrise: LocalDateTime,
+        zoneId: ZoneId
     ): TwilightTimes {
-        val date = sunset.toLocalDate()
-        val dayOfYear = date.dayOfYear
-        val lat = Math.toRadians(latitude)
+        require(latitude.isFinite() && latitude in -90.0..90.0) {
+            "latitude must be between -90 and 90 degrees"
+        }
+        require(longitude.isFinite() && longitude in -180.0..180.0) {
+            "longitude must be between -180 and 180 degrees"
+        }
 
-        val civilDusk = computeTwilightTime(dayOfYear, lat, longitude, 96.0, evening = true, date)
-        val nauticalDusk = computeTwilightTime(dayOfYear, lat, longitude, 102.0, evening = true, date)
-        val astronomicalDusk = computeTwilightTime(dayOfYear, lat, longitude, 108.0, evening = true, date)
+        val observer = Observer(latitude, longitude, 0.0)
+        val sunsetTime = sunset.toAstronomyTime(zoneId)
+        val sunriseTime = sunrise.toAstronomyTime(zoneId)
 
-        val nextDate = date.plusDays(1)
-        val nextDayOfYear = nextDate.dayOfYear
-        val astronomicalDawn = computeTwilightTime(nextDayOfYear, lat, longitude, 108.0, evening = false, nextDate)
-        val nauticalDawn = computeTwilightTime(nextDayOfYear, lat, longitude, 102.0, evening = false, nextDate)
-        val civilDawn = computeTwilightTime(nextDayOfYear, lat, longitude, 96.0, evening = false, nextDate)
+        fun dusk(altitude: Double): LocalDateTime? = searchAltitude(
+            body = Body.Sun,
+            observer = observer,
+            direction = Direction.Set,
+            startTime = sunsetTime,
+            limitDays = 1.0,
+            altitude = altitude
+        )?.toLocalDateTime(zoneId)
+
+        // Search backwards from sunrise to select that morning's dawn rather than
+        // the following morning. Astronomy Engine accepts a negative search window.
+        fun dawn(altitude: Double): LocalDateTime? = searchAltitude(
+            body = Body.Sun,
+            observer = observer,
+            direction = Direction.Rise,
+            startTime = sunriseTime,
+            limitDays = -1.0,
+            altitude = altitude
+        )?.toLocalDateTime(zoneId)
 
         return TwilightTimes(
-            civilDusk = civilDusk ?: sunset.plusMinutes(30),
-            nauticalDusk = nauticalDusk ?: sunset.plusMinutes(60),
-            astronomicalDusk = astronomicalDusk ?: sunset.plusMinutes(90),
-            astronomicalDawn = astronomicalDawn ?: sunrise.minusMinutes(90),
-            nauticalDawn = nauticalDawn ?: sunrise.minusMinutes(60),
-            civilDawn = civilDawn ?: sunrise.minusMinutes(30)
+            civilDusk = dusk(CIVIL_ALTITUDE) ?: sunset.plusMinutes(30),
+            nauticalDusk = dusk(NAUTICAL_ALTITUDE) ?: sunset.plusMinutes(60),
+            astronomicalDusk = dusk(ASTRONOMICAL_ALTITUDE) ?: sunset.plusMinutes(90),
+            astronomicalDawn = dawn(ASTRONOMICAL_ALTITUDE) ?: sunrise.minusMinutes(90),
+            nauticalDawn = dawn(NAUTICAL_ALTITUDE) ?: sunrise.minusMinutes(60),
+            civilDawn = dawn(CIVIL_ALTITUDE) ?: sunrise.minusMinutes(30)
         )
     }
 
-    private fun computeTwilightTime(
-        dayOfYear: Int,
-        latRad: Double,
-        longitude: Double,
-        zenith: Double,
-        evening: Boolean,
-        date: LocalDate
-    ): LocalDateTime? {
-        val zenithRad = Math.toRadians(zenith)
+    fun formatTime(dateTime: LocalDateTime): String =
+        dateTime.format(DateTimeFormatter.ofPattern("HH:mm"))
 
-        // Approximate sun declination
-        val declination = Math.toRadians(-23.44 * cos(Math.toRadians(360.0 / 365.0 * (dayOfYear + 10))))
+    private fun LocalDateTime.toAstronomyTime(zoneId: ZoneId): Time =
+        Time.fromMillisecondsSince1970(atZone(zoneId).toInstant().toEpochMilli())
 
-        val cosHourAngle = (cos(zenithRad) - sin(latRad) * sin(declination)) / (cos(latRad) * cos(declination))
+    private fun Time.toLocalDateTime(zoneId: ZoneId): LocalDateTime =
+        Instant.ofEpochMilli(toMillisecondsSince1970())
+            .atZone(zoneId)
+            .toLocalDateTime()
 
-        if (cosHourAngle < -1.0 || cosHourAngle > 1.0) return null
-
-        val hourAngle = Math.toDegrees(acos(cosHourAngle))
-        val solarNoonLst = 12.0 - longitude / 15.0
-
-        val timeHours = if (evening) {
-            solarNoonLst + hourAngle / 15.0
-        } else {
-            solarNoonLst - hourAngle / 15.0
-        }
-
-        val utcHours = timeHours + longitude / 15.0
-        val normalizedHours = ((utcHours % 24.0) + 24.0) % 24.0
-        val hour = normalizedHours.toInt()
-        val minute = ((normalizedHours - hour) * 60).toInt()
-
-        return LocalDateTime.of(date, LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59)))
-    }
-
-    fun formatTime(dateTime: LocalDateTime): String {
-        return dateTime.format(DateTimeFormatter.ofPattern("HH:mm"))
-    }
+    private const val CIVIL_ALTITUDE = -6.0
+    private const val NAUTICAL_ALTITUDE = -12.0
+    private const val ASTRONOMICAL_ALTITUDE = -18.0
 }

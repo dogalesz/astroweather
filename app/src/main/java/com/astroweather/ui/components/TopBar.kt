@@ -1,82 +1,151 @@
 package com.astroweather.ui.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
+import com.astroweather.R
 import com.astroweather.data.model.AstroForecast
 import com.astroweather.ui.settings.SettingsBottomSheet
-import com.astroweather.ui.theme.*
+import com.astroweather.ui.theme.LabelUppercase
+import com.astroweather.ui.theme.MonoData
+import com.astroweather.ui.theme.TextMuted
+import com.astroweather.ui.theme.TextPrimary
+import com.astroweather.ui.theme.TitleLarge
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
-fun TopBar(forecast: AstroForecast) {
+fun TopBar(
+    forecast: AstroForecast,
+    onRefresh: (() -> Unit)? = null,
+    onOpenSiteCalibration: (() -> Unit)? = null
+) {
     val now = LocalDateTime.now()
-    val dateStr = now.format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")).lowercase()
-    val timeStr = now.format(DateTimeFormatter.ofPattern("HH:mm"))
-    val coordStr = String.format("%.4f, %.4f", forecast.latitude, forecast.longitude)
+    val dateStr = now.format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy", Locale.getDefault()))
+    val timeStr = now.format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
+    val coordStr = String.format(Locale.getDefault(), "%.4f, %.4f", forecast.latitude, forecast.longitude)
     var showSettings by remember { mutableStateOf(false) }
 
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Top
+            .padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 12.dp)
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Top
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 3.dp, end = 8.dp)
+            ) {
+                Text(
+                    text = forecast.locationName.ifBlank { stringResource(R.string.app_name) },
+                    style = TitleLarge,
+                    color = TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = stringResource(R.string.coordinates, coordStr),
+                    style = MonoData.copy(color = TextMuted),
+                    maxLines = 1
+                )
+                Text(
+                    text = "$dateStr · $timeStr",
+                    style = LabelUppercase
+                )
+            }
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onRefresh != null) {
+                    val refreshDescription = stringResource(R.string.action_refresh)
+                    IconButton(
+                        onClick = onRefresh,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .semantics { contentDescription = refreshDescription }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = null,
+                            tint = TextMuted,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                }
+
+                val settingsDescription = stringResource(R.string.action_settings)
+                IconButton(
+                    onClick = { showSettings = true },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = settingsDescription }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = null,
+                        tint = TextMuted,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(end = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
-                text = forecast.locationName.uppercase(),
+                text = stringResource(R.string.astro_dark).uppercase(Locale.getDefault()),
                 style = LabelUppercase
             )
             Text(
-                text = coordStr,
-                style = MonoData.copy(fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp), color = TextMuted)
-            )
-            Text(
-                text = "$dateStr · $timeStr",
-                style = LabelUppercase.copy(color = TextVeryMuted)
-            )
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "ASTRO DARK",
-                    style = LabelUppercase
-                )
-                Icon(
-                    imageVector = Icons.Default.Settings,
-                    contentDescription = "settings",
-                    tint = TextMuted,
-                    modifier = Modifier
-                        .padding(start = 8.dp)
-                        .size(11.dp)
-                        .clickable { showSettings = true }
-                )
-            }
-            Text(
-                text = "${forecast.astroDarkStart} – ${forecast.astroDarkEnd}",
-                style = MonoData.copy(fontSize = androidx.compose.ui.unit.TextUnit(12f, androidx.compose.ui.unit.TextUnitType.Sp)),
-                textAlign = TextAlign.End
+                text = stringResource(
+                    R.string.astro_dark_range,
+                    forecast.astroDarkStart,
+                    forecast.astroDarkEnd
+                ),
+                style = MonoData
             )
         }
     }
 
     if (showSettings) {
-        SettingsBottomSheet(onDismiss = { showSettings = false })
+        SettingsBottomSheet(
+            onDismiss = { showSettings = false },
+            onOpenSiteCalibration = onOpenSiteCalibration
+        )
     }
 }

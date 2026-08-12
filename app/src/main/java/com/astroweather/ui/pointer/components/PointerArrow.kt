@@ -11,6 +11,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.astroweather.ui.theme.AccentAmber
 import com.astroweather.ui.theme.AccentGreen
@@ -39,7 +42,22 @@ fun PointerArrow(
 
     val angleDeg = Math.toDegrees(atan2(azError, altError)).toFloat()
 
-    Canvas(modifier = modifier.size(280.dp)) {
+    val spokenDirection = when {
+        totalError < 2.0 -> "Target acquired"
+        kotlin.math.abs(azError) > kotlin.math.abs(altError) && azError > 0 -> "Move right"
+        kotlin.math.abs(azError) > kotlin.math.abs(altError) -> "Move left"
+        altError > 0 -> "Move up"
+        else -> "Move down"
+    }
+
+    Canvas(
+        modifier = modifier
+            .size(280.dp)
+            .semantics {
+                contentDescription = "Telescope pointing guide"
+                stateDescription = "$spokenDirection, ${totalError.toInt()} degrees away"
+            }
+    ) {
         val center = Offset(size.width / 2f, size.height / 2f)
         val radius = size.minDimension / 2f - 20f
 

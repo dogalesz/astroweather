@@ -5,6 +5,7 @@ import com.astroweather.data.api.StormGlassResponse
 import com.astroweather.data.model.*
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -20,7 +21,9 @@ object ForecastProcessor {
         latitude: Double,
         longitude: Double
     ): AstroForecast {
-        val now = LocalDateTime.now()
+        val forecastZone = runCatching { ZoneId.of(openMeteo.timezone) }
+            .getOrElse { ZoneId.systemDefault() }
+        val now = LocalDateTime.now(forecastZone)
         val currentHourIndex = findCurrentHourIndex(openMeteo.hourly.time, now)
 
         // Current values
@@ -47,7 +50,13 @@ object ForecastProcessor {
             openMeteo.daily.sunrise.getOrElse(1) { now.plusDays(1).toString() }
         )
 
-        val twilight = TwilightCalculator.calculate(latitude, longitude, todaySunset, tomorrowSunrise)
+        val twilight = TwilightCalculator.calculate(
+            latitude = latitude,
+            longitude = longitude,
+            sunset = todaySunset,
+            sunrise = tomorrowSunrise,
+            zoneId = forecastZone
+        )
         val astroDarkStart = TwilightCalculator.formatTime(twilight.astronomicalDusk)
         val astroDarkEnd = TwilightCalculator.formatTime(twilight.astronomicalDawn)
 
@@ -76,6 +85,18 @@ object ForecastProcessor {
 
         // 5-day outlook
         val fiveDayOutlook = computeFiveDayOutlook(openMeteo, now)
+
+        val bestObservingWindow = ForecastInsightCalculator.bestObservingWindow(
+            openMeteo = openMeteo,
+            seeing = meteoblueSeeing,
+            twilight = twilight,
+            moonPercent = moonPercent
+        )
+        val forecastConfidence = ForecastInsightCalculator.forecastConfidence(
+            openMeteo = openMeteo,
+            hasMeteoblueSeeing = meteoblueSeeing != null,
+            hasStormGlassAstronomy = stormGlass != null
+        )
 
         // Last updated
         val lastUpdated = now.format(DateTimeFormatter.ofPattern("HH:mm"))
@@ -108,6 +129,8 @@ object ForecastProcessor {
             cloudLow = darkCloudLow,
             astroDarkStart = astroDarkStart,
             astroDarkEnd = astroDarkEnd,
+            bestObservingWindow = bestObservingWindow,
+            forecastConfidence = forecastConfidence,
             tonightHours = tonightHours,
             fiveDayOutlook = fiveDayOutlook,
             lastUpdated = lastUpdated

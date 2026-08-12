@@ -2,4 +2,76 @@
 <resources>
     <string name="app_name">AstroWeather</string>
     <string name="widget_description">Tonight\'s astronomy conditions at a glance</string>
+
+    <string name="nav_weather">Weather</string>
+    <string name="nav_objects">Objects</string>
+    <string name="nav_tonight">Tonight</string>
+
+    <string name="action_settings">Open settings</string>
+    <string name="action_refresh">Refresh forecast</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_plan_tonight">Plan tonight</string>
+    <string name="action_alert_me">Alert me</string>
+    <string name="action_expand">Expand %1$s</string>
+    <string name="action_collapse">Collapse %1$s</string>
+
+    <string name="astro_dark">Astronomical darkness</string>
+    <string name="astro_dark_range">%1$s – %2$s</string>
+    <string name="coordinates">Coordinates %1$s</string>
+    <string name="tonights_verdict">Tonight\'s outlook</string>
+    <string name="best_observing_window">Best observing window</string>
+    <string name="best_window_value">%1$s–%2$s</string>
+    <string name="best_window_single">Around %1$s</string>
+    <string name="best_window_unavailable">Not enough hourly data yet</string>
+    <string name="average_cloud_cover">%1$d%% average cloud cover</string>
+    <string name="seeing_score">Seeing %1$d out of 5, %2$s</string>
+
+    <string name="conditions">Conditions</string>
+    <string name="condition_cloud">Cloud</string>
+    <string name="condition_seeing">Seeing</string>
+    <string name="condition_moon">Moon</string>
+    <string name="condition_wind">Wind</string>
+    <string name="condition_percent">%1$d%%</string>
+    <string name="condition_seeing_value">%1$d/5</string>
+    <string name="condition_wind_value">%1$d km/h</string>
+    <string name="cloud_clear">Clear</string>
+    <string name="cloud_partly_cloudy">Partly cloudy</string>
+    <string name="cloud_cloudy">Cloudy</string>
+    <string name="wind_calm">Calm</string>
+    <string name="wind_moderate">Moderate</string>
+    <string name="wind_windy">Windy</string>
+
+    <string name="hourly_cloud_cover">Hourly cloud cover</string>
+    <string name="hourly_chart_summary">Cloud cover from %1$s to %2$s</string>
+    <string name="hourly_cloud_value">%1$s, %2$d percent cloud cover</string>
+    <string name="current_hour">Current</string>
+
+    <string name="cloud_layers">Cloud layers</string>
+    <string name="cloud_layers_period">Tonight · %1$s–%2$s</string>
+    <string name="cloud_high">High · cirrus</string>
+    <string name="cloud_mid">Mid · alto</string>
+    <string name="cloud_low">Low · cumulus</string>
+    <string name="cloud_layer_value">%1$s, %2$d percent</string>
+
+    <string name="five_day_outlook">5-day outlook</string>
+    <string name="day_outlook_value">%1$s, %2$s, %3$d percent cloud cover, high %4$d degrees</string>
+    <string name="observing_good">Good</string>
+    <string name="observing_mixed">Mixed</string>
+    <string name="observing_poor">Poor</string>
+    <string name="outlook_best_night">%1$s looks best · %2$d%% cloud</string>
+
+    <string name="forecast_updated">Updated %1$s</string>
+    <string name="forecast_confidence">Forecast confidence: %1$s</string>
+    <string name="forecast_confidence_score">Confidence: %1$s · %2$d/100</string>
+    <string name="confidence_high">high</string>
+    <string name="confidence_medium">medium</string>
+    <string name="confidence_limited">limited</string>
+    <string name="forecast_sources">Open-Meteo · Meteoblue · StormGlass</string>
+    <string name="cached_forecast_warning">Showing the last forecast. Refresh failed: %1$s</string>
+
+    <string name="loading_forecast">Acquiring your forecast…</string>
+    <string name="loading_forecast_detail">Checking darkness, clouds, seeing and wind</string>
+    <string name="forecast_unavailable">Forecast unavailable</string>
+    <string name="forecast_empty">No forecast yet</string>
+    <string name="forecast_empty_detail">Refresh when you have a connection and location access.</string>
 </resources>

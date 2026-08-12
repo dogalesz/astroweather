@@ -9,7 +9,8 @@ import retrofit2.http.Query
 @JsonClass(generateAdapter = false)
 data class OpenMeteoResponse(
     val hourly: HourlyForecast = HourlyForecast(),
-    val daily: DailyForecast = DailyForecast()
+    val daily: DailyForecast = DailyForecast(),
+    val timezone: String = ""
 )
 
 interface OpenMeteoApi {

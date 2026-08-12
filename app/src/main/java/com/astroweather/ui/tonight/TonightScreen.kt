@@ -10,6 +10,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -26,7 +29,9 @@ import java.util.Locale
 @Composable
 fun TonightScreen(
     viewModel: TonightViewModel,
-    onObjectTap: (String) -> Unit
+    onObjectTap: (String) -> Unit,
+    onOpenJournal: () -> Unit = {},
+    onRequestLocationPermission: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
     val profile by viewModel.telescopeProfile.collectAsState()
@@ -49,7 +54,7 @@ fun TonightScreen(
             contentPadding = PaddingValues(bottom = 80.dp)
         ) {
             // Section 1 — Top bar
-            item { TopBar() }
+            item { TopBar(onOpenJournal = onOpenJournal) }
 
             // Section 2 — Divider
             item { ScreenDivider() }
@@ -71,7 +76,7 @@ fun TonightScreen(
                     item {
                         Spacer(modifier = Modifier.height(16.dp))
                         PlanButton(
-                            hasTelescopeProfile = true,
+                            hasTelescopeProfile = profile != null,
                             onClick = { viewModel.plan() }
                         )
                     }
@@ -79,16 +84,30 @@ fun TonightScreen(
 
                 is PlannerState.NoLocationPermission -> {
                     item {
-                        Box(
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 64.dp),
-                            contentAlignment = Alignment.Center
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
                                 text = "location required",
                                 style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
                             )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Box(
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .semantics { role = Role.Button }
+                                    .clickable(onClick = onRequestLocationPermission)
+                                    .padding(horizontal = 20.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "allow location",
+                                    style = MonoData.copy(fontSize = 13.sp, color = AccentAmber)
+                                )
+                            }
                         }
                     }
                 }
@@ -179,10 +198,9 @@ fun TonightScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable(
-                                    indication = null,
-                                    interactionSource = remember { MutableInteractionSource() }
-                                ) { viewModel.regenerate() }
+                                .heightIn(min = 48.dp)
+                                .semantics { role = Role.Button }
+                                .clickable { viewModel.regenerate() }
                                 .padding(horizontal = 20.dp, vertical = 12.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -217,10 +235,10 @@ fun TonightScreen(
                             Text(
                                 text = "retry",
                                 style = MonoData.copy(fontSize = 11.sp, color = AccentAmber),
-                                modifier = Modifier.clickable(
-                                    indication = null,
-                                    interactionSource = remember { MutableInteractionSource() }
-                                ) { viewModel.plan() }
+                                modifier = Modifier.clickable { viewModel.plan() }
+                                    .heightIn(min = 48.dp)
+                                    .semantics { role = Role.Button }
+                                    .padding(vertical = 14.dp, horizontal = 8.dp)
                             )
                         }
                     }
@@ -239,7 +257,7 @@ fun TonightScreen(
 }
 
 @Composable
-private fun TopBar() {
+private fun TopBar(onOpenJournal: () -> Unit) {
     val today = LocalDate.now()
     val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()).lowercase()
     val dateStr = today.format(DateTimeFormatter.ofPattern("d MMM yyyy")).lowercase()
@@ -259,10 +277,26 @@ private fun TopBar() {
                 color = TextPrimary
             )
         )
-        Text(
-            text = "$dayName $dateStr",
-            style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "$dayName $dateStr",
+                style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .semantics { role = Role.Button }
+                    .clickable(onClick = onOpenJournal)
+                    .padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "journal",
+                    style = MonoData.copy(fontSize = 12.sp, color = AccentAmber)
+                )
+            }
+        }
     }
 }
 
@@ -312,15 +346,18 @@ private fun TelescopeStrip(
                     style = MonoData.copy(fontSize = 13.sp, color = TextSecondary)
                 )
             }
-            Text(
-                text = "change",
-                style = MonoData.copy(fontSize = 11.sp, color = TextMuted),
-                modifier = Modifier.clickable(
-                    indication = null,
-                    interactionSource = remember { MutableInteractionSource() },
-                    onClick = onChangeTap
+            Box(
+                modifier = Modifier.clickable(onClick = onChangeTap)
+                    .heightIn(min = 48.dp)
+                    .semantics { role = Role.Button }
+                    .padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "change",
+                    style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
                 )
-            )
+            }
         }
     }
 }

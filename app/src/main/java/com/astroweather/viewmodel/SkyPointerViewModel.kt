@@ -12,8 +12,10 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.astroweather.data.local.CalibrationStore
+import com.astroweather.data.model.PointerTarget
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.domain.LowPassFilter
+import com.astroweather.domain.ObjectSearchUseCase
 import com.astroweather.domain.RadarBeeper
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
@@ -26,8 +28,7 @@ import kotlin.math.sqrt
 
 class SkyPointerViewModel(
     application: Application,
-    private val initialTargetAz: Double,
-    private val initialTargetAlt: Double
+    private val target: PointerTarget
 ) : AndroidViewModel(application) {
 
     private val sensorManager = application.getSystemService(SensorManager::class.java)
@@ -36,9 +37,9 @@ class SkyPointerViewModel(
     private val radarBeeper = RadarBeeper()
 
     // Target position (refreshed periodically)
-    private val _targetAz = MutableStateFlow(initialTargetAz)
+    private val _targetAz = MutableStateFlow(target.initialAzimuthDeg)
     val targetAz: StateFlow<Double> = _targetAz.asStateFlow()
-    private val _targetAlt = MutableStateFlow(initialTargetAlt)
+    private val _targetAlt = MutableStateFlow(target.initialAltitudeDeg)
     val targetAlt: StateFlow<Double> = _targetAlt.asStateFlow()
 
     // Phone orientation
@@ -70,14 +71,10 @@ class SkyPointerViewModel(
     private var currentLat = 0.0
     private var currentLon = 0.0
     private var currentElev = 0.0
+    private var hasLocation = false
 
     private var rotationVector: FloatArray? = null
     private var filteredOrientation: FloatArray? = null
-
-    // For re-computing target position
-    private var targetRaHours: Double? = null
-    private var targetDecDeg: Double? = null
-    private var targetBody: String? = null
 
     private var tickerJob: Job? = null
 
@@ -116,15 +113,21 @@ class SkyPointerViewModel(
             ) == PackageManager.PERMISSION_GRANTED
 
             if (hasPermission) {
-                val location = fusedLocationClient.getCurrentLocation(
-                    Priority.PRIORITY_HIGH_ACCURACY,
-                    CancellationTokenSource().token
-                ).await()
+                val cancellationToken = CancellationTokenSource()
+                val location = try {
+                    fusedLocationClient.getCurrentLocation(
+                        Priority.PRIORITY_HIGH_ACCURACY,
+                        cancellationToken.token
+                    ).await()
+                } finally {
+                    cancellationToken.cancel()
+                }
 
                 if (location != null) {
                     currentLat = location.latitude
                     currentLon = location.longitude
                     currentElev = location.altitude
+                    hasLocation = true
 
                     val geoField = GeomagneticField(
                         currentLat.toFloat(),
@@ -135,9 +138,45 @@ class SkyPointerViewModel(
                     declination = geoField.declination.toDouble()
 
                     calibrationStore.checkAndResetIfMoved(currentLat, currentLon)
+                    refreshTargetPosition()
+                    startTargetTicker()
                 }
             }
         } catch (_: Exception) {}
+    }
+
+    private fun startTargetTicker() {
+        if (target.solarBody == null && (target.raHours == null || target.declinationDeg == null)) return
+        tickerJob?.cancel()
+        tickerJob = viewModelScope.launch {
+            while (isActive) {
+                delay(30_000L)
+                refreshTargetPosition()
+            }
+        }
+    }
+
+    private fun refreshTargetPosition() {
+        if (!hasLocation) return
+        val info = when {
+            target.solarBody != null -> AstronomyCalculator.getSolarBodyInfo(
+                ObjectSearchUseCase.solarBodyToAstronomy(target.solarBody),
+                currentLat,
+                currentLon,
+                currentElev
+            )
+            target.raHours != null && target.declinationDeg != null -> AstronomyCalculator.getStarInfo(
+                target.raHours,
+                target.declinationDeg,
+                currentLat,
+                currentLon,
+                currentElev
+            )
+            else -> return
+        }
+        _targetAz.value = info.azimuthDeg
+        _targetAlt.value = info.altitudeDeg
+        computeErrors()
     }
 
     private fun onRotationUpdate(values: FloatArray) {

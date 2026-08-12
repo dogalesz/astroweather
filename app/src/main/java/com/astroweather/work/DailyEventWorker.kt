@@ -58,7 +58,7 @@ class DailyEventWorker(
                 .build()
 
             val issApi: IssApi = Retrofit.Builder()
-                .baseUrl("http://api.open-notify.org/")
+                .baseUrl(IssApi.BASE_URL)
                 .client(okHttp)
                 .addConverterFactory(MoshiConverterFactory.create(moshi))
                 .build()

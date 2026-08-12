@@ -36,7 +36,11 @@ class AstroWidget : GlanceAppWidget() {
 
 @Composable
 private fun AstroWidgetContent(data: WidgetData) {
-    val countdown = computeCountdown(data.astroStart, data.astroEnd)
+    val hasBestWindow = data.bestWindowStart != "--:--" && data.bestWindowEnd != "--:--"
+    val windowStart = if (hasBestWindow) data.bestWindowStart else data.astroStart
+    val windowEnd = if (hasBestWindow) data.bestWindowEnd else data.astroEnd
+    val subject = if (hasBestWindow) "best" else "dark"
+    val countdown = computeCountdown(windowStart, windowEnd, subject)
     val verdictColor = when (data.verdict) {
         "Clear" -> ColorProvider(androidx.compose.ui.graphics.Color(0xFF639922))
         "Fair" -> ColorProvider(androidx.compose.ui.graphics.Color(0xFFEF9F27))
@@ -59,13 +63,13 @@ private fun AstroWidgetContent(data: WidgetData) {
             .padding(12.dp)
             .clickable(onClick = actionStartActivity<MainActivity>())
     ) {
-        // Top row: "ASTRO DARK" left, countdown right
+        // Top row: strongest window (or astronomical darkness before the next forecast refresh)
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
             horizontalAlignment = Alignment.Horizontal.Start
         ) {
             Text(
-                text = "ASTRO DARK",
+                text = if (hasBestWindow) "BEST WINDOW" else "ASTRO DARK",
                 style = TextStyle(
                     color = mutedColor,
                     fontSize = 10.sp,
@@ -84,9 +88,10 @@ private fun AstroWidgetContent(data: WidgetData) {
             )
         }
 
-        // Second row: dark window times
+        // Second row: selected window times
         Text(
-            text = "${data.astroStart} – ${data.astroEnd}",
+            text = "$windowStart – $windowEnd" +
+                if (hasBestWindow && data.bestWindowScore > 0) "  ·  ${data.bestWindowScore}/100" else "",
             style = TextStyle(
                 color = subtleColor,
                 fontSize = 12.sp,
@@ -129,26 +134,43 @@ private fun AstroWidgetContent(data: WidgetData) {
                 )
             )
         }
+
+        if (data.confidenceScore > 0) {
+            Text(
+                text = "forecast confidence ${data.confidenceLabel} · ${data.confidenceScore}%",
+                style = TextStyle(
+                    color = mutedColor,
+                    fontSize = 10.sp,
+                    fontFamily = mono,
+                    fontWeight = FontWeight.Normal
+                ),
+                modifier = GlanceModifier.padding(top = 3.dp)
+            )
+        }
     }
 }
 
-private fun computeCountdown(astroStart: String, astroEnd: String): String {
+private fun computeCountdown(windowStart: String, windowEnd: String, subject: String): String {
     return try {
         val now = LocalTime.now()
-        val start = LocalTime.parse(astroStart, DateTimeFormatter.ofPattern("HH:mm"))
-        val end = LocalTime.parse(astroEnd, DateTimeFormatter.ofPattern("HH:mm"))
+        val start = LocalTime.parse(windowStart, DateTimeFormatter.ofPattern("HH:mm"))
+        val end = LocalTime.parse(windowEnd, DateTimeFormatter.ofPattern("HH:mm"))
+        val active = if (start <= end) {
+            now >= start && now < end
+        } else {
+            now >= start || now < end
+        }
 
-        when {
-            // Before dark start (and start is in evening)
-            start.hour >= 18 && now.isBefore(start) && now.hour >= 12 -> {
-                val diff = Duration.between(now, start)
-                "dark in ${diff.toHours()}h ${diff.toMinutesPart()}m"
+        if (active) {
+            "$subject now"
+        } else {
+            var minutes = Duration.between(now, start).toMinutes()
+            if (minutes < 0) minutes += 24 * 60
+            if (minutes < 60) {
+                "$subject in ${minutes}m"
+            } else {
+                "$subject in ${minutes / 60}h ${minutes % 60}m"
             }
-            // During dark window (start is PM, end is AM, now is between)
-            (now.isAfter(start) && start.hour >= 18) || (now.isBefore(end) && end.hour < 12 && now.hour < 12) -> {
-                "dark now"
-            }
-            else -> "next dark: tonight"
         }
     } catch (_: Exception) {
         "–"
