@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.*
 import com.astroweather.data.model.TelescopeProfile
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,14 +65,14 @@ fun TelescopeSheet(
                 .padding(bottom = 32.dp)
         ) {
             Text(
-                text = "TELESCOPE",
+                text = stringResource(R.string.equipment_heading),
                 style = SectionLabel.copy(letterSpacing = 1.5.sp)
             )
             Spacer(modifier = Modifier.height(16.dp))
 
             // Aperture
             InputRow(
-                label = "aperture (mm)",
+                label = stringResource(R.string.equipment_aperture),
                 value = aperture,
                 onValueChange = { aperture = it },
                 placeholder = "150"
@@ -78,7 +80,7 @@ fun TelescopeSheet(
 
             // Focal Length
             InputRow(
-                label = "focal length (optional)",
+                label = stringResource(R.string.equipment_focal_length_optional),
                 value = focalLength,
                 onValueChange = { focalLength = it },
                 placeholder = "750"
@@ -86,7 +88,7 @@ fun TelescopeSheet(
 
             // Eyepiece
             InputRow(
-                label = "eyepiece (optional)",
+                label = stringResource(R.string.equipment_eyepiece),
                 value = eyepiece,
                 onValueChange = { eyepiece = it },
                 placeholder = "10"
@@ -103,11 +105,11 @@ fun TelescopeSheet(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "limiting magnitude",
+                        text = stringResource(R.string.equipment_limiting_magnitude_label),
                         style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                     )
                     Text(
-                        text = String.format("%.1f", limMag),
+                        text = stringResource(R.string.equipment_magnitude_value, limMag),
                         style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                     )
                 }
@@ -120,11 +122,11 @@ fun TelescopeSheet(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "magnification",
+                        text = stringResource(R.string.equipment_magnification),
                         style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                     )
                     Text(
-                        text = "${magnification}×",
+                        text = stringResource(R.string.equipment_magnification_value, magnification),
                         style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                     )
                 }
@@ -158,7 +160,7 @@ fun TelescopeSheet(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "save",
+                    text = stringResource(R.string.action_save),
                     style = MonoData.copy(
                         fontSize = 12.sp,
                         color = if (canSave) AccentAmber else TextMuted

@@ -3,7 +3,6 @@ package com.astroweather.ui.objects
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.*
@@ -18,6 +17,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 import com.astroweather.data.model.SearchResult
 import com.astroweather.data.model.PointerTarget
 import com.astroweather.ui.objects.components.*
@@ -30,8 +31,8 @@ import java.time.LocalTime
 @Composable
 fun ObjectTrackerScreen(
     viewModel: ObjectTrackerViewModel,
-    astroDarkStart: String? = null,
-    astroDarkEnd: String? = null,
+    darkStart: LocalDateTime? = null,
+    darkEnd: LocalDateTime? = null,
     onPointTelescope: ((PointerTarget) -> Unit)? = null
 ) {
     val query by viewModel.query.collectAsState()
@@ -96,7 +97,7 @@ fun ObjectTrackerScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "no object found for \"$query\"",
+                                text = stringResource(R.string.objects_no_results, query),
                                 style = MonoData.copy(fontSize = 13.sp, color = TextMuted)
                             )
                         }
@@ -127,7 +128,7 @@ fun ObjectTrackerScreen(
 
                     if (info != null) {
                         item {
-                            val (astroDusk, astroDawn) = observingWindow(astroDarkStart, astroDarkEnd)
+                            val (astroDusk, astroDawn) = observingWindow(darkStart, darkEnd)
                             TonightWindow(
                                 info = info,
                                 astroDuskLocal = astroDusk,
@@ -153,7 +154,7 @@ fun ObjectTrackerScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "point telescope",
+                                            text = stringResource(R.string.objects_point_telescope),
                                             style = MonoData.copy(fontSize = 12.sp, color = AccentAmber)
                                         )
                                     }
@@ -165,7 +166,7 @@ fun ObjectTrackerScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "below horizon",
+                                            text = stringResource(R.string.objects_below_horizon),
                                             style = SectionLabel.copy(fontSize = 11.sp, color = AccentRed)
                                         )
                                     }
@@ -213,14 +214,20 @@ fun ObjectTrackerScreen(
     }
 }
 
-private fun observingWindow(start: String?, end: String?): Pair<LocalDateTime, LocalDateTime> {
+/**
+ * Tonight's dark window, falling back to a plausible one when the forecast has
+ * not arrived yet — an object page is still useful without it, and showing
+ * nothing would be worse than showing an approximate window.
+ */
+private fun observingWindow(
+    start: LocalDateTime?,
+    end: LocalDateTime?
+): Pair<LocalDateTime, LocalDateTime> {
+    if (start != null && end != null && end.isAfter(start)) return start to end
     val now = LocalDateTime.now()
-    val startTime = runCatching { LocalTime.parse(start) }.getOrDefault(LocalTime.of(21, 0))
-    val endTime = runCatching { LocalTime.parse(end) }.getOrDefault(LocalTime.of(4, 30))
     val observingDate = if (now.hour < 12) LocalDate.now().minusDays(1) else LocalDate.now()
-    val dusk = observingDate.atTime(startTime)
-    val dawnDate = if (endTime.isAfter(startTime)) observingDate else observingDate.plusDays(1)
-    return dusk to dawnDate.atTime(endTime)
+    return observingDate.atTime(LocalTime.of(21, 0)) to
+        observingDate.plusDays(1).atTime(LocalTime.of(4, 30))
 }
 
 private fun pointerTargetFor(

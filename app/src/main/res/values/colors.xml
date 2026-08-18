@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Colours needed outside Compose: the launcher icon and the window background
+  drawn before the first frame. Everything else lives in ui/theme/Color.kt.
+-->
 <resources>
     <color name="ic_launcher_foreground">#EF9F27</color>
+    <color name="background_primary">#111111</color>
 </resources>

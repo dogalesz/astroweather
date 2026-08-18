@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun RecentSearches(
@@ -26,7 +28,7 @@ fun RecentSearches(
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "RECENT SEARCHES",
+            text = stringResource(R.string.objects_recent),
             style = SectionLabel
         )
         Spacer(modifier = Modifier.height(8.dp))

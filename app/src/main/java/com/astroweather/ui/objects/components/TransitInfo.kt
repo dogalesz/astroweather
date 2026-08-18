@@ -9,6 +9,9 @@ import androidx.compose.material3.Text
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
 import java.time.format.DateTimeFormatter
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import java.util.Locale
 
 private val timeFmt = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -24,7 +27,7 @@ fun TransitInfo(info: AstronomyCalculator.CelestialInfo) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
-            Text(text = "TRANSIT", style = SectionLabel)
+            Text(text = stringResource(R.string.objects_transit_heading), style = SectionLabel)
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = info.transitTime?.format(timeFmt) ?: "—",
@@ -32,14 +35,14 @@ fun TransitInfo(info: AstronomyCalculator.CelestialInfo) {
             )
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text(text = "MAX ALTITUDE", style = SectionLabel)
+            Text(text = stringResource(R.string.objects_max_altitude), style = SectionLabel)
             Spacer(modifier = Modifier.height(4.dp))
             // Max altitude for transit: for fixed objects it's 90 - |lat - dec|
             // But we can approximate with the transit altitude data if available
             // For solar system objects, transit altitude ≈ current alt near transit
             Text(
                 text = if (info.isCircumpolar || info.transitTime != null) {
-                    "%.1f°".format(info.altitudeDeg.coerceAtLeast(0.0))
+                    String.format(Locale.getDefault(), "%.1f°", info.altitudeDeg.coerceAtLeast(0.0))
                 } else "—",
                 style = MonoData
             )

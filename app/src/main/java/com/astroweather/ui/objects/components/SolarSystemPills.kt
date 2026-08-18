@@ -13,8 +13,9 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
-import com.astroweather.data.model.SolarBody
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun SolarSystemPills(onSelect: (String) -> Unit) {
@@ -24,7 +25,7 @@ fun SolarSystemPills(onSelect: (String) -> Unit) {
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "SOLAR SYSTEM",
+            text = stringResource(R.string.objects_solar_system),
             style = SectionLabel
         )
         Spacer(modifier = Modifier.height(8.dp))

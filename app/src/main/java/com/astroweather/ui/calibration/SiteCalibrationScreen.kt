@@ -25,6 +25,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun SiteCalibrationScreen(
@@ -64,10 +66,10 @@ fun SiteCalibrationScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("← back", color = AccentAmber)
+                Text(stringResource(R.string.action_back), color = AccentAmber)
             }
             Text(
-                text = "local forecast learning",
+                text = stringResource(R.string.settings_site_heading),
                 style = TitleLarge,
                 modifier = Modifier
                     .padding(start = 8.dp)
@@ -139,13 +141,18 @@ fun SiteCalibrationScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(Modifier.padding(16.dp)) {
-                                Text("LEARNED FOR THIS SITE", style = LabelUppercase)
+                                Text(stringResource(R.string.calibration_learned_heading), style = LabelUppercase)
                                 Spacer(Modifier.height(7.dp))
                                 Text(
                                     if (correction.sampleCount == 0) {
                                         "No nearby reports yet"
                                     } else {
-                                        "${correction.sampleCount} reports · cloud ${signed(correction.cloudOffsetPercent)}% · seeing ${signed(correction.seeingOffset)} · ${correction.confidenceLabel} confidence"
+                                        stringResource(
+                                            R.string.calibration_correction_summary,
+                                            correction.sampleCount,
+                                            signed(correction.cloudOffsetPercent),
+                                            signed(correction.seeingOffset)
+                                        )
                                     },
                                     style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
                                 )
@@ -167,7 +174,11 @@ fun SiteCalibrationScreen(
             }
 
             if (reports.isNotEmpty()) {
-                item { Text("RECENT REPORTS", style = LabelUppercase, modifier = Modifier.padding(top = 8.dp)) }
+                item { Text(
+                stringResource(R.string.calibration_recent_heading),
+                style = LabelUppercase,
+                modifier = Modifier.padding(top = 8.dp)
+            ) }
                 items(reports.take(10), key = { it.id }) { report ->
                     CalibrationHistoryRow(report)
                 }
@@ -200,7 +211,10 @@ private fun CalibrationControlCard(
             )
             Spacer(Modifier.height(18.dp))
 
-            Text("Observed cloud: ${observedCloud.roundToInt()}%", style = BodySmall)
+            Text(
+                stringResource(R.string.calibration_observed_cloud, observedCloud.roundToInt()),
+                style = BodySmall
+            )
             Slider(
                 value = observedCloud,
                 onValueChange = onCloudChange,
@@ -208,7 +222,10 @@ private fun CalibrationControlCard(
                 steps = 19
             )
 
-            Text("Observed seeing: ${observedSeeing.roundToInt()}/5", style = BodySmall)
+            Text(
+                stringResource(R.string.calibration_observed_seeing, observedSeeing.roundToInt()),
+                style = BodySmall
+            )
             Slider(
                 value = observedSeeing,
                 onValueChange = onSeeingChange,
@@ -219,7 +236,7 @@ private fun CalibrationControlCard(
             OutlinedTextField(
                 value = notes,
                 onValueChange = onNotesChange,
-                label = { Text("optional note") },
+                label = { Text(stringResource(R.string.calibration_note)) },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -234,7 +251,7 @@ private fun CalibrationControlCard(
                     contentColor = BackgroundPrimary
                 )
             ) {
-                Text("save site report")
+                Text(stringResource(R.string.calibration_submit))
             }
         }
     }

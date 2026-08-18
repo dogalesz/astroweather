@@ -1,10 +1,9 @@
 package com.astroweather.data.model
 
-import com.squareup.moshi.JsonClass
 
-data class IssPassResponse(val response: List<IssPass>)
+data class IssPassResponse(val response: List<IssPassPrediction>)
 
-data class IssPass(
+data class IssPassPrediction(
     val duration: Int,
     val risetime: Long
 )

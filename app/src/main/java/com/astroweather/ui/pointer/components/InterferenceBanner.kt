@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun InterferenceBanner(
@@ -26,7 +28,7 @@ fun InterferenceBanner(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "⚠ magnetic interference detected — readings may be inaccurate",
+            text = stringResource(R.string.pointer_interference),
             style = MonoData.copy(fontSize = 13.sp, color = AccentRed)
         )
     }

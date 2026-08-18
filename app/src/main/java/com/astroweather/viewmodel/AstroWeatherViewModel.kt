@@ -30,6 +30,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import com.astroweather.domain.SiteCalibrationCalculator
 
 data class AstroWeatherUiState(
     val forecast: AstroForecast? = null,
@@ -140,55 +141,10 @@ class AstroWeatherViewModel(application: Application) : AndroidViewModel(applica
                     latitude = lat,
                     longitude = lon
                 )
+                // Anything this site has taught the app is applied in one place,
+                // so the verdict, the window and the hourly strip never disagree.
                 val correction = siteCalibrationStore.correctionFor(lat, lon)
-                val forecast = if (correction.sampleCount == 0) {
-                    rawForecast
-                } else {
-                    val correctedSeeing = correction.correctedSeeingScore(rawForecast.seeingScore)
-                    val correctedTonightHours = rawForecast.tonightHours.map { hour ->
-                        hour.copy(cloudPercent = correction.correctedCloudPercent(hour.cloudPercent))
-                    }
-                    val correctedNightCloud = correctedTonightHours
-                        .takeIf { it.isNotEmpty() }
-                        ?.map { it.cloudPercent }
-                        ?.average()
-                        ?: correction.correctedCloudPercent(rawForecast.currentCloudPercent).toDouble()
-                    val correctedVerdict = when {
-                        correctedNightCloud <= 15 -> "Clear"
-                        correctedNightCloud <= 40 -> "Fair"
-                        correctedNightCloud <= 70 -> "Cloudy"
-                        else -> "Socked in"
-                    }
-                    rawForecast.copy(
-                        siteCalibrationSamples = correction.sampleCount,
-                        siteCloudCorrectionPercent = correction.cloudOffsetPercent,
-                        siteSeeingCorrection = correction.seeingOffset,
-                        currentCloudPercent = correction.correctedCloudPercent(rawForecast.currentCloudPercent),
-                        seeingScore = correctedSeeing,
-                        seeingLabel = ForecastProcessor.seeingScoreLabel(correctedSeeing),
-                        tonightVerdict = correctedVerdict,
-                        tonightHours = correctedTonightHours,
-                        bestObservingWindow = rawForecast.bestObservingWindow?.let { window ->
-                            val correctedWindowSeeing = correction.correctedSeeingScore(window.seeingScore)
-                            val correctedWindowCloud = correction.correctedCloudPercent(window.averageCloudPercent)
-                            val correctedScore = (
-                                window.score - correction.cloudOffsetPercent * 0.48 +
-                                    correction.seeingOffset * 3.4
-                                ).toInt().coerceIn(0, 100)
-                            window.copy(
-                                averageCloudPercent = correctedWindowCloud,
-                                seeingScore = correctedWindowSeeing,
-                                score = correctedScore,
-                                label = when {
-                                    correctedScore >= 80 -> "excellent"
-                                    correctedScore >= 65 -> "good"
-                                    correctedScore >= 55 -> "mixed"
-                                    else -> "poor"
-                                }
-                            )
-                        }
-                    )
-                }
+                val forecast = SiteCalibrationCalculator.applyTo(rawForecast, correction)
 
                 _uiState.value = AstroWeatherUiState(
                     forecast = forecast,

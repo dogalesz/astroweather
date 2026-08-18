@@ -8,6 +8,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun SummaryCard(
@@ -21,7 +23,7 @@ fun SummaryCard(
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "TONIGHT",
+            text = stringResource(R.string.verdict_heading),
             style = SectionLabel.copy(letterSpacing = 1.2.sp)
         )
         Spacer(modifier = Modifier.height(8.dp))

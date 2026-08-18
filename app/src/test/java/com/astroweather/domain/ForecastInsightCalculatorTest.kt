@@ -1,6 +1,7 @@
 package com.astroweather.domain
 
 import com.astroweather.data.api.OpenMeteoResponse
+import com.astroweather.data.model.ConfidenceLevel
 import com.astroweather.data.model.HourlyForecast
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -45,8 +46,8 @@ class ForecastInsightCalculatorTest {
         )
 
         assertNotNull(result)
-        assertEquals("22:00", result?.displayStart)
-        assertEquals("01:00", result?.displayEnd)
+        assertEquals(LocalDateTime.of(2026, 8, 12, 22, 0), result?.start)
+        assertEquals(LocalDateTime.of(2026, 8, 13, 1, 0), result?.end)
         assertEquals(180, result?.durationMinutes)
     }
 
@@ -69,8 +70,10 @@ class ForecastInsightCalculatorTest {
         )
 
         assertEquals(65, result.score)
-        assertEquals("moderate", result.label)
+        assertEquals(ConfidenceLevel.MODERATE, result.level)
         assertFalse(result.isCrossModelAgreement)
-        assertEquals(listOf("Open-Meteo weather"), result.availableSources)
+        assertEquals(1, result.availableSourceCount)
+        assertFalse(result.hasSeeingSource)
+        assertFalse(result.hasAstronomySource)
     }
 }

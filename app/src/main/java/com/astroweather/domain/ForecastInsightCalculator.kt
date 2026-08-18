@@ -2,8 +2,10 @@ package com.astroweather.domain
 
 import com.astroweather.data.api.OpenMeteoResponse
 import com.astroweather.data.model.BestObservingWindow
+import com.astroweather.data.model.ConfidenceLevel
 import com.astroweather.data.model.ForecastConfidence
 import com.astroweather.data.model.SeeingForecast
+import com.astroweather.data.model.WindowQuality
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -18,7 +20,8 @@ object ForecastInsightCalculator {
         val cloud: Int,
         val rain: Int,
         val wind: Double,
-        val seeing: Int
+        val seeing: Int,
+        val transparency: Int
     )
 
     /**
@@ -53,15 +56,29 @@ object ForecastInsightCalculator {
             val rain = openMeteo.hourly.precipitationProbability.getOrElse(index) { 0 }.coerceIn(0, 100)
             val wind = openMeteo.hourly.windSpeed10m.getOrElse(index) { 0.0 }.coerceAtLeast(0.0)
             val seeingScore = ForecastProcessor.computeSeeingScore(seeing, openMeteo, index)
+            val transparencyScore = ObservingConditions.transparency(
+                relativeHumidityPercent = openMeteo.hourly.relativeHumidity.getOrElse(index) { 60 },
+                visibilityMetres = openMeteo.hourly.visibility.getOrElse(index) { 0.0 },
+                highCloudPercent = openMeteo.hourly.cloudCoverHigh.getOrElse(index) { 0 },
+                totalCloudPercent = cloud
+            ).score
 
             WindowSlot(
                 start = start,
                 end = end,
-                score = observingScore(cloud, rain, wind, seeingScore, moonPercent),
+                score = observingScore(
+                    cloudPercent = cloud,
+                    rainProbability = rain,
+                    windKmh = wind,
+                    seeingScore = seeingScore,
+                    transparencyScore = transparencyScore,
+                    moonPercent = moonPercent
+                ),
                 cloud = cloud,
                 rain = rain,
                 wind = wind,
-                seeing = seeingScore
+                seeing = seeingScore,
+                transparency = transparencyScore
             )
         }.sortedBy { it.start }
 
@@ -94,28 +111,19 @@ object ForecastInsightCalculator {
             listOf(slots.maxBy { it.score })
         } ?: return null
 
-        val start = chosen.first().start
-        val end = chosen.last().end
         val score = averageScore(chosen)
-        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
         return BestObservingWindow(
-            startIso = start.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-            endIso = end.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-            displayStart = start.format(timeFormatter),
-            displayEnd = end.format(timeFormatter),
+            start = chosen.first().start,
+            end = chosen.last().end,
             durationMinutes = durationMinutes(chosen),
             score = score,
-            label = when {
-                score >= 80 -> "excellent"
-                score >= 65 -> "good"
-                score >= 55 -> "mixed"
-                else -> "poor"
-            },
+            quality = WindowQuality.fromScore(score),
             averageCloudPercent = chosen.map { it.cloud }.average().roundToInt(),
             averageRainProbability = chosen.map { it.rain }.average().roundToInt(),
             averageWindKmh = chosen.map { it.wind }.average(),
-            seeingScore = chosen.map { it.seeing }.average().roundToInt().coerceIn(1, 5)
+            seeingScore = chosen.map { it.seeing }.average().roundToInt().coerceIn(1, 5),
+            transparencyScore = chosen.map { it.transparency }.average().roundToInt().coerceIn(1, 5)
         )
     }
 
@@ -136,60 +144,60 @@ object ForecastInsightCalculator {
             .map { it.coerceAtMost(expectedHours).toDouble() / expectedHours }
             .average()
 
-        val sources = buildList {
-            add("Open-Meteo weather")
-            if (hasMeteoblueSeeing) add("Meteoblue seeing")
-            if (hasStormGlassAstronomy) add("StormGlass astronomy")
-        }
-
-        // This measures usable coverage and specialist-source availability. It intentionally
-        // does not pretend the three sources are comparable weather models.
+        // This measures usable coverage and specialist-source availability. It
+        // intentionally does not pretend the three sources are comparable weather
+        // models, and so it is capped below full confidence.
         val score = (
             45 +
                 completeness * 20 +
                 (if (hasMeteoblueSeeing) 12 else 0) +
                 (if (hasStormGlassAstronomy) 8 else 0)
             ).roundToInt().coerceIn(0, 85)
-        val label = when {
-            score >= 75 -> "high"
-            score >= 55 -> "moderate"
-            else -> "low"
-        }
-        val specialistText = when (sources.size) {
-            1 -> "No specialist seeing or astronomy source is currently available."
-            2 -> "One specialist source is available."
-            else -> "Seeing and astronomy specialist sources are available."
-        }
 
         return ForecastConfidence(
             score = score,
-            label = label,
-            availableSources = sources,
-            expectedSources = 3,
-            isCrossModelAgreement = false,
-            summary = "$specialistText Weather comes from one model, so this is coverage confidence, not cross-model agreement."
+            level = when {
+                score >= 75 -> ConfidenceLevel.HIGH
+                score >= 55 -> ConfidenceLevel.MODERATE
+                else -> ConfidenceLevel.LOW
+            },
+            hasSeeingSource = hasMeteoblueSeeing,
+            hasAstronomySource = hasStormGlassAstronomy,
+            weatherModelCount = 1,
+            hourlyCoveragePercent = (completeness * 100).roundToInt().coerceIn(0, 100),
+            isCrossModelAgreement = false
         )
     }
 
+    /**
+     * Weighted score for one hour, 0–100.
+     *
+     * Cloud dominates because nothing else matters through cloud, but transparency
+     * carries real weight: a hazy cloudless hour is a poor deep-sky hour and the
+     * score should say so rather than calling it clear.
+     */
     private fun observingScore(
         cloudPercent: Int,
         rainProbability: Int,
         windKmh: Double,
         seeingScore: Int,
+        transparencyScore: Int,
         moonPercent: Int
     ): Int {
         val cloud = 100 - cloudPercent
         val rain = 100 - rainProbability
         val wind = (100.0 - windKmh * 3.0).coerceIn(0.0, 100.0)
         val seeing = (seeingScore.coerceIn(1, 5) / 5.0) * 100.0
+        val transparency = (transparencyScore.coerceIn(1, 5) / 5.0) * 100.0
         // Illumination is useful but should not overpower a genuinely clear, steady night.
         val moon = (100.0 - moonPercent.coerceIn(0, 100) * 0.7).coerceAtLeast(30.0)
 
         return (
-            cloud * 0.48 +
-                rain * 0.12 +
-                wind * 0.13 +
-                seeing * 0.17 +
+            cloud * 0.42 +
+                rain * 0.10 +
+                wind * 0.10 +
+                seeing * 0.14 +
+                transparency * 0.14 +
                 moon * 0.10
             ).roundToInt().coerceIn(0, 100)
     }

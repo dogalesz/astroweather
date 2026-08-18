@@ -1,7 +1,6 @@
 package com.astroweather.ui.objects.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +17,9 @@ import com.astroweather.data.model.SearchResult
 import com.astroweather.data.model.SolarBody
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import java.util.Locale
 
 @Composable
 fun ObjectDetails(result: SearchResult) {
@@ -37,24 +39,24 @@ private fun SolarSystemDetails(obj: SearchResult.SolarSystemObject) {
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text(text = "DETAILS", style = SectionLabel)
+        Text(text = stringResource(R.string.objects_details), style = SectionLabel)
         Spacer(modifier = Modifier.height(12.dp))
 
         val info = obj.info
         DetailGrid(
             items = buildList {
                 info.distanceAU?.let {
-                    add("Distance" to "%.4f AU".format(it))
+                    add("Distance" to String.format(Locale.getDefault(), "%.4f AU", it))
                 }
                 info.angularDiameterArcsec?.let {
-                    val display = if (it > 60) "%.1f′".format(it / 60.0) else "%.1f″".format(it)
+                    val display = if (it > 60) String.format(Locale.getDefault(), "%.1f′", it / 60.0) else String.format(Locale.getDefault(), "%.1f″", it)
                     add("Ang. diameter" to display)
                 }
                 info.illuminationPct?.let {
-                    add("Illumination" to "%.1f%%".format(it))
+                    add("Illumination" to String.format(Locale.getDefault(), "%.1f%%", it))
                 }
                 info.elongationDeg?.let {
-                    add("Elongation" to "%.1f°".format(it))
+                    add("Elongation" to String.format(Locale.getDefault(), "%.1f°", it))
                 }
                 info.constellation?.let {
                     add("Constellation" to it)
@@ -76,20 +78,20 @@ private fun StarDetails(obj: SearchResult.StarObject) {
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text(text = "DETAILS", style = SectionLabel)
+        Text(text = stringResource(R.string.objects_details), style = SectionLabel)
         Spacer(modifier = Modifier.height(12.dp))
 
         val star = obj.catalogue
         DetailGrid(
             items = buildList {
-                add("Magnitude" to "%.2f".format(star.mag))
+                add("Magnitude" to String.format(Locale.getDefault(), "%.2f", star.mag))
                 star.spect?.let { add("Spectral type" to it) }
-                if (star.dist > 0) add("Distance" to "%.1f ly".format(star.dist * 3.2616))
+                if (star.dist > 0) add("Distance" to String.format(Locale.getDefault(), "%.1f ly", star.dist * 3.2616))
                 star.con?.let {
                     add("Constellation" to AstronomyCalculator.getConstellationFullName(it))
                 }
-                add("RA" to "%.4fh".format(star.ra))
-                add("Dec" to "%.4f°".format(star.dec))
+                add("RA" to String.format(Locale.getDefault(), "%.4fh", star.ra))
+                add("Dec" to String.format(Locale.getDefault(), "%.4f°", star.dec))
             }
         )
     }
@@ -102,21 +104,21 @@ private fun DsoDetails(obj: SearchResult.DsoObject) {
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text(text = "DETAILS", style = SectionLabel)
+        Text(text = stringResource(R.string.objects_details), style = SectionLabel)
         Spacer(modifier = Modifier.height(12.dp))
 
         val dso = obj.catalogue
         DetailGrid(
             items = buildList {
-                dso.mag?.let { add("Magnitude" to "%.1f".format(it)) }
+                dso.mag?.let { add("Magnitude" to String.format(Locale.getDefault(), "%.1f", it)) }
                 dso.type?.let { add("Type" to it) }
-                dso.sizeMaj?.let { add("Size" to "%.1f′".format(it)) }
-                dso.distance?.let { add("Distance" to "%.0f ly".format(it)) }
+                dso.sizeMaj?.let { add("Size" to String.format(Locale.getDefault(), "%.1f′", it)) }
+                dso.distance?.let { add("Distance" to String.format(Locale.getDefault(), "%.0f ly", it)) }
                 dso.con?.let {
                     add("Constellation" to AstronomyCalculator.getConstellationFullName(it))
                 }
-                add("RA" to "%.4f°".format(dso.ra))
-                add("Dec" to "%.4f°".format(dso.dec))
+                add("RA" to String.format(Locale.getDefault(), "%.4f°", dso.ra))
+                add("Dec" to String.format(Locale.getDefault(), "%.4f°", dso.dec))
             }
         )
     }
@@ -129,7 +131,7 @@ private fun SimbadDetails(obj: SearchResult.SimbadObject) {
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text(text = "DETAILS", style = SectionLabel)
+        Text(text = stringResource(R.string.objects_details), style = SectionLabel)
         Spacer(modifier = Modifier.height(12.dp))
 
         val r = obj.result
@@ -137,7 +139,7 @@ private fun SimbadDetails(obj: SearchResult.SimbadObject) {
         // Prominent redshift display
         if (r.redshift != null && r.redshift > 0.01) {
             Text(
-                text = "z = %.6f".format(r.redshift),
+                text = stringResource(R.string.objects_redshift, r.redshift),
                 style = Headline.copy(fontSize = 28.sp, color = AccentAmber)
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -145,15 +147,15 @@ private fun SimbadDetails(obj: SearchResult.SimbadObject) {
 
         DetailGrid(
             items = buildList {
-                r.magnitude?.let { add("Magnitude" to "%.2f".format(it)) }
+                r.magnitude?.let { add("Magnitude" to String.format(Locale.getDefault(), "%.2f", it)) }
                 r.spectralType?.let { add("Spectral type" to it) }
-                r.parallax?.let { add("Parallax" to "%.3f mas".format(it)) }
+                r.parallax?.let { add("Parallax" to String.format(Locale.getDefault(), "%.3f mas", it)) }
                 r.redshift?.let {
-                    if (it <= 0.01) add("Redshift" to "%.6f".format(it))
+                    if (it <= 0.01) add("Redshift" to String.format(Locale.getDefault(), "%.6f", it))
                 }
                 obj.info.constellation?.let { add("Constellation" to it) }
-                add("RA" to "%.5f°".format(r.ra))
-                add("Dec" to "%.5f°".format(r.dec))
+                add("RA" to String.format(Locale.getDefault(), "%.5f°", r.ra))
+                add("Dec" to String.format(Locale.getDefault(), "%.5f°", r.dec))
             }
         )
     }
@@ -256,7 +258,7 @@ private fun MoonPhaseDisplay(phaseAngle: Double, phaseName: String) {
             Text(text = phaseName, style = MonoData)
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "%.1f°".format(phaseAngle),
+                text = stringResource(R.string.objects_degrees, phaseAngle),
                 style = BodySmall.copy(color = TextMuted)
             )
         }

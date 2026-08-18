@@ -20,8 +20,8 @@ android {
         applicationId = "com.astroweather"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         buildConfigField(
             "String",
@@ -37,6 +37,20 @@ android {
             "String",
             "DEEPSEEK_API_KEY",
             "\"${localProperties.getProperty("DEEPSEEK_API_KEY", "")}\""
+        )
+
+        // Optional, opt-in donation ads. Off unless local.properties turns it on
+        // and an ads provider is installed; see docs/ADS_SETUP.md. With it off the
+        // app ships with no ads SDK and the support section never appears.
+        buildConfigField(
+            "boolean",
+            "ADS_ENABLED",
+            localProperties.getProperty("ADS_ENABLED", "false")
+        )
+        buildConfigField(
+            "String",
+            "ADMOB_REWARDED_UNIT_ID",
+            "\"${localProperties.getProperty("ADMOB_REWARDED_UNIT_ID", "")}\""
         )
     }
 

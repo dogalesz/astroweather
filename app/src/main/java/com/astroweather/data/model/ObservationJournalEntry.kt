@@ -1,7 +1,5 @@
 package com.astroweather.data.model
 
-import java.time.Instant
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 
@@ -15,39 +13,45 @@ data class ObservationJournalEntry(
     val forecastCloudPercent: Int,
     val forecastSeeingScore: Int,
     val forecastMoonPercent: Int,
+    /** Wall-clock times as they were forecast, kept as HH:mm for the record. */
     val bestWindowStart: String,
     val bestWindowEnd: String,
-    val forecastConfidenceLabel: String,
+    val forecastConfidenceLevel: ConfidenceLevel = ConfidenceLevel.UNAVAILABLE,
     val plannedTargets: List<String> = emptyList(),
     val completedTargets: List<String> = emptyList(),
     val notes: String = ""
 ) {
     companion object {
-        /** Builds an editable session record from the forecast currently on screen. */
+        /**
+         * Builds an editable session record from the forecast currently on screen.
+         *
+         * [title] is supplied by the caller because only the UI layer can produce
+         * one in the user's language.
+         */
         fun prefilled(
             forecast: AstroForecast,
+            title: String,
             plannedTargets: List<String> = emptyList(),
             observedAtEpochMillis: Long = System.currentTimeMillis()
         ): ObservationJournalEntry {
-            val date = Instant.ofEpochMilli(observedAtEpochMillis)
-                .atZone(ZoneId.systemDefault())
-                .format(DateTimeFormatter.ofPattern("MMM d"))
+            val window = forecast.bestObservingWindow
             return ObservationJournalEntry(
                 observedAtEpochMillis = observedAtEpochMillis,
-                title = "Observing session · $date",
+                title = title,
                 locationName = forecast.locationName,
                 latitude = forecast.latitude,
                 longitude = forecast.longitude,
-                forecastCloudPercent = forecast.currentCloudPercent,
+                forecastCloudPercent = forecast.darkCloudPercent,
                 forecastSeeingScore = forecast.seeingScore,
                 forecastMoonPercent = forecast.moonPercent,
-                bestWindowStart = forecast.bestObservingWindow?.displayStart
-                    ?: forecast.astroDarkStart,
-                bestWindowEnd = forecast.bestObservingWindow?.displayEnd
-                    ?: forecast.astroDarkEnd,
-                forecastConfidenceLabel = forecast.forecastConfidence.label,
+                bestWindowStart = formatClock(window?.start ?: forecast.darkStart),
+                bestWindowEnd = formatClock(window?.end ?: forecast.darkEnd),
+                forecastConfidenceLevel = forecast.forecastConfidence.level,
                 plannedTargets = plannedTargets.distinct()
             )
         }
+
+        private fun formatClock(at: java.time.LocalDateTime?): String =
+            at?.format(DateTimeFormatter.ofPattern("HH:mm")) ?: "--:--"
     }
 }

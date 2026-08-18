@@ -29,7 +29,7 @@ data class SiteConditionReport(
             // Learn against the provider's raw value, not the already corrected value,
             // so repeated accurate reports converge instead of oscillating.
             forecastCloudPercent = (
-                forecast.currentCloudPercent - forecast.siteCloudCorrectionPercent
+                forecast.darkCloudPercent - forecast.siteCloudCorrectionPercent
                 ).roundToInt().coerceIn(0, 100),
             observedCloudPercent = observedCloudPercent.coerceIn(0, 100),
             forecastSeeingScore = (
@@ -41,12 +41,20 @@ data class SiteConditionReport(
     }
 }
 
+/** How far the learned correction can be trusted, from how many reports back it. */
+enum class SiteLearningLevel {
+    UNAVAILABLE,
+    LEARNING,
+    MODERATE,
+    HIGH
+}
+
 /** Location-specific offsets learned only from reports stored on this device. */
 data class SiteForecastCorrection(
     val sampleCount: Int = 0,
     val cloudOffsetPercent: Double = 0.0,
     val seeingOffset: Double = 0.0,
-    val confidenceLabel: String = "unavailable"
+    val level: SiteLearningLevel = SiteLearningLevel.UNAVAILABLE
 ) {
     fun correctedCloudPercent(forecastPercent: Int): Int =
         (forecastPercent + cloudOffsetPercent).roundToInt().coerceIn(0, 100)

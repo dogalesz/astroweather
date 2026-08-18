@@ -10,6 +10,9 @@ import androidx.compose.material3.Text
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
 import java.time.format.DateTimeFormatter
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import java.util.Locale
 
 private val timeFmt = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -23,21 +26,21 @@ fun PositionRow(info: AstronomyCalculator.CelestialInfo) {
         verticalAlignment = Alignment.Top
     ) {
         PosStatItem(
-            label = "ALT",
-            value = "%.1f".format(info.altitudeDeg),
+            label = stringResource(R.string.objects_alt_short),
+            value = String.format(Locale.getDefault(), "%.1f", info.altitudeDeg),
             unit = "°",
             modifier = Modifier.weight(1f)
         )
         VerticalDiv()
         PosStatItem(
-            label = "AZ",
-            value = "%.1f".format(info.azimuthDeg),
+            label = stringResource(R.string.objects_az_short),
+            value = String.format(Locale.getDefault(), "%.1f", info.azimuthDeg),
             unit = "°",
             modifier = Modifier.weight(1f)
         )
         VerticalDiv()
         PosStatItem(
-            label = "RISE",
+            label = stringResource(R.string.objects_rise_short),
             value = when {
                 info.isCircumpolar -> "∞"
                 info.isNeverRises -> "—"
@@ -49,7 +52,7 @@ fun PositionRow(info: AstronomyCalculator.CelestialInfo) {
         )
         VerticalDiv()
         PosStatItem(
-            label = "SET",
+            label = stringResource(R.string.objects_set_short),
             value = when {
                 info.isCircumpolar -> "∞"
                 info.isNeverRises -> "—"
@@ -62,7 +65,7 @@ fun PositionRow(info: AstronomyCalculator.CelestialInfo) {
     }
     if (info.isNeverRises) {
         Text(
-            text = "This object never rises from your location",
+            text = stringResource(R.string.objects_never_rises),
             style = BodySmall.copy(color = TextMuted),
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 0.dp)
         )

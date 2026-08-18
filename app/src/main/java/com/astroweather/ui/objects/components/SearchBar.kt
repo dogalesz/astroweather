@@ -22,6 +22,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.astroweather.R
 
 @Composable
 fun SearchBar(
@@ -31,6 +34,10 @@ fun SearchBar(
     onClear: () -> Unit,
     onFocusChanged: ((Boolean) -> Unit)? = null
 ) {
+    // Resolved here because a semantics block is not a composable scope.
+    val searchLabel = stringResource(R.string.objects_search_a11y)
+    val clearLabel = stringResource(R.string.objects_search_clear)
+
     Column {
         Box(
             modifier = Modifier
@@ -48,7 +55,7 @@ fun SearchBar(
                 Box(modifier = Modifier.weight(1f)) {
                     if (query.isEmpty()) {
                         Text(
-                            text = "search objects — moon, betelgeuse, m42, ton 618…",
+                            text = stringResource(R.string.objects_search_hint),
                             style = MonoData.copy(fontSize = 13.sp, color = TextVeryMuted.copy(alpha = 0.7f))
                         )
                     }
@@ -62,7 +69,7 @@ fun SearchBar(
                         keyboardActions = KeyboardActions(onDone = { onSearch(query) }),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .semantics { contentDescription = "Search astronomical objects" }
+                            .semantics { contentDescription = searchLabel }
                             .onFocusChanged { state -> onFocusChanged?.invoke(state.isFocused) }
                     )
                 }
@@ -72,14 +79,15 @@ fun SearchBar(
                             .size(48.dp)
                             .semantics {
                                 role = Role.Button
-                                contentDescription = "Clear search"
+                                contentDescription = clearLabel
                             }
                             .clickable { onClear() },
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "×",
-                            style = MonoData.copy(fontSize = 18.sp, color = TextSecondary)
+                            text = "\u00D7",
+                            style = MonoData.copy(fontSize = 18.sp, color = TextSecondary),
+                            modifier = Modifier.clearAndSetSemantics { }
                         )
                     }
                 }

@@ -13,6 +13,8 @@ import com.astroweather.ui.theme.*
 import java.time.Duration
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun ConditionsFooter(
@@ -58,11 +60,11 @@ fun ConditionsFooter(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "deepseek v3 · open-meteo · astronomy-engine",
+                text = stringResource(R.string.plan_sources),
                 style = MonoData.copy(fontSize = 10.sp, color = TextVeryMuted)
             )
             Text(
-                text = "upd. $lastUpdated",
+                text = stringResource(R.string.plan_updated, lastUpdated),
                 style = MonoData.copy(fontSize = 10.sp, color = TextVeryMuted)
             )
         }
@@ -92,7 +94,7 @@ private fun computeDarkHours(start: String, end: String): String {
         var mins = Duration.between(s, e).toMinutes()
         if (mins < 0) mins += 24 * 60
         val hours = mins / 60.0
-        String.format("%.1fh", hours)
+        String.format(java.util.Locale.getDefault(), "%.1f h", hours)
     } catch (_: Exception) {
         "—"
     }

@@ -4,6 +4,7 @@ import com.astroweather.data.model.SiteConditionReport
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.astroweather.data.model.SiteLearningLevel
 
 class SiteCalibrationCalculatorTest {
 
@@ -47,7 +48,7 @@ class SiteCalibrationCalculatorTest {
         )
 
         assertEquals(0, result.sampleCount)
-        assertEquals("unavailable", result.confidenceLabel)
+        assertEquals(SiteLearningLevel.UNAVAILABLE, result.level)
     }
 
     private fun report(

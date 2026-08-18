@@ -53,7 +53,8 @@ FILE_DIRS = {
 ANDROID_PREFIX = re.compile(r"^android[:.]")
 
 FORMAT_ARG = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z]")
-POSITIONAL = re.compile(r"%(\d+)\$([a-zA-Z])")
+# Positional argument including any flags, width and precision: %1$d, %2$+.1f
+POSITIONAL = re.compile(r"%(\d+)\$[-#+ 0,(]*\d*(?:\.\d+)?([a-zA-Z])")
 
 
 class Problems:

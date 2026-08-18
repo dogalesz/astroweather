@@ -5,6 +5,7 @@ import com.astroweather.data.model.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import java.time.ZonedDateTime
+import java.util.Locale
 
 class DeepSeekRepository(private val api: DeepSeekApi) {
 
@@ -51,12 +52,12 @@ class DeepSeekRepository(private val api: DeepSeekApi) {
             sb.append("\"name\":\"${c.name}\",")
             if (c.commonName != null) sb.append("\"common_name\":\"${c.commonName}\",")
             sb.append("\"type\":\"${c.type}\",")
-            if (c.magnitude != null) sb.append("\"magnitude\":${String.format("%.1f", c.magnitude)},")
+            if (c.magnitude != null) sb.append("\"magnitude\":${String.format(Locale.ROOT, "%.1f", c.magnitude)},")
             sb.append("\"peak_altitude_deg\":${c.peakAltitudeDeg.toInt()},")
             sb.append("\"peak_time\":\"${c.peakTimeTonightUtc}\",")
             sb.append("\"moon_separation_deg\":${c.moonSeparationDeg.toInt()},")
             sb.append("\"darkness_overlap_minutes\":${c.darknessOverlapMinutes},")
-            sb.append("\"score\":${String.format("%.1f", c.score)}")
+            sb.append("\"score\":${String.format(Locale.ROOT, "%.1f", c.score)}")
             sb.append("}")
             if (i < candidates.lastIndex) sb.append(",")
             sb.append("\n")
@@ -79,7 +80,7 @@ class DeepSeekRepository(private val api: DeepSeekApi) {
         val date = java.time.LocalDate.now().toString()
         val moonSet = moonSetTime ?: "N/A"
 
-        return """Tonight's conditions at ${String.format("%.1f", kotlin.math.abs(latitude))}°$latDir, ${String.format("%.1f", kotlin.math.abs(longitude))}°$lonDir:
+        return """Tonight's conditions at ${String.format(Locale.ROOT, "%.1f", kotlin.math.abs(latitude))}°$latDir, ${String.format(Locale.ROOT, "%.1f", kotlin.math.abs(longitude))}°$lonDir:
 - Date: $date
 - Astronomical darkness: ${conditions.astroStart} – ${conditions.astroEnd} local time
 - Seeing index: ${conditions.seeingIndex}/5
@@ -156,7 +157,7 @@ Return this exact JSON structure:
             PlannedObject(
                 name = c.commonName ?: c.name,
                 type = c.type,
-                reason = "score ${String.format("%.0f", c.score)} — alt ${c.peakAltitudeDeg.toInt()}°, moon sep ${c.moonSeparationDeg.toInt()}°",
+                reason = "score ${String.format(Locale.ROOT, "%.0f", c.score)} — alt ${c.peakAltitudeDeg.toInt()}°, moon sep ${c.moonSeparationDeg.toInt()}°",
                 bestTime = c.peakTimeTonightUtc,
                 priority = when {
                     c.score >= 70 -> Priority.HIGH

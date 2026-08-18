@@ -14,6 +14,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.*
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 data class CalibrationStar(
     val name: String,
@@ -60,12 +62,12 @@ fun CalibrationSheet(
                 .padding(bottom = 32.dp)
         ) {
             Text(
-                text = "CALIBRATION",
+                text = stringResource(R.string.pointer_calibration_heading),
                 style = SectionLabel.copy(letterSpacing = 1.5.sp)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Point your phone at a known star, then tap it below.",
+                text = stringResource(R.string.pointer_calibration_body),
                 style = BodySmall.copy(color = TextSecondary)
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -103,7 +105,7 @@ fun CalibrationSheet(
                         )
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = "az %.1f°  alt %.1f°".format(info.azimuthDeg, info.altitudeDeg),
+                                text = stringResource(R.string.pointer_az_alt, info.azimuthDeg, info.altitudeDeg),
                                 style = MonoData.copy(
                                     fontSize = 11.sp,
                                     color = if (isVisible) TextSecondary else TextVeryMuted
@@ -111,7 +113,7 @@ fun CalibrationSheet(
                             )
                             if (!isVisible) {
                                 Text(
-                                    text = "below horizon",
+                                    text = stringResource(R.string.objects_below_horizon),
                                     style = SectionLabel.copy(fontSize = 9.sp, color = AccentRed)
                                 )
                             }
@@ -142,7 +144,7 @@ fun CalibrationSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "clear calibration",
+                        text = stringResource(R.string.pointer_clear_calibration),
                         style = MonoData.copy(fontSize = 12.sp, color = AccentRed)
                     )
                 }

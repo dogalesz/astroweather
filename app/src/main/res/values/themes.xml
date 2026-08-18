@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch theme, which is what the user sees for the few frames before Compose
+  draws. It matches the app background so start-up does not flash a light panel at
+  a dark-adapted eye.
+
+  Note that orientation is deliberately not constrained here. A previous version
+  set android:screenOrientation in the theme, which does nothing — it is an
+  activity attribute, not a theme one — so the app rotated regardless. Rotation is
+  now supported properly instead: every screen is a vertical scroll that reflows,
+  and locking portrait would break tablets and unfolded devices, where Android
+  ignores the lock anyway.
+-->
 <resources>
     <style name="Theme.AstroWeather" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#111111</item>
-        <item name="android:statusBarColor">#00000000</item>
-        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowBackground">@color/background_primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:screenOrientation">portrait</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>

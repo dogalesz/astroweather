@@ -25,6 +25,11 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import com.astroweather.ui.format.formatDayMonth
+import com.astroweather.ui.format.labelRes
+import java.time.LocalDate
 
 @Composable
 fun ObservationJournalScreen(
@@ -37,6 +42,11 @@ fun ObservationJournalScreen(
     val scope = rememberCoroutineScope()
     var editingEntry by remember { mutableStateOf<ObservationJournalEntry?>(null) }
     var showNewEntry by remember { mutableStateOf(false) }
+    // A new entry gets a name the user can recognise later, in their language.
+    val defaultEntryTitle = stringResource(
+        R.string.journal_default_title,
+        formatDayMonth(LocalContext.current, LocalDate.now())
+    )
 
     Column(
         modifier = Modifier
@@ -55,13 +65,13 @@ fun ObservationJournalScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Your observation journal is empty",
+                    text = stringResource(R.string.journal_empty),
                     style = TitleLarge,
                     modifier = Modifier.semantics { heading() }
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Save the forecast, your targets, and field notes together after a session.",
+                    text = stringResource(R.string.journal_empty_detail),
                     style = BodySmall.copy(color = TextSecondary)
                 )
             }
@@ -92,13 +102,15 @@ fun ObservationJournalScreen(
                 contentColor = BackgroundPrimary
             )
         ) {
-            Text(if (forecast == null) "forecast needed to log tonight" else "log tonight's session")
+            Text(stringResource(R.string.journal_new))
         }
     }
 
     val draft = when {
         editingEntry != null -> editingEntry
-        showNewEntry -> forecast?.let(ObservationJournalEntry::prefilled)
+        showNewEntry -> forecast?.let {
+            ObservationJournalEntry.prefilled(forecast = it, title = defaultEntryTitle)
+        }
         else -> null
     }
     if (draft != null) {
@@ -137,10 +149,10 @@ private fun JournalTopBar(onBack: () -> Unit) {
             onClick = onBack,
             modifier = Modifier.heightIn(min = 48.dp)
         ) {
-            Text("← back", color = AccentAmber)
+            Text(stringResource(R.string.action_back), color = AccentAmber)
         }
         Text(
-            text = "observation journal",
+            text = stringResource(R.string.journal_title),
             style = TitleLarge,
             modifier = Modifier
                 .padding(start = 8.dp)
@@ -172,11 +184,20 @@ private fun JournalEntryCard(
         Text(observedAt, style = MonoData.copy(fontSize = 12.sp, color = TextMuted))
         Spacer(Modifier.height(10.dp))
         Text(
-            "${entry.forecastCloudPercent}% cloud · seeing ${entry.forecastSeeingScore}/5 · moon ${entry.forecastMoonPercent}%",
+            stringResource(
+                R.string.journal_snapshot,
+                entry.forecastCloudPercent,
+                entry.forecastSeeingScore,
+                entry.bestWindowStart,
+                entry.bestWindowEnd
+            ),
             style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
         )
         Text(
-            "window ${entry.bestWindowStart}–${entry.bestWindowEnd} · confidence ${entry.forecastConfidenceLabel}",
+            stringResource(
+                R.string.footer_confidence,
+                stringResource(entry.forecastConfidenceLevel.labelRes)
+            ),
             style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
         )
         if (entry.notes.isNotBlank()) {
@@ -205,14 +226,14 @@ private fun JournalEntryDialog(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("title") },
+                    label = { Text(stringResource(R.string.journal_field_title)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("field notes") },
+                    label = { Text(stringResource(R.string.journal_field_notes)) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -226,14 +247,14 @@ private fun JournalEntryDialog(
             TextButton(
                 onClick = { onSave(entry.copy(title = title.trim(), notes = notes.trim())) },
                 enabled = title.isNotBlank()
-            ) { Text("save") }
+            ) { Text(stringResource(R.string.action_save)) }
         },
         dismissButton = {
             Row {
                 if (onDelete != null) {
-                    TextButton(onClick = onDelete) { Text("delete", color = AccentRed) }
+                    TextButton(onClick = onDelete) { Text(stringResource(R.string.journal_delete), color = AccentRed) }
                 }
-                TextButton(onClick = onDismiss) { Text("cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
             }
         },
         containerColor = BackgroundSurface,

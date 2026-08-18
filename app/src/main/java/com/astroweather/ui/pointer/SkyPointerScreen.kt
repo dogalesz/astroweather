@@ -6,7 +6,6 @@ import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,6 +21,8 @@ import androidx.compose.material3.Text
 import com.astroweather.ui.pointer.components.*
 import com.astroweather.ui.theme.*
 import com.astroweather.viewmodel.SkyPointerViewModel
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun SkyPointerScreen(
@@ -30,6 +31,7 @@ fun SkyPointerScreen(
 ) {
     val context = LocalContext.current
     val sensorManager = remember { context.getSystemService(SensorManager::class.java) }
+    val backLabel = stringResource(R.string.action_back)
 
     val targetAz by viewModel.targetAz.collectAsState()
     val targetAlt by viewModel.targetAlt.collectAsState()
@@ -90,18 +92,18 @@ fun SkyPointerScreen(
                         .heightIn(min = 48.dp)
                         .semantics {
                             role = Role.Button
-                            contentDescription = "Back"
+                            contentDescription = backLabel
                         }
                         .padding(horizontal = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "← back",
+                        text = stringResource(R.string.action_back),
                         style = MonoData.copy(fontSize = 13.sp, color = AccentAmber)
                     )
                 }
                 Text(
-                    text = "sky pointer",
+                    text = stringResource(R.string.pointer_title_short),
                     style = SectionLabel.copy(letterSpacing = 1.5.sp)
                 )
                 Box(
@@ -134,16 +136,16 @@ fun SkyPointerScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text(text = "TARGET", style = SectionLabel.copy(fontSize = 9.sp))
+                    Text(text = stringResource(R.string.pointer_target), style = SectionLabel.copy(fontSize = 9.sp))
                     Text(
-                        text = "az %.1f°  alt %.1f°".format(targetAz, targetAlt),
+                        text = stringResource(R.string.pointer_az_alt, targetAz, targetAlt),
                         style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "PHONE", style = SectionLabel.copy(fontSize = 9.sp))
+                    Text(text = stringResource(R.string.pointer_phone), style = SectionLabel.copy(fontSize = 9.sp))
                     Text(
-                        text = "az %.1f°  alt %.1f°".format(phoneAzimuth, phonePitch),
+                        text = stringResource(R.string.pointer_az_alt, phoneAzimuth, phonePitch),
                         style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
                     )
                 }

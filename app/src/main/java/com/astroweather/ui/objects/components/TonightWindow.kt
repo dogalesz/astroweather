@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -15,9 +14,10 @@ import androidx.compose.material3.Text
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
 import java.time.LocalDateTime
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 private val timeFmt = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -34,7 +34,7 @@ fun TonightWindow(
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text(text = "TONIGHT'S WINDOW", style = SectionLabel)
+        Text(text = stringResource(R.string.objects_tonight_window_heading), style = SectionLabel)
         Spacer(modifier = Modifier.height(12.dp))
 
         val now = LocalDateTime.now()
@@ -126,7 +126,7 @@ fun TonightWindow(
                 )
             } else {
                 Text(
-                    text = "not visible",
+                    text = stringResource(R.string.objects_not_visible),
                     style = MonoData.copy(fontSize = 10.sp, color = AccentRed)
                 )
             }

@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Widget metadata.
+
+  resizeMode lets the user choose how much detail they want: the layout responds
+  to the size given rather than clipping a fixed design. updatePeriodMillis is
+  the platform minimum of 30 minutes; the app also pushes an update whenever it
+  refreshes a forecast, so the widget is normally fresher than this floor.
+-->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="180dp"
-    android:minHeight="110dp"
+    android:minWidth="140dp"
+    android:minHeight="70dp"
+    android:minResizeWidth="140dp"
+    android:minResizeHeight="70dp"
     android:targetCellWidth="2"
     android:targetCellHeight="1"
+    android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_loading"
     android:description="@string/widget_description"

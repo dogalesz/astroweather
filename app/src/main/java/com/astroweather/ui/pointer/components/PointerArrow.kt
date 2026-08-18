@@ -20,6 +20,8 @@ import com.astroweather.ui.theme.AccentGreen
 import com.astroweather.ui.theme.AccentRed
 import com.astroweather.ui.theme.Divider
 import kotlin.math.atan2
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun PointerArrow(
@@ -28,6 +30,7 @@ fun PointerArrow(
     totalError: Double,
     modifier: Modifier = Modifier
 ) {
+    val guideLabel = stringResource(R.string.pointer_arrow_a11y)
     val arrowColor = when {
         totalError < 0.5 -> AccentGreen
         totalError < 5.0 -> AccentAmber
@@ -54,7 +57,7 @@ fun PointerArrow(
         modifier = modifier
             .size(280.dp)
             .semantics {
-                contentDescription = "Telescope pointing guide"
+                contentDescription = guideLabel
                 stateDescription = "$spokenDirection, ${totalError.toInt()} degrees away"
             }
     ) {

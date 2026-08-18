@@ -23,8 +23,10 @@ import com.astroweather.viewmodel.PlannerState
 import com.astroweather.viewmodel.TonightViewModel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
-import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import androidx.compose.ui.platform.LocalContext
+import com.astroweather.ui.format.formatFullDate
 
 @Composable
 fun TonightScreen(
@@ -91,7 +93,7 @@ fun TonightScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "location required",
+                                text = stringResource(R.string.permission_location_required),
                                 style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
                             )
                             Spacer(modifier = Modifier.height(12.dp))
@@ -104,7 +106,7 @@ fun TonightScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "allow location",
+                                    text = stringResource(R.string.permission_location_allow),
                                     style = MonoData.copy(fontSize = 13.sp, color = AccentAmber)
                                 )
                             }
@@ -121,7 +123,7 @@ fun TonightScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "computing candidates…",
+                                text = stringResource(R.string.plan_computing),
                                 style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
                             )
                         }
@@ -137,7 +139,7 @@ fun TonightScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "asking deepseek…",
+                                text = stringResource(R.string.plan_refining),
                                 style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
                             )
                         }
@@ -156,7 +158,7 @@ fun TonightScreen(
                                     .padding(horizontal = 20.dp, vertical = 8.dp)
                             ) {
                                 Text(
-                                    text = "ai unavailable — showing scored candidates",
+                                    text = stringResource(R.string.plan_offline_note),
                                     style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                                 )
                             }
@@ -179,7 +181,7 @@ fun TonightScreen(
                     // Object list label
                     item {
                         Text(
-                            text = "RECOMMENDED OBJECTS",
+                            text = stringResource(R.string.plan_recommended),
                             style = SectionLabel.copy(letterSpacing = 1.2.sp),
                             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)
                         )
@@ -205,7 +207,7 @@ fun TonightScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "regenerate",
+                                text = stringResource(R.string.plan_regenerate),
                                 style = MonoData.copy(fontSize = 11.sp, color = TextMuted)
                             )
                         }
@@ -233,7 +235,7 @@ fun TonightScreen(
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = "retry",
+                                text = stringResource(R.string.action_retry),
                                 style = MonoData.copy(fontSize = 11.sp, color = AccentAmber),
                                 modifier = Modifier.clickable { viewModel.plan() }
                                     .heightIn(min = 48.dp)
@@ -258,9 +260,7 @@ fun TonightScreen(
 
 @Composable
 private fun TopBar(onOpenJournal: () -> Unit) {
-    val today = LocalDate.now()
-    val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()).lowercase()
-    val dateStr = today.format(DateTimeFormatter.ofPattern("d MMM yyyy")).lowercase()
+
 
     Row(
         modifier = Modifier
@@ -270,7 +270,7 @@ private fun TopBar(onOpenJournal: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            text = "tonight",
+            text = stringResource(R.string.plan_title),
             style = BodySmall.copy(
                 fontSize = 20.sp,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
@@ -279,7 +279,7 @@ private fun TopBar(onOpenJournal: () -> Unit) {
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "$dayName $dateStr",
+                text = formatFullDate(LocalContext.current, LocalDate.now()),
                 style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -292,7 +292,7 @@ private fun TopBar(onOpenJournal: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "journal",
+                    text = stringResource(R.string.plan_journal),
                     style = MonoData.copy(fontSize = 12.sp, color = AccentAmber)
                 )
             }
@@ -322,7 +322,7 @@ private fun TelescopeStrip(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "set your telescope to begin",
+                text = stringResource(R.string.equipment_not_set),
                 style = MonoData.copy(fontSize = 12.sp, color = AccentAmber)
             )
         }
@@ -336,13 +336,23 @@ private fun TelescopeStrip(
         ) {
             Column {
                 Text(
-                    text = "SCOPE",
+                    text = stringResource(R.string.equipment_heading),
                     style = SectionLabel.copy(fontSize = 9.sp, letterSpacing = 1.sp)
                 )
                 Spacer(modifier = Modifier.height(2.dp))
-                val focalRatioStr = profile.focalRatio?.let { "f/${String.format("%.0f", it)}" } ?: "—"
+                val focalRatio = profile.focalRatio
+                    ?.let { stringResource(R.string.equipment_focal_ratio, it) }
+                    ?: stringResource(R.string.equipment_focal_ratio_unknown)
                 Text(
-                    text = "${profile.apertureMm}mm · $focalRatioStr · lim. mag ${String.format("%.1f", profile.limitingMagnitude)}",
+                    text = stringResource(
+                        R.string.equipment_summary,
+                        profile.apertureMm,
+                        focalRatio,
+                        stringResource(
+                            R.string.equipment_magnitude_value,
+                            profile.limitingMagnitude
+                        )
+                    ),
                     style = MonoData.copy(fontSize = 13.sp, color = TextSecondary)
                 )
             }
@@ -354,7 +364,7 @@ private fun TelescopeStrip(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "change",
+                    text = stringResource(R.string.equipment_change),
                     style = MonoData.copy(fontSize = 12.sp, color = TextSecondary)
                 )
             }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,10 +22,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,13 +35,12 @@ import androidx.compose.ui.unit.dp
 import com.astroweather.R
 import com.astroweather.data.model.AstroForecast
 import com.astroweather.ui.components.CloudLayers
-import com.astroweather.ui.components.FiveDayOutlook
 import com.astroweather.ui.components.Footer
-import com.astroweather.ui.components.HourlyChart
-import com.astroweather.ui.components.StatRow
+import com.astroweather.ui.components.KeyMetrics
+import com.astroweather.ui.components.NightTimeline
+import com.astroweather.ui.components.NightsAhead
 import com.astroweather.ui.components.TopBar
-import com.astroweather.ui.components.VerdictSeeing
-import com.astroweather.ui.settings.SettingsBottomSheet
+import com.astroweather.ui.components.VerdictHero
 import com.astroweather.ui.theme.AccentAmber
 import com.astroweather.ui.theme.AccentRed
 import com.astroweather.ui.theme.BackgroundPrimary
@@ -52,6 +48,14 @@ import com.astroweather.ui.theme.BodySmall
 import com.astroweather.ui.theme.TextPrimary
 import com.astroweather.ui.theme.TitleLarge
 
+/**
+ * The main screen: tonight, in the order an observer asks about it.
+ *
+ * Verdict, then the dark window, then the four measurements that explain the
+ * verdict, then the hour-by-hour detail. Everything needed for the go/no-go
+ * decision sits in the first screenful; the rest is there for the observer who
+ * wants to know *why*.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AstroWeatherScreen(
@@ -62,37 +66,30 @@ fun AstroWeatherScreen(
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onPlanTonight: (() -> Unit)? = null,
-    onCreateAlert: (() -> Unit)? = null,
-    onOpenSiteCalibration: (() -> Unit)? = null
+    onOpenAlerts: (() -> Unit)? = null,
+    onOpenSettings: () -> Unit = {}
 ) {
-    var showAlertSettings by remember { mutableStateOf(false) }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(BackgroundPrimary)
     ) {
         when {
-            isLoading && forecast == null -> LoadingState()
-            error != null && forecast == null -> ErrorState(error = error, onRetry = onRetry)
             forecast != null -> ForecastContent(
                 forecast = forecast,
                 refreshError = error,
                 isRefreshing = isRefreshing,
                 onRefresh = onRefresh,
                 onPlanTonight = onPlanTonight,
-                onCreateAlert = onCreateAlert ?: { showAlertSettings = true },
-                onOpenSiteCalibration = onOpenSiteCalibration
+                onOpenAlerts = onOpenAlerts,
+                onOpenSettings = onOpenSettings
             )
-            else -> EmptyState(onRefresh = onRefresh)
+            isLoading -> LoadingState()
+            else -> EmptyState(
+                detail = error ?: stringResource(R.string.forecast_empty_detail),
+                onRetry = onRetry
+            )
         }
-    }
-
-    if (showAlertSettings) {
-        SettingsBottomSheet(
-            onDismiss = { showAlertSettings = false },
-            onOpenSiteCalibration = onOpenSiteCalibration
-        )
     }
 }
 
@@ -104,25 +101,9 @@ private fun ForecastContent(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     onPlanTonight: (() -> Unit)?,
-    onCreateAlert: (() -> Unit)?,
-    onOpenSiteCalibration: (() -> Unit)?
+    onOpenAlerts: (() -> Unit)?,
+    onOpenSettings: () -> Unit
 ) {
-    val calculatedConfidence = forecast.forecastConfidence
-    val hasCalculatedConfidence = calculatedConfidence.availableSources.isNotEmpty()
-    val confidence = if (hasCalculatedConfidence) {
-        calculatedConfidence.label
-    } else {
-        when {
-            forecast.seeing != null && forecast.astronomy != null -> {
-                stringResource(R.string.confidence_high)
-            }
-            forecast.seeing != null || forecast.astronomy != null -> {
-                stringResource(R.string.confidence_medium)
-            }
-            else -> stringResource(R.string.confidence_limited)
-        }
-    }
-
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
@@ -131,7 +112,9 @@ private fun ForecastContent(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 720.dp)
+                // Capped so the layout stays readable on a tablet or unfolded
+                // device instead of stretching a two-column grid across 12 inches.
+                .widthIn(max = 640.dp)
                 .align(Alignment.TopCenter),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
@@ -139,44 +122,45 @@ private fun ForecastContent(
                 TopBar(
                     forecast = forecast,
                     onRefresh = onRefresh,
-                    onOpenSiteCalibration = onOpenSiteCalibration
+                    onOpenSettings = onOpenSettings
                 )
             }
 
             if (!refreshError.isNullOrBlank()) {
-                item { CachedForecastWarning(error = refreshError) }
+                item { StaleForecastNotice(error = refreshError) }
             }
 
             item {
-                VerdictSeeing(
+                VerdictHero(
                     forecast = forecast,
                     onPlanTonight = onPlanTonight,
-                    onCreateAlert = onCreateAlert
+                    onOpenAlerts = onOpenAlerts
                 )
             }
-            item { HourlyChart(forecast = forecast) }
-            item { StatRow(forecast = forecast) }
+            item { KeyMetrics(forecast = forecast) }
+            item { NightTimeline(forecast = forecast) }
             item { CloudLayers(forecast = forecast) }
-            item { FiveDayOutlook(forecast = forecast) }
+            item { NightsAhead(forecast = forecast) }
             item {
                 Spacer(modifier = Modifier.height(16.dp))
                 Footer(
-                    lastUpdated = forecast.lastUpdated,
-                    confidence = confidence,
-                    confidenceScore = calculatedConfidence.score.takeIf {
-                        hasCalculatedConfidence
-                    },
-                    confidenceSummary = calculatedConfidence.summary.takeIf {
-                        hasCalculatedConfidence
-                    }
+                    updatedAt = forecast.updatedAt,
+                    confidence = forecast.forecastConfidence
                 )
             }
         }
     }
 }
 
+/**
+ * Shown when a refresh failed but a previous forecast is still on screen.
+ *
+ * Keeping the old data visible matters: dark sites have poor signal, and a
+ * forecast from an hour ago beats an error page. Saying it is stale is the part
+ * that keeps it honest.
+ */
 @Composable
-private fun CachedForecastWarning(error: String) {
+private fun StaleForecastNotice(error: String) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -184,7 +168,7 @@ private fun CachedForecastWarning(error: String) {
             .semantics { liveRegion = LiveRegionMode.Polite },
         color = AccentRed.copy(alpha = 0.12f),
         contentColor = TextPrimary,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(12.dp)
     ) {
         Text(
             text = stringResource(R.string.cached_forecast_warning, error),
@@ -224,33 +208,14 @@ private fun LoadingState() {
     }
 }
 
+/**
+ * One empty state rather than separate "error" and "nothing yet" screens.
+ *
+ * From the observer's side those are the same situation — no forecast, one button
+ * to fix it — and a distinct error screen only adds a wall to read.
+ */
 @Composable
-private fun ErrorState(error: String, onRetry: () -> Unit) {
-    FullScreenMessage(
-        title = stringResource(R.string.forecast_unavailable),
-        detail = error,
-        actionLabel = stringResource(R.string.action_retry),
-        onAction = onRetry
-    )
-}
-
-@Composable
-private fun EmptyState(onRefresh: () -> Unit) {
-    FullScreenMessage(
-        title = stringResource(R.string.forecast_empty),
-        detail = stringResource(R.string.forecast_empty_detail),
-        actionLabel = stringResource(R.string.action_refresh),
-        onAction = onRefresh
-    )
-}
-
-@Composable
-private fun FullScreenMessage(
-    title: String,
-    detail: String,
-    actionLabel: String,
-    onAction: () -> Unit
-) {
+private fun EmptyState(detail: String, onRetry: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -260,7 +225,7 @@ private fun FullScreenMessage(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = title,
+            text = stringResource(R.string.forecast_unavailable),
             style = TitleLarge,
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() }
@@ -273,14 +238,14 @@ private fun FullScreenMessage(
         )
         Spacer(modifier = Modifier.height(20.dp))
         Button(
-            onClick = onAction,
+            onClick = onRetry,
             modifier = Modifier.heightIn(min = 48.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = AccentAmber,
                 contentColor = Color(0xFF15100A)
             )
         ) {
-            Text(text = actionLabel)
+            Text(text = stringResource(R.string.action_retry))
         }
     }
 }

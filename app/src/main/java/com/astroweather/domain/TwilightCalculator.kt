@@ -18,7 +18,16 @@ object TwilightCalculator {
         val astronomicalDusk: LocalDateTime,
         val astronomicalDawn: LocalDateTime,
         val nauticalDawn: LocalDateTime,
-        val civilDawn: LocalDateTime
+        val civilDawn: LocalDateTime,
+        /**
+         * False when the Sun never reaches 18 degrees below the horizon, so the
+         * astronomical values above are approximations rather than real times.
+         * Above roughly 49 degrees latitude this happens every midsummer, and the
+         * UI must say so instead of promising darkness that will not come.
+         */
+        val hasAstronomicalNight: Boolean = true,
+        /** False when the Sun never reaches 12 degrees below the horizon either. */
+        val hasNauticalNight: Boolean = true
     )
 
     fun calculate(
@@ -81,13 +90,20 @@ object TwilightCalculator {
             altitude = altitude
         )?.toLocalDateTime(zoneId)
 
+        val astronomicalDusk = dusk(ASTRONOMICAL_ALTITUDE)
+        val astronomicalDawn = dawn(ASTRONOMICAL_ALTITUDE)
+        val nauticalDusk = dusk(NAUTICAL_ALTITUDE)
+        val nauticalDawn = dawn(NAUTICAL_ALTITUDE)
+
         return TwilightTimes(
             civilDusk = dusk(CIVIL_ALTITUDE) ?: sunset.plusMinutes(30),
-            nauticalDusk = dusk(NAUTICAL_ALTITUDE) ?: sunset.plusMinutes(60),
-            astronomicalDusk = dusk(ASTRONOMICAL_ALTITUDE) ?: sunset.plusMinutes(90),
-            astronomicalDawn = dawn(ASTRONOMICAL_ALTITUDE) ?: sunrise.minusMinutes(90),
-            nauticalDawn = dawn(NAUTICAL_ALTITUDE) ?: sunrise.minusMinutes(60),
-            civilDawn = dawn(CIVIL_ALTITUDE) ?: sunrise.minusMinutes(30)
+            nauticalDusk = nauticalDusk ?: sunset.plusMinutes(60),
+            astronomicalDusk = astronomicalDusk ?: sunset.plusMinutes(90),
+            astronomicalDawn = astronomicalDawn ?: sunrise.minusMinutes(90),
+            nauticalDawn = nauticalDawn ?: sunrise.minusMinutes(60),
+            civilDawn = dawn(CIVIL_ALTITUDE) ?: sunrise.minusMinutes(30),
+            hasAstronomicalNight = astronomicalDusk != null && astronomicalDawn != null,
+            hasNauticalNight = nauticalDusk != null && nauticalDawn != null
         )
     }
 

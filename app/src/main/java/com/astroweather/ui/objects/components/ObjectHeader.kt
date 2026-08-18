@@ -11,7 +11,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import com.astroweather.data.model.SearchResult
-import com.astroweather.data.model.SolarBody
 import com.astroweather.domain.AstronomyCalculator
 import com.astroweather.ui.theme.*
 

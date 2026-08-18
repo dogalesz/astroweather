@@ -10,6 +10,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
+import java.util.Locale
 
 @Composable
 fun ErrorReadout(
@@ -18,11 +21,18 @@ fun ErrorReadout(
     altError: Double,
     modifier: Modifier = Modifier
 ) {
+    val errorDescription = stringResource(
+        R.string.pointer_error_a11y,
+        formatDeg(totalError),
+        formatSignedDeg(azError),
+        formatSignedDeg(altError)
+    )
+
     Column(
         modifier = modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
-                contentDescription = "Total pointing error ${formatDeg(totalError)}. Azimuth ${formatSignedDeg(azError)}. Altitude ${formatSignedDeg(altError)}."
+                contentDescription = errorDescription
             }
             .padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -41,7 +51,7 @@ fun ErrorReadout(
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
-            text = "total error",
+            text = stringResource(R.string.pointer_total_error),
             style = SectionLabel
         )
 
@@ -58,7 +68,7 @@ fun ErrorReadout(
                     style = MonoData.copy(fontSize = 14.sp)
                 )
                 Text(
-                    text = "az",
+                    text = stringResource(R.string.pointer_az_short),
                     style = SectionLabel.copy(fontSize = 10.sp)
                 )
             }
@@ -68,7 +78,7 @@ fun ErrorReadout(
                     style = MonoData.copy(fontSize = 14.sp)
                 )
                 Text(
-                    text = "alt",
+                    text = stringResource(R.string.pointer_alt_short),
                     style = SectionLabel.copy(fontSize = 10.sp)
                 )
             }
@@ -76,21 +86,20 @@ fun ErrorReadout(
     }
 }
 
-private fun formatDeg(deg: Double): String {
-    return if (deg < 1.0) {
-        val arcmin = deg * 60.0
-        "%.1f′".format(arcmin)
-    } else {
-        "%.1f°".format(deg)
-    }
+// Below one degree the reading is shown in arcminutes, which is the unit an
+// observer actually thinks in when they are close to the target. The locale is
+// explicit so the decimal separator follows the user's language.
+private fun formatDeg(deg: Double): String = if (deg < 1.0) {
+    String.format(Locale.getDefault(), "%.1f\u2032", deg * 60.0)
+} else {
+    String.format(Locale.getDefault(), "%.1f\u00B0", deg)
 }
 
 private fun formatSignedDeg(deg: Double): String {
     val sign = if (deg >= 0) "+" else ""
     return if (kotlin.math.abs(deg) < 1.0) {
-        val arcmin = deg * 60.0
-        "%s%.1f′".format(sign, arcmin)
+        String.format(Locale.getDefault(), "%s%.1f\u2032", sign, deg * 60.0)
     } else {
-        "%s%.1f°".format(sign, deg)
+        String.format(Locale.getDefault(), "%s%.1f\u00B0", sign, deg)
     }
 }

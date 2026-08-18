@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtObjectDeclaration
 import org.jetbrains.kotlin.psi.KtProperty
 import org.jetbrains.kotlin.psi.KtTypeAlias
+import org.jetbrains.kotlin.psi.KtLambdaArgument
 import org.jetbrains.kotlin.psi.KtValueArgument
 import java.io.File
 
@@ -97,6 +98,15 @@ fun main(args: Array<String>) {
         val importedNames = ktFile.importDirectives.mapNotNull { directive ->
             directive.aliasName ?: directive.importedFqName?.shortName()?.asString()
         }.toSet()
+        // Simple name -> the package it was imported from, so a name this project
+        // also declares is not confused with a library's identically named one.
+        val importedFrom = ktFile.importDirectives
+            .filter { it.aliasName == null && !it.isAllUnder }
+            .mapNotNull { directive ->
+                val fq = directive.importedFqName ?: return@mapNotNull null
+                fq.shortName().asString() to fq.parent().asString()
+            }
+            .toMap()
         val starImports = ktFile.importDirectives
             .filter { it.isAllUnder }
             .mapNotNull { it.importedFqName?.asString() }
@@ -134,14 +144,18 @@ fun main(args: Array<String>) {
             val parameters = declaration.parameters ?: return@collect
             // Only judge a call we are certain binds to this declaration: the
             // file imports it by name, or declares it in the same package.
-            val bindsHere = callee in importedNames || declaration.packageName == packageName
+            val bindsHere = declaration.packageName == packageName ||
+                importedFrom[callee] == declaration.packageName
             if (!bindsHere) return@collect
             if (parameters.any { it.isVararg }) return@collect
 
-            val arguments = element.valueArguments.filterIsInstance<KtValueArgument>()
+            // A trailing lambda is itself a KtValueArgument, so it must be excluded
+            // from the positional count or it is counted twice.
+            val arguments = element.valueArguments
+                .filterIsInstance<KtValueArgument>()
+                .filter { it !is KtLambdaArgument }
             val named = arguments.mapNotNull { it.getArgumentName()?.asName?.asString() }
             val positional = arguments.count { it.getArgumentName() == null }
-            // A trailing lambda binds the last parameter.
             val trailing = element.lambdaArguments.size
 
             named.forEach { argumentName ->
@@ -185,6 +199,10 @@ fun main(args: Array<String>) {
             val declaration = unique[name] ?: return@collect
             if (declaration.packageName == packageName) return@collect
             if (name in importedNames) return@collect
+            // A nested reference such as Outer.Inner is resolved by its qualifier,
+            // whether it appears as a type, a value, or the callee of a call.
+            if (previousMeaningfulTextIsDot(element)) return@collect
+            if (isQualifiedSelector(element)) return@collect
             if (declaration.packageName in starImports) return@collect
             if (name in localNames) return@collect
             println(
@@ -198,6 +216,32 @@ fun main(args: Array<String>) {
     println("checked ${files.size} file(s), $problems cross-file problem(s)")
     Disposer.dispose(disposable)
     if (problems > 0) System.exit(1)
+}
+
+/**
+ * True when [element] is what a qualified expression selects, including when it
+ * is the callee of a call: in `Outer.Inner(x)` the name `Inner` is reached
+ * through `Outer` and is not a top-level reference.
+ */
+private fun isQualifiedSelector(element: PsiElement): Boolean {
+    var node: PsiElement = element
+    while (true) {
+        val parent = node.parent
+        if (parent is KtCallExpression && parent.calleeExpression == node) {
+            node = parent
+            continue
+        }
+        return parent is KtQualifiedExpression && parent.selectorExpression == node
+    }
+}
+
+/** True when the token before [element], ignoring whitespace, is a dot. */
+private fun previousMeaningfulTextIsDot(element: PsiElement): Boolean {
+    var sibling = element.prevSibling
+    while (sibling != null && sibling.text.isBlank()) {
+        sibling = sibling.prevSibling
+    }
+    return sibling?.text == "."
 }
 
 private fun collect(element: PsiElement, action: (PsiElement) -> Unit) {

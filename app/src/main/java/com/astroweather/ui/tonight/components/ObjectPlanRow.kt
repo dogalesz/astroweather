@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import com.astroweather.data.model.PlannedObject
 import com.astroweather.data.model.Priority
 import com.astroweather.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.astroweather.R
 
 @Composable
 fun ObjectPlanRow(
@@ -28,13 +30,28 @@ fun ObjectPlanRow(
         Priority.MEDIUM -> AccentAmber
         Priority.LOW -> TextMuted
     }
+    val priorityLabel = stringResource(
+        when (obj.priority) {
+            Priority.HIGH -> R.string.plan_priority_high
+            Priority.MEDIUM -> R.string.plan_priority_medium
+            Priority.LOW -> R.string.plan_priority_low
+        }
+    )
+    val rowDescription = stringResource(
+        R.string.plan_object_a11y,
+        obj.name,
+        priorityLabel,
+        obj.bestTime,
+        obj.peakAltitudeDeg.toInt(),
+        obj.reason
+    )
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
                 role = Role.Button
-                contentDescription = "${obj.name}, ${obj.priority.name.lowercase()} priority, best at ${obj.bestTime}, peak altitude ${obj.peakAltitudeDeg.toInt()} degrees. ${obj.reason}"
+                contentDescription = rowDescription
             }
             .clickable(onClick = onClick)
     ) {
@@ -76,7 +93,11 @@ fun ObjectPlanRow(
             // Row 2: type · reason
             Row(modifier = Modifier.padding(start = 18.dp)) {
                 Text(
-                    text = "${obj.type.uppercase().replace("_", " ")} · ${obj.reason}",
+                    text = stringResource(
+                        R.string.plan_object_summary,
+                        obj.type.replace("_", " "),
+                        obj.reason
+                    ),
                     style = SectionLabel.copy(fontSize = 11.sp, color = TextMuted, letterSpacing = 0.5.sp),
                     maxLines = 1
                 )

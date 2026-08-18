@@ -5,10 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -21,12 +19,15 @@ import com.astroweather.ui.calibration.SiteCalibrationScreen
 import com.astroweather.ui.journal.ObservationJournalScreen
 import com.astroweather.ui.objects.ObjectTrackerScreen
 import com.astroweather.ui.pointer.SkyPointerScreen
+import com.astroweather.ui.settings.SettingsScreen
 import com.astroweather.ui.tonight.TonightScreen
 import com.astroweather.viewmodel.AstroWeatherViewModel
 import com.astroweather.viewmodel.ObjectTrackerViewModel
 import com.astroweather.viewmodel.SkyPointerViewModel
 import com.astroweather.viewmodel.SkyPointerViewModelFactory
 import com.astroweather.viewmodel.TonightViewModel
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 object Routes {
     const val WEATHER = "weather"
@@ -35,6 +36,7 @@ object Routes {
     const val POINTER = "pointer"
     const val JOURNAL = "journal"
     const val CALIBRATION = "calibration"
+    const val SETTINGS = "settings"
 }
 
 @Composable
@@ -46,9 +48,11 @@ fun AppNavHost(
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onRequestLocationPermission: () -> Unit,
+    onLanguageChanged: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var pointerTarget by remember { mutableStateOf<PointerTarget?>(null) }
+
     Box(modifier = modifier) {
         NavHost(
             navController = navController,
@@ -64,50 +68,48 @@ fun AppNavHost(
                     onRefresh = onRefresh,
                     onRetry = onRetry,
                     onPlanTonight = {
-                        navController.navigate(Routes.TONIGHT) {
-                            launchSingleTop = true
-                        }
+                        navController.navigate(Routes.TONIGHT) { launchSingleTop = true }
                     },
-                    onOpenSiteCalibration = {
-                        navController.navigate(Routes.CALIBRATION) {
-                            launchSingleTop = true
-                        }
+                    onOpenAlerts = {
+                        navController.navigate(Routes.SETTINGS) { launchSingleTop = true }
+                    },
+                    onOpenSettings = {
+                        navController.navigate(Routes.SETTINGS) { launchSingleTop = true }
                     }
                 )
             }
+
             composable(Routes.OBJECTS) {
                 val weatherState by weatherViewModel.uiState.collectAsState()
                 ObjectTrackerScreen(
                     viewModel = objectTrackerViewModel,
-                    astroDarkStart = weatherState.forecast?.astroDarkStart,
-                    astroDarkEnd = weatherState.forecast?.astroDarkEnd,
+                    darkStart = weatherState.forecast?.darkStart,
+                    darkEnd = weatherState.forecast?.darkEnd,
                     onPointTelescope = { target ->
                         pointerTarget = target
                         navController.navigate(Routes.POINTER)
                     }
                 )
             }
+
             composable(Routes.TONIGHT) {
                 TonightScreen(
                     viewModel = tonightViewModel,
                     onObjectTap = { name ->
                         objectTrackerViewModel.setInitialQuery(name)
                         navController.navigate(Routes.OBJECTS) {
-                            popUpTo(navController.graph.startDestinationId) {
-                                saveState = true
-                            }
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
                             launchSingleTop = true
                             restoreState = false
                         }
                     },
                     onOpenJournal = {
-                        navController.navigate(Routes.JOURNAL) {
-                            launchSingleTop = true
-                        }
+                        navController.navigate(Routes.JOURNAL) { launchSingleTop = true }
                     },
                     onRequestLocationPermission = onRequestLocationPermission
                 )
             }
+
             composable(Routes.JOURNAL) {
                 val weatherState by weatherViewModel.uiState.collectAsState()
                 ObservationJournalScreen(
@@ -115,6 +117,7 @@ fun AppNavHost(
                     onBack = { navController.popBackStack() }
                 )
             }
+
             composable(Routes.CALIBRATION) {
                 val weatherState by weatherViewModel.uiState.collectAsState()
                 SiteCalibrationScreen(
@@ -123,9 +126,22 @@ fun AppNavHost(
                     onCalibrationSaved = { weatherViewModel.fetchForecast(isRefresh = true) }
                 )
             }
+
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenSiteCalibration = {
+                        navController.navigate(Routes.CALIBRATION) { launchSingleTop = true }
+                    },
+                    onLanguageChanged = onLanguageChanged
+                )
+            }
+
             composable(Routes.POINTER) {
                 val target = pointerTarget
                 if (target == null) {
+                    // Reached without a target — for instance after process death
+                    // restored the back stack. Going back beats an empty screen.
                     LaunchedEffect(Unit) { navController.popBackStack() }
                     return@composable
                 }

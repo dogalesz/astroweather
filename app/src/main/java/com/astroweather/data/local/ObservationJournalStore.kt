@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
+import com.astroweather.data.model.ConfidenceLevel
 
 private val Context.observationJournalDataStore: DataStore<Preferences> by
     preferencesDataStore(name = "observation_journal")
@@ -62,7 +63,7 @@ class ObservationJournalStore(private val context: Context) {
                 put("forecastMoon", entry.forecastMoonPercent)
                 put("bestWindowStart", entry.bestWindowStart)
                 put("bestWindowEnd", entry.bestWindowEnd)
-                put("confidence", entry.forecastConfidenceLabel)
+                put("confidence", entry.forecastConfidenceLevel.name)
                 put("plannedTargets", JSONArray(entry.plannedTargets))
                 put("completedTargets", JSONArray(entry.completedTargets))
                 put("notes", entry.notes)
@@ -93,7 +94,9 @@ class ObservationJournalStore(private val context: Context) {
                             forecastMoonPercent = item.optInt("forecastMoon", 0).coerceIn(0, 100),
                             bestWindowStart = item.optString("bestWindowStart", "--:--"),
                             bestWindowEnd = item.optString("bestWindowEnd", "--:--"),
-                            forecastConfidenceLabel = item.optString("confidence", "unavailable"),
+                            forecastConfidenceLevel = runCatching {
+                                ConfidenceLevel.valueOf(item.optString("confidence", ""))
+                            }.getOrDefault(ConfidenceLevel.UNAVAILABLE),
                             plannedTargets = item.optJSONArray("plannedTargets").toStringList(),
                             completedTargets = item.optJSONArray("completedTargets").toStringList(),
                             notes = item.optString("notes", "")

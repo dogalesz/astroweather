@@ -65,6 +65,14 @@ else
     fail "cross-file symbol problems"
 fi
 
+# ---------------------------------------------------------- kotlin idioms ----
+step "Kotlin idioms"
+if python3 "$TOOLS_DIR/check_kotlin_idioms.py" "$ROOT_DIR"; then
+    ok "delegation imports, locale handling and translatable text are sound"
+else
+    fail "Kotlin idiom problems found"
+fi
+
 # ------------------------------------------------------------- resources ----
 step "Resources"
 if python3 "$TOOLS_DIR/check_resources.py" "$ROOT_DIR"; then

@@ -23,7 +23,6 @@ import com.google.android.gms.tasks.CancellationTokenSource
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.tasks.await
-import kotlin.math.abs
 import kotlin.math.sqrt
 
 class SkyPointerViewModel(
