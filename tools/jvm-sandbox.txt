@@ -1,0 +1,29 @@
+# Sources the offline harness compiles and unit-tests on a plain JVM.
+#
+# Everything listed here must build against Kotlin, the Astronomy Engine,
+# Retrofit/Moshi/OkHttp and JUnit alone — no Android framework, no AndroidX, no
+# Play Services. Keeping the list explicit rather than inferred means a file
+# that stops compiling is reported instead of quietly skipped.
+#
+# Lines are shell globs relative to the repository root. '!' excludes.
+
+app/src/main/java/com/astroweather/data/model/*.kt
+app/src/main/java/com/astroweather/data/api/*.kt
+!app/src/main/java/com/astroweather/data/api/DeepSeekRepository.kt
+
+# The catalogue entries are plain data; the repository that loads them needs a
+# Context, so it stays out along with the use cases that depend on it.
+app/src/main/java/com/astroweather/data/catalogue/DsoEntry.kt
+app/src/main/java/com/astroweather/data/catalogue/StarEntry.kt
+
+app/src/main/java/com/astroweather/domain/AstronomyCalculator.kt
+app/src/main/java/com/astroweather/domain/ForecastInsightCalculator.kt
+app/src/main/java/com/astroweather/domain/ForecastProcessor.kt
+app/src/main/java/com/astroweather/domain/LowPassFilter.kt
+app/src/main/java/com/astroweather/domain/MeteorShowers.kt
+app/src/main/java/com/astroweather/domain/ObservingConditions.kt
+app/src/main/java/com/astroweather/domain/AlertPolicy.kt
+app/src/main/java/com/astroweather/domain/SiteCalibrationCalculator.kt
+app/src/main/java/com/astroweather/domain/TwilightCalculator.kt
+
+app/src/test/java/com/astroweather/**/*.kt

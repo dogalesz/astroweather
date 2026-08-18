@@ -10,3 +10,8 @@ app/build
 .externalNativeBuild
 .cxx
 *.hprof
+
+# Local verification harness downloads (fetched by tools/fetch-deps.sh)
+tools/lib/
+tools/astronomy.kt
+tools/build/
