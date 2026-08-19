@@ -50,6 +50,7 @@
     <string name="best_window_none">Aucun créneau exploitable cette nuit</string>
     <string name="best_window_none_detail">Rien cette nuit n\'atteint le niveau utile pour observer. Les nuits à venir ci-dessous indiquent quand cela pourrait revenir.</string>
     <string name="best_window_score">%1$d sur 100</string>
+    <string name="best_window_cloud">%1$d%% de nuages en moyenne</string>
     <string name="best_window_a11y">Meilleur créneau d\'observation de %1$s à %2$s, qualité %3$s</string>
 
     <string name="window_quality_excellent">Excellent</string>

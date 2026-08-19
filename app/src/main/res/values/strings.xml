@@ -58,6 +58,7 @@
     <string name="best_window_none">No usable window tonight</string>
     <string name="best_window_none_detail">Nothing tonight clears the bar for useful observing. The five-night outlook below shows when it next might.</string>
     <string name="best_window_score">%1$d out of 100</string>
+    <string name="best_window_cloud">%1$d%% cloud on average</string>
     <string name="best_window_a11y">Best observing window %1$s to %2$s, rated %3$s</string>
 
     <string name="window_quality_excellent">Excellent</string>

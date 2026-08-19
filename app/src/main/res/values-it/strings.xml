@@ -50,6 +50,7 @@
     <string name="best_window_none">Stanotte nessuna finestra utilizzabile</string>
     <string name="best_window_none_detail">Stanotte nulla raggiunge il livello utile per osservare. Le prossime notti qui sotto mostrano quando potrebbe ricapitare.</string>
     <string name="best_window_score">%1$d su 100</string>
+    <string name="best_window_cloud">%1$d%% di nuvole in media</string>
     <string name="best_window_a11y">Migliore finestra osservativa dalle %1$s alle %2$s, qualità %3$s</string>
 
     <string name="window_quality_excellent">Eccellente</string>

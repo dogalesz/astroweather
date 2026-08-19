@@ -50,6 +50,7 @@
     <string name="best_window_none">Dnes v noci není použitelné okno</string>
     <string name="best_window_none_detail">Nic dnes v noci nedosahuje úrovně vhodné k pozorování. Následující noci níže ukazují, kdy by to mohlo znovu vyjít.</string>
     <string name="best_window_score">%1$d ze 100</string>
+    <string name="best_window_cloud">průměrně %1$d%% oblačnosti</string>
     <string name="best_window_a11y">Nejlepší pozorovací okno od %1$s do %2$s, kvalita %3$s</string>
 
     <string name="window_quality_excellent">Výborná</string>

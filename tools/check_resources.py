@@ -207,6 +207,12 @@ def format_args(text: str) -> set[str]:
 
 
 def check_escaping(path: str, name: str, text: str, problems: Problems) -> None:
+    # aapt reads a leading @ or ? as a resource reference rather than as text.
+    if text.startswith("@") or text.startswith("?"):
+        problems.error(
+            f"{path}: string/{name} starts with {text[0]!r}, which aapt reads as a "
+            "resource reference; escape it as \\" + text[0]
+        )
     # aapt rejects a bare apostrophe in a string resource.
     for index, char in enumerate(text):
         if char == "'" and (index == 0 or text[index - 1] != "\\"):

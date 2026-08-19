@@ -50,6 +50,7 @@
     <string name="best_window_none">Heute Nacht kein brauchbares Zeitfenster</string>
     <string name="best_window_none_detail">Heute Nacht erreicht nichts das Niveau für sinnvolles Beobachten. Die Übersicht unten zeigt, wann es das nächste Mal klappen könnte.</string>
     <string name="best_window_score">%1$d von 100</string>
+    <string name="best_window_cloud">%1$d%% Bewölkung im Mittel</string>
     <string name="best_window_a11y">Bestes Beobachtungsfenster %1$s bis %2$s, bewertet als %3$s</string>
 
     <string name="window_quality_excellent">Ausgezeichnet</string>

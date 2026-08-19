@@ -51,6 +51,7 @@
     <string name="best_window_none">Dziś w nocy brak użytecznego okna</string>
     <string name="best_window_none_detail">Nic dziś w nocy nie osiąga poziomu przydatnego do obserwacji. Kolejne noce poniżej pokazują, kiedy może się to zmienić.</string>
     <string name="best_window_score">%1$d na 100</string>
+    <string name="best_window_cloud">średnio %1$d%% zachmurzenia</string>
     <string name="best_window_a11y">Najlepsze okno obserwacyjne od %1$s do %2$s, jakość %3$s</string>
 
     <string name="window_quality_excellent">Doskonała</string>

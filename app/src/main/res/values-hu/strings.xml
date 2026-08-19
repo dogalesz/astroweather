@@ -50,6 +50,7 @@
     <string name="best_window_none">Ma éjjel nincs használható ablak</string>
     <string name="best_window_none_detail">Ma éjjel semmi nem éri el az érdemi észleléshez szükséges szintet. Az alábbi kilátás megmutatja, mikor lehet legközelebb.</string>
     <string name="best_window_score">%1$d a 100-ból</string>
+    <string name="best_window_cloud">%1$d%% átlagos felhőzet</string>
     <string name="best_window_a11y">Legjobb észlelési ablak %1$s és %2$s között, minősítése: %3$s</string>
 
     <string name="window_quality_excellent">Kiváló</string>

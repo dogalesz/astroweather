@@ -49,6 +49,7 @@
     <string name="best_window_none">Esta noite não há janela aproveitável</string>
     <string name="best_window_none_detail">Nada esta noite atinge o nível útil para observar. As próximas noites mostram quando poderá voltar a acontecer.</string>
     <string name="best_window_score">%1$d em 100</string>
+    <string name="best_window_cloud">%1$d%% de nuvens em média</string>
     <string name="best_window_a11y">Melhor janela de observação das %1$s às %2$s, qualidade %3$s</string>
 
     <string name="window_quality_excellent">Excelente</string>

@@ -264,7 +264,7 @@ private fun BestWindowBlock(
             text = stringResource(
                 R.string.format_dot_separator,
                 formatDuration(window.durationMinutes),
-                stringResource(R.string.verdict_summary, window.averageCloudPercent)
+                stringResource(R.string.best_window_cloud, window.averageCloudPercent)
             ),
             style = BodySmall.copy(fontSize = 12.sp, color = TextMuted)
         )
