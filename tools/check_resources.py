@@ -191,6 +191,8 @@ def read_strings(path: str, problems: Problems) -> tuple[dict[str, str], dict[st
         if not name:
             continue
         if child.tag == "string":
+            if child.get("translatable") == "false":
+                continue
             strings[name] = "".join(child.itertext())
         elif child.tag == "plurals":
             plurals[name] = {

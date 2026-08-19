@@ -27,6 +27,11 @@ import androidx.compose.ui.res.stringResource
 import com.astroweather.R
 import androidx.compose.ui.platform.LocalContext
 import com.astroweather.ui.format.formatFullDate
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.contentDescription
 
 @Composable
 fun TonightScreen(
@@ -40,7 +45,7 @@ fun TonightScreen(
     var showTelescopeSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        viewModel.checkCacheAndPermission()
+        viewModel.ensurePlan()
     }
 
     Box(
@@ -74,12 +79,13 @@ fun TonightScreen(
 
             // Content based on state
             when (val s = state) {
+                // Idle is a momentary state before the automatic plan starts;
+                // showing the same progress text as the computing state avoids a
+                // flash of a different screen on the way in.
                 is PlannerState.Idle -> {
                     item {
-                        Spacer(modifier = Modifier.height(16.dp))
-                        PlanButton(
-                            hasTelescopeProfile = profile != null,
-                            onClick = { viewModel.plan() }
+                        PlannerProgress(
+                            message = stringResource(R.string.plan_computing)
                         )
                     }
                 }
@@ -116,33 +122,17 @@ fun TonightScreen(
 
                 is PlannerState.ComputingOnDevice -> {
                     item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 32.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = stringResource(R.string.plan_computing),
-                                style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
-                            )
-                        }
+                        PlannerProgress(
+                            message = stringResource(R.string.plan_computing)
+                        )
                     }
                 }
 
                 is PlannerState.WaitingForAI -> {
                     item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 32.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = stringResource(R.string.plan_refining),
-                                style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
-                            )
-                        }
+                        PlannerProgress(
+                            message = stringResource(R.string.plan_refining)
+                        )
                     }
                 }
 
@@ -369,6 +359,38 @@ private fun TelescopeStrip(
                 )
             }
         }
+    }
+}
+
+/**
+ * Progress while the plan is being worked out.
+ *
+ * A spinner alongside the text, and the whole thing announced politely, so a
+ * screen reader says what is happening instead of leaving silence.
+ */
+@Composable
+private fun PlannerProgress(message: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 32.dp)
+            .semantics(mergeDescendants = true) {
+                liveRegion = LiveRegionMode.Polite
+                contentDescription = message
+            },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(16.dp),
+            color = AccentAmber,
+            strokeWidth = 2.dp
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Text(
+            text = message,
+            style = MonoData.copy(fontSize = 12.sp, color = TextMuted)
+        )
     }
 }
 

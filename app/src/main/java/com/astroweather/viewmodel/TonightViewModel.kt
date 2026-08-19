@@ -87,23 +87,44 @@ class TonightViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun checkCacheAndPermission() {
+    /**
+     * Shows tonight's plan, computing one if there is not a fresh one already.
+     *
+     * This used to sit behind a "plan tonight" button, which asked the user to
+     * confirm the one thing they opened the screen for. Now the screen simply has
+     * the answer on it: the cached plan appears immediately if there is one, and
+     * otherwise the work starts without being asked. Regenerating is still
+     * available for anyone who wants different targets.
+     */
+    fun ensurePlan() {
+        if (state.value is PlannerState.ComputingOnDevice ||
+            state.value is PlannerState.WaitingForAI
+        ) {
+            return
+        }
+
         viewModelScope.launch {
             if (!hasLocationPermission()) {
                 state.value = PlannerState.NoLocationPermission
                 return@launch
             }
 
-            try {
+            val cached = try {
                 val (lat, lon) = getLocation()
                 lastLat = lat
                 lastLon = lon
+                planCache.getCachedPlan(lat, lon)
+            } catch (_: Exception) {
+                null
+            }
 
-                val cached = planCache.getCachedPlan(lat, lon)
-                if (cached != null) {
-                    state.value = PlannerState.Success(cached)
-                }
-            } catch (_: Exception) { }
+            if (cached != null) {
+                state.value = PlannerState.Success(cached)
+                return@launch
+            }
+            if (state.value !is PlannerState.Success) {
+                plan()
+            }
         }
     }
 

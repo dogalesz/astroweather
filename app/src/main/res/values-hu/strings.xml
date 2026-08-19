@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Magyar fordítás.
+
+  Szakkifejezések: a „seeing” helyett a magyar amatőrcsillagász szóhasználatban
+  bevett „nyugodtság”, az átlátszóságra „átlátszóság”, a mélyég-objektumokra
+  „mélyég” szerepel. A formázó helyőrzők (%1$s, %2$d) sorrendje és száma
+  megegyezik az angol eredetivel.
+-->
+<resources>
+
+    <!-- navigáció -->
+    <string name="nav_weather">Ma este</string>
+    <string name="nav_objects">Objektumok</string>
+    <string name="nav_tonight">Terv</string>
+    <string name="action_back">Vissza</string>
+    <string name="action_close">Bezárás</string>
+    <string name="action_done">Kész</string>
+    <string name="action_cancel">Mégse</string>
+    <string name="action_save">Mentés</string>
+    <string name="action_settings">Beállítások</string>
+    <string name="action_refresh">Előrejelzés frissítése</string>
+    <string name="action_retry">Újra</string>
+    <string name="action_plan_tonight">Mai est tervezése</string>
+    <string name="action_alerts">Értesítések</string>
+    <string name="action_expand">Több</string>
+    <string name="action_collapse">Kevesebb</string>
+    <string name="action_learn_more">Mit jelent ez?</string>
+
+    <!-- fejléc -->
+    <string name="location_unknown">Ismeretlen hely</string>
+    <string name="coordinates_a11y">Hely: %1$s</string>
+    <string name="astro_dark">Csillagászati sötétség</string>
+    <string name="astro_dark_a11y">Csillagászati sötétség %1$s és %2$s között</string>
+    <string name="astro_dark_none">Ma éjjel nincs csillagászati sötétség</string>
+    <string name="astro_dark_none_detail">Ezen a szélességi fokon és ezen a napon a Nap egész éjjel 18° fölött marad a horizont alatt. A legsötétebb %1$s körül lesz.</string>
+
+    <!-- értékelés -->
+    <string name="verdict_clear">Derült</string>
+    <string name="verdict_fair">Elfogadható</string>
+    <string name="verdict_cloudy">Felhős</string>
+    <string name="verdict_socked_in">Beborult</string>
+    <string name="verdict_heading">Ma este</string>
+    <string name="verdict_summary">%1$d%% felhőzet a sötét időszakban</string>
+    <string name="verdict_summary_with_rain">%1$d%% felhőzet a sötét időszakban · %2$d%% esély csapadékra</string>
+    <string name="verdict_a11y">Ma este várhatóan %1$s</string>
+
+    <string name="best_window">Legjobb ablak</string>
+    <string name="best_window_duration">%1$s – %2$s · %3$s</string>
+    <string name="best_window_none">Ma éjjel nincs használható ablak</string>
+    <string name="best_window_none_detail">Ma éjjel semmi nem éri el az érdemi észleléshez szükséges szintet. Az alábbi kilátás megmutatja, mikor lehet legközelebb.</string>
+    <string name="best_window_score">%1$d a 100-ból</string>
+    <string name="best_window_a11y">Legjobb észlelési ablak %1$s és %2$s között, minősítése: %3$s</string>
+
+    <string name="window_quality_excellent">Kiváló</string>
+    <string name="window_quality_good">Jó</string>
+    <string name="window_quality_mixed">Vegyes</string>
+    <string name="window_quality_poor">Gyenge</string>
+    <string name="window_quality_unavailable">Nem elérhető</string>
+
+    <!-- a négy fő mérőszám -->
+    <string name="conditions_during_darkness">A sötét időszakban</string>
+    <string name="conditions_right_now">Most</string>
+
+    <string name="metric_cloud">Felhőzet</string>
+    <string name="metric_seeing">Nyugodtság</string>
+    <string name="metric_transparency">Átlátszóság</string>
+    <string name="metric_moon">Hold</string>
+    <string name="metric_wind">Szél</string>
+    <string name="metric_dew">Harmat</string>
+    <string name="metric_temperature">Hőmérséklet</string>
+    <string name="metric_humidity">Páratartalom</string>
+
+    <string name="value_wind_kmh">%1$d km/h</string>
+    <string name="value_hours_minutes">%1$d ó %2$d p</string>
+    <string name="value_minutes">%1$d p</string>
+
+    <string name="cloud_clear">Derült</string>
+    <string name="cloud_partly_cloudy">Részben felhős</string>
+    <string name="cloud_cloudy">Felhős</string>
+    <string name="cloud_a11y">%1$d százalék felhőzet, %2$s</string>
+
+    <string name="seeing_poor">Gyenge</string>
+    <string name="seeing_mediocre">Közepes alatti</string>
+    <string name="seeing_moderate">Közepes</string>
+    <string name="seeing_good">Jó</string>
+    <string name="seeing_excellent">Kiváló</string>
+    <string name="seeing_a11y">Nyugodtság: %1$d az 5-ből, %2$s</string>
+    <string name="seeing_explainer">Mennyire nyugodt a levegő. Rossz nyugodtság mellett a bolygók elmosódnak és a kettőscsillagok nem bonthatók, bármilyen tiszta is az ég.</string>
+
+    <string name="transparency_poor">Gyenge</string>
+    <string name="transparency_below_average">Átlag alatti</string>
+    <string name="transparency_average">Átlagos</string>
+    <string name="transparency_good">Jó</string>
+    <string name="transparency_excellent">Kiváló</string>
+    <string name="transparency_a11y">Átlátszóság: %1$d az 5-ből, %2$s</string>
+    <string name="transparency_explainer">Mennyi csillagfény jut át. A pára és a vékony magas felhőzet mellett az ég derültnek látszik, mégis elrejti a halvány galaxisokat.</string>
+    <string name="transparency_estimated">Becslés páratartalom, látástávolság és magas felhőzet alapján.</string>
+
+    <string name="dew_none">Nem valószínű</string>
+    <string name="dew_low">Előfordulhat</string>
+    <string name="dew_moderate">Valószínű</string>
+    <string name="dew_high">Szinte biztos</string>
+    <string name="dew_spread">%1$.1f°C eltérés</string>
+    <string name="dew_a11y">Harmat: %1$s, harmatponti eltérés %2$.1f fok</string>
+    <string name="dew_advice_moderate">Valószínű a harmatképződés — vigyél harmatfűtést vagy harmatsapkát.</string>
+    <string name="dew_advice_high">Az optika be fog harmatosodni. Ma este a fűtés nem opcionális.</string>
+    <string name="dew_explainer">A telítettséghez közeli levegő harmatot rak az üvegre. Derült, szélcsendes éjszakán az optika a levegőnél is hidegebbre hűl, így még hamarabb harmatosodik.</string>
+
+    <string name="moon_impact_none">Nem zavar</string>
+    <string name="moon_impact_minor">Kismértékű</string>
+    <string name="moon_impact_moderate">Érezhető</string>
+    <string name="moon_impact_severe">Kimossa az eget</string>
+    <string name="moon_a11y">Hold %1$d százalékban megvilágított, %2$s</string>
+    <string name="moon_down_all_night">Egész éjjel a horizont alatt</string>
+    <string name="moon_up_all_night">Egész éjjel fent</string>
+    <string name="moon_dark_window">Hold nélkül %1$s – %2$s</string>
+    <string name="moon_dark_window_advice">A halvány mélyég-objektumokat hagyd %1$s és %2$s közé, amikor a Hold lement.</string>
+    <string name="moon_explainer">A fényes Hold megemeli az égi háttérfényt és elrejti a halvány objektumokat. A magassága ugyanannyit számít, mint a fázisa.</string>
+
+    <string name="phase_new">Újhold</string>
+    <string name="phase_waxing_crescent">Növekvő sarló</string>
+    <string name="phase_first_quarter">Első negyed</string>
+    <string name="phase_waxing_gibbous">Növekvő domború</string>
+    <string name="phase_full">Telihold</string>
+    <string name="phase_waning_gibbous">Fogyó domború</string>
+    <string name="phase_last_quarter">Utolsó negyed</string>
+    <string name="phase_waning_crescent">Fogyó sarló</string>
+
+    <!-- óránkénti sáv -->
+    <string name="hourly_heading">Óráról órára</string>
+    <string name="hourly_legend_dark">A kiemelt órák csillagászati sötétségben vannak</string>
+    <string name="hourly_metric_cloud">Felhőzet</string>
+    <string name="hourly_metric_transparency">Átlátszóság</string>
+    <string name="hourly_metric_seeing">Nyugodtság</string>
+    <string name="hourly_selected">%1$s · %2$d%% felhő · nyugodtság %3$d/5 · átlátszóság %4$d/5</string>
+    <string name="hourly_bar_a11y">%1$s, %2$d százalék felhőzet, nyugodtság %3$d az 5-ből, átlátszóság %4$d az 5-ből</string>
+    <string name="hourly_chart_a11y">Óránkénti körülmények %1$s és %2$s között. Lapozz az egyes órákhoz.</string>
+    <string name="hourly_unavailable">Még nincs óránkénti adat a mai estére</string>
+    <string name="hour_now">Most</string>
+
+    <!-- felhőrétegek -->
+    <string name="cloud_layers">Felhőrétegek</string>
+    <string name="cloud_layers_period">%1$s körül, a sötét időszak közepén</string>
+    <string name="cloud_high">Magas · cirrus</string>
+    <string name="cloud_mid">Közepes · alto</string>
+    <string name="cloud_low">Alacsony · cumulus</string>
+    <string name="cloud_layer_a11y">%1$s, %2$d százalék</string>
+    <string name="cloud_layers_explainer">A magas felhőzetet érdemes figyelni: a cirrus éjjel szinte láthatatlan, mégis elviszi az átlátszóságot.</string>
+
+    <!-- kilátás -->
+    <string name="outlook_heading">A következő éjszakák</string>
+    <string name="outlook_night_a11y">%1$s: %2$s, %3$d százalék felhőzet, Hold %4$d százalékban megvilágított</string>
+    <string name="outlook_quality_good">Jó</string>
+    <string name="outlook_quality_mixed">Vegyes</string>
+    <string name="outlook_quality_poor">Gyenge</string>
+    <string name="outlook_best_night">%1$s tűnik a legjobbnak · %2$d%% felhő, Hold %3$d%%</string>
+    <string name="outlook_none_good">Az előrejelzés időtávján nincs derült éjszaka.</string>
+    <string name="outlook_moon">Hold %1$d%%</string>
+
+    <!-- források -->
+    <string name="footer_updated">Frissítve: %1$s</string>
+    <string name="footer_updated_never">Még nem frissült</string>
+    <string name="footer_confidence">Megbízhatóság: %1$s</string>
+    <string name="footer_confidence_score">Megbízhatóság: %1$s (%2$d/100)</string>
+    <string name="confidence_high">Magas</string>
+    <string name="confidence_moderate">Közepes</string>
+    <string name="confidence_low">Alacsony</string>
+    <string name="confidence_unavailable">Nem elérhető</string>
+    <string name="confidence_single_model">Egyetlen időjárási modell, tehát ez az adatlefedettséget méri — nem a modellek egyetértését.</string>
+    <string name="confidence_specialist_none">Nincs beállítva szakosodott nyugodtsági vagy csillagászati adatforrás.</string>
+    <string name="confidence_specialist_seeing">Szakosodott nyugodtsági adat használatban.</string>
+    <string name="confidence_specialist_astronomy">Szakosodott csillagászati adat használatban.</string>
+    <string name="confidence_specialist_both">Szakosodott nyugodtsági és csillagászati adat használatban.</string>
+    <string name="footer_sources">Időjárás: Open-Meteo. A pozíciókat ez a készülék számolja.</string>
+
+    <!-- állapotok -->
+    <string name="loading_forecast">Az ég olvasása…</string>
+    <string name="loading_forecast_detail">A mai est sötétségének, felhőzetének, nyugodtságának és Holdjának kiszámítása.</string>
+    <string name="forecast_unavailable">Még nincs előrejelzés</string>
+    <string name="forecast_empty_detail">Az AstroWeathernek helyadatra és internetkapcsolatra van szüksége a mai est kiszámításához.</string>
+    <string name="cached_forecast_warning">A legutóbbi előrejelzés látható — %1$s</string>
+    <string name="cached_forecast_age">Utoljára %1$s ideje frissült</string>
+
+    <string name="error_no_connection">Nincs internetkapcsolat</string>
+    <string name="error_location_permission">Helyhozzáférés szükséges</string>
+    <string name="error_location_unavailable">Nem sikerült helymeghatározás</string>
+    <string name="error_generic">Hiba történt az előrejelzés betöltésekor</string>
+
+    <!-- engedélyek -->
+    <string name="permission_location_title">Használhatjuk az észlelőhelyed?</string>
+    <string name="permission_location_body">Az AstroWeathernek helyadatra van szüksége, hogy kiszámolja, mikor sötétedik nálad, mit csinál az ég, és mely objektumok láthatók. A koordináták az előrejelzés lekérésén kívül nem hagyják el a készüléket.</string>
+    <string name="permission_location_allow">Helyhozzáférés engedélyezése</string>
+    <string name="permission_location_deny">Most nem</string>
+    <string name="permission_location_required">Helyadat szükséges</string>
+    <string name="permission_notifications_title">Szóljunk, ha kiderül?</string>
+    <string name="permission_notifications_body">Egyetlen csendes értesítés, ha ma este derült ablak nyílik. Reklám soha.</string>
+    <string name="permission_notifications_allow">Értesítések bekapcsolása</string>
+    <string name="permission_denied_settings">Az engedély ki van kapcsolva. Az Android beállításaiban módosíthatod.</string>
+    <string name="action_open_system_settings">Android-beállítások megnyitása</string>
+
+    <!-- bevezetés -->
+    <string name="onboarding_skip">Kihagyás</string>
+    <string name="onboarding_next">Tovább</string>
+    <string name="onboarding_start">Kezdjük az észlelést</string>
+    <string name="onboarding_progress_a11y">%1$d. lépés a %2$d-ből</string>
+
+    <string name="onboarding_welcome_title">A derült nem ugyanaz, mint a jó</string>
+    <string name="onboarding_welcome_body">Egy felhőtlen éjszaka is lehet használhatatlan: a párás levegő elrejti a halvány galaxisokat, a nyugtalan levegő elmossa a bolygókat, a harmat pedig korán véget vet az észlelésnek. Az AstroWeather ezeket külön mutatja, arra az időszakra, amikor tényleg sötét van.</string>
+
+    <string name="onboarding_location_title">Honnan észlelsz?</string>
+    <string name="onboarding_location_body">A sötétedés időpontja, a Hold helyzete és az előrejelzés mind attól függ, hol vagy. Az AstroWeather csak ezekhez használja a helyadatot.</string>
+
+    <string name="onboarding_alerts_title">Csak akkor, ha megéri</string>
+    <string name="onboarding_alerts_body">Az AstroWeather szólhat, ha ma este kiderül, egyébként csendben marad. Te döntöd el, mikor szólalhat meg.</string>
+    <string name="onboarding_alerts_enable">Szólj derült estéken</string>
+    <string name="onboarding_alerts_skip">Ne legyen értesítés</string>
+
+    <string name="onboarding_equipment_title">Mivel észlelsz?</string>
+    <string name="onboarding_equipment_body">Ez hangolja, milyen objektumokat ajánlunk. Bármikor módosíthatod, és nyugodtan kihagyhatod.</string>
+
+    <!-- eszközök -->
+    <string name="equipment_naked_eye">Szabad szem</string>
+    <string name="equipment_naked_eye_detail">Csillagképek, fényes bolygók, meteorrajok</string>
+    <string name="equipment_binoculars">Binokulár</string>
+    <string name="equipment_binoculars_detail">Kb. 50 mm · nyílthalmazok, a fényesebb Messier-objektumok</string>
+    <string name="equipment_small_telescope">Kis távcső</string>
+    <string name="equipment_small_telescope_detail">100 mm-ig · Hold, bolygók, fényes mélyég</string>
+    <string name="equipment_medium_telescope">Közepes távcső</string>
+    <string name="equipment_medium_telescope_detail">100–200 mm · a Messier-katalógus nagy része</string>
+    <string name="equipment_large_telescope">Nagy távcső</string>
+    <string name="equipment_large_telescope_detail">200 mm fölött · halvány galaxisok és ködök</string>
+    <string name="equipment_custom">Pontos adatok megadása</string>
+    <string name="equipment_aperture">Átmérő (mm)</string>
+    <string name="equipment_focal_length">Fókusztávolság (mm)</string>
+    <string name="equipment_limiting_magnitude">Határmagnitúdó: %1$.1f</string>
+    <string name="equipment_current">%1$d mm · %2$s</string>
+    <string name="equipment_not_set">Nincs beállított eszköz</string>
+    <string name="equipment_change">Módosítás</string>
+    <string name="equipment_heading">Eszköz</string>
+    <string name="equipment_eyepiece">Okulár (nem kötelező)</string>
+    <string name="equipment_focal_length_optional">Fókusztávolság (nem kötelező)</string>
+    <string name="equipment_limiting_magnitude_label">Határmagnitúdó</string>
+    <string name="equipment_magnification">Nagyítás</string>
+    <string name="equipment_summary">%1$d mm · %2$s · határmagnitúdó %3$s</string>
+    <string name="equipment_focal_ratio_unknown">ismeretlen fényerő</string>
+
+    <!-- beállítások -->
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_alerts_heading">Értesítések</string>
+    <string name="settings_alerts_blocked">Az Android blokkolja az AstroWeather értesítéseit.</string>
+    <string name="settings_alert_clear_sky">Derült ég ma este</string>
+    <string name="settings_alert_clear_sky_detail">Ha a mai sötét időszak elég derültnek ígérkezik</string>
+    <string name="settings_alert_good_seeing">Nyugodt levegő</string>
+    <string name="settings_alert_good_seeing_detail">Ha a nyugodtság elég jó bolygókhoz és kettőscsillagokhoz</string>
+    <string name="settings_alert_iss">ISS-átvonulások</string>
+    <string name="settings_alert_iss_detail">Fényes átvonulások a helyed felett</string>
+    <string name="settings_alert_events">Események és meteorrajok</string>
+    <string name="settings_alert_events_detail">Rajmaximumok, fogyatkozások, együttállások</string>
+    <string name="settings_alert_new_moon">Újhold hete</string>
+    <string name="settings_alert_new_moon_detail">A hónap legsötétebb éjszakái, előre</string>
+
+    <string name="settings_alert_threshold">Szólj, ha a felhőzet ez alatt van</string>
+    <string name="settings_quiet_hours">Csendes órák</string>
+    <string name="settings_quiet_hours_detail">Ezek között nincs értesítés</string>
+    <string name="settings_quiet_hours_off">Ki</string>
+
+    <string name="settings_appearance_heading">Megjelenés</string>
+    <string name="settings_field_mode">Vörös terepmód</string>
+    <string name="settings_field_mode_detail">Halvány vörös színvilág, amely megőrzi a sötétadaptációt</string>
+    <string name="settings_keep_screen_on">Képernyő ébren tartása</string>
+    <string name="settings_keep_screen_on_detail">Hasznos a távcsőnél; fogyasztja az akkumulátort</string>
+
+    <string name="settings_language_heading">Nyelv</string>
+    <string name="settings_language">Alkalmazás nyelve</string>
+    <string name="settings_language_system">Készülék szerint</string>
+
+    <string name="settings_units_heading">Mértékegységek</string>
+    <string name="settings_temperature_unit">Hőmérséklet</string>
+    <string name="settings_unit_celsius">Celsius</string>
+    <string name="settings_unit_fahrenheit">Fahrenheit</string>
+    <string name="settings_wind_unit">Szélsebesség</string>
+
+    <string name="settings_site_heading">Helyszín pontossága</string>
+    <string name="settings_site_detail">Mondd el az AstroWeathernek, mit láttál valójában, és megtanulja, miben tér el ez a helyszín az előrejelzéstől.</string>
+    <string name="settings_site_action">Rögzítsd, amit láttál</string>
+
+    <string name="settings_about_heading">Névjegy</string>
+    <string name="settings_version">Verzió: %1$s</string>
+    <string name="settings_licenses">Nyílt forráskódú licencek</string>
+    <string name="settings_privacy">Adatvédelem</string>
+    <string name="settings_privacy_detail">A helyadatod az előrejelzés lekéréséhez jut el az időjárás-szolgáltatóhoz, máshol nem tároljuk. Nincs analitika és nincs fiók.</string>
+
+    <!-- támogatás -->
+    <string name="support_heading">Az AstroWeather támogatása</string>
+    <string name="support_body">Az AstroWeather ingyenes és nincs benne reklám. Ha szeretnél hozzájárulni, megnézhetsz egy rövid hirdetést — reklám kizárólag itt jelenik meg, és csak akkor, ha megnyomod ezt a gombot.</string>
+    <string name="support_watch_ad">Hirdetés megnézése támogatásként</string>
+    <string name="support_loading">Betöltés…</string>
+    <string name="support_unavailable">Jelenleg nincs elérhető hirdetés. Próbáld később.</string>
+    <string name="support_not_configured">Ebben a változatban a hirdetéses támogatás nincs bekapcsolva.</string>
+    <string name="support_thanks">Köszönjük — ez tényleg sokat segít.</string>
+    <string name="support_badge">Támogató</string>
+    <string name="support_consent_note">Ez először a Google hirdetési adatvédelmi beállításait nyitja meg.</string>
+    <string name="support_privacy_options">Hirdetési adatvédelmi beállítások</string>
+
+    <!-- tervező -->
+    <string name="plan_title">Terv</string>
+    <string name="plan_journal">Napló</string>
+    <string name="plan_computing">Számoljuk, mi látszik ma este…</string>
+    <string name="plan_refining">Célpontok rendezése az eszközödhöz…</string>
+    <string name="plan_recommended">Ma este érdemes ezekre nézni</string>
+    <string name="plan_regenerate">Más célpontok javaslata</string>
+    <string name="plan_no_objects">Ma este ezzel az eszközzel semmi észlelhető nem emelkedik a horizont fölé.</string>
+    <string name="plan_offline_note">A készüléken számolva — az online finomítás nem volt elérhető.</string>
+    <string name="plan_events">Ma este történik</string>
+    <string name="plan_conditions_footer">Nyugodtság %1$d/5 · %2$d%% felhő · Hold %3$d%% · sötét %4$s–%5$s</string>
+    <string name="plan_generated_at">Tervezve: %1$s</string>
+    <string name="plan_sources">A készüléken tervezve · időjárás: Open-Meteo</string>
+    <string name="plan_updated">Frissítve: %1$s</string>
+    <string name="plan_hours">%1$.1f ó</string>
+    <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_object_a11y">%1$s, %2$s prioritás, legjobb ekkor: %3$s, legmagasabban %4$d fok. %5$s</string>
+    <string name="plan_priority_high">magas</string>
+    <string name="plan_priority_medium">közepes</string>
+    <string name="plan_priority_low">alacsony</string>
+
+    <!-- napló -->
+    <string name="journal_title">Észlelési napló</string>
+    <string name="journal_empty">Még nincs rögzített észlelés.</string>
+    <string name="journal_empty_detail">Az, amit valóban láttál, tanítja meg az AstroWeathert a helyszínedről.</string>
+    <string name="journal_new">Észlelés rögzítése</string>
+    <string name="journal_edit">Bejegyzés szerkesztése</string>
+    <string name="journal_default_title">Észlelés · %1$s</string>
+    <string name="journal_field_title">Cím</string>
+    <string name="journal_field_notes">Jegyzetek</string>
+    <string name="journal_snapshot">Az esti előrejelzés: %1$d%% felhő, nyugodtság %2$d/5, ablak %3$s–%4$s</string>
+    <string name="journal_delete">Bejegyzés törlése</string>
+    <string name="journal_saved">Bejegyzés mentve</string>
+    <string name="journal_targets">Célpontok: %1$s</string>
+
+    <!-- helyszín kalibrálása -->
+    <string name="calibration_title">Mit láttál valójában?</string>
+    <string name="calibration_body">Ennek az előrejelzéssel való összevetése tanítja meg az AstroWeathert a helyszíned viselkedésére. A jelentések a készüléken maradnak.</string>
+    <string name="calibration_cloud">Látott felhőzet</string>
+    <string name="calibration_seeing">Tapasztalt nyugodtság</string>
+    <string name="calibration_submit">Jelentés mentése</string>
+    <string name="calibration_saved">Mentve. A helyszín jövőbeli előrejelzéseit ehhez igazítjuk.</string>
+    <string name="calibration_correction_cloud">Felhőzet korrekciója: %1$+d%%</string>
+    <string name="calibration_correction_seeing">Nyugodtság korrekciója: %1$+.1f</string>
+    <string name="calibration_cloud_value">%1$d%% felhő</string>
+    <string name="calibration_seeing_value">Nyugodtság %1$d/5</string>
+    <string name="calibration_forecast_was">Az előrejelzés %1$d%% felhőt és %2$d/5 nyugodtságot mondott</string>
+    <string name="calibration_learned_heading">Erről a helyszínről tanultak</string>
+    <string name="calibration_recent_heading">Legutóbbi jelentések</string>
+    <string name="calibration_observed_cloud">Látott felhőzet: %1$d%%</string>
+    <string name="calibration_observed_seeing">Tapasztalt nyugodtság: %1$d/5</string>
+    <string name="calibration_note">Megjegyzés (nem kötelező)</string>
+    <string name="calibration_correction_summary">%1$d jelentés · felhő %2$s%% · nyugodtság %3$s</string>
+
+    <!-- objektumok -->
+    <string name="objects_title">Objektumok</string>
+    <string name="objects_search_hint">Keress csillagot, bolygót vagy katalógusszámot</string>
+    <string name="objects_search_clear">Keresés törlése</string>
+    <string name="objects_recent">Legutóbbiak</string>
+    <string name="objects_no_results">Nincs találat erre: „%1$s”</string>
+    <string name="objects_point_telescope">Mutass rá</string>
+    <string name="objects_altitude">Magasság</string>
+    <string name="objects_azimuth">Azimut</string>
+    <string name="objects_transit">Delelés</string>
+    <string name="objects_rises">Kel</string>
+    <string name="objects_sets">Nyugszik</string>
+    <string name="objects_magnitude">Fényesség: %1$.1f</string>
+    <string name="objects_below_horizon">A horizont alatt</string>
+    <string name="objects_circumpolar">Sosem nyugszik</string>
+    <string name="objects_never_rises">Innen sosem kel fel</string>
+    <string name="objects_tonight_window">Ma este fent: %1$s – %2$s</string>
+    <string name="objects_details">Részletek</string>
+    <string name="objects_alt_short">Mag.</string>
+    <string name="objects_az_short">Az.</string>
+    <string name="objects_rise_short">Kel</string>
+    <string name="objects_set_short">Nyug.</string>
+    <string name="objects_search_a11y">Csillagászati objektumok keresése</string>
+    <string name="objects_solar_system">Naprendszer</string>
+    <string name="objects_tonight_window_heading">Ma este fent</string>
+    <string name="objects_not_visible">Ma este nem látszik</string>
+    <string name="objects_transit_heading">Delelés</string>
+    <string name="objects_max_altitude">Legmagasabban</string>
+    <string name="objects_phase_angle">Fázisszög: %1$.1f°</string>
+    <string name="objects_distance_ly">%1$.1f fényév</string>
+    <string name="objects_angular_size">%1$.1f ívmásodperc</string>
+    <string name="objects_constellation">Csillagkép: %1$s</string>
+    <string name="objects_searching">Keresés…</string>
+
+    <!-- irányzó -->
+    <string name="pointer_title">Célpont: %1$s</string>
+    <string name="pointer_calibrate">Kalibrálás</string>
+    <string name="pointer_interference">Mágneses zavar — távolodj fémtől és villamos vezetéktől</string>
+    <string name="pointer_on_target">Célon</string>
+    <string name="pointer_error_readout">Eltérés: %1$.1f°</string>
+    <string name="pointer_move_up">Emeld</string>
+    <string name="pointer_move_down">Süllyeszd</string>
+    <string name="pointer_move_left">Fordulj balra</string>
+    <string name="pointer_move_right">Fordulj jobbra</string>
+    <string name="pointer_sound">Hangos vezetés</string>
+    <string name="pointer_no_compass">Ezen a készüléken nincs iránytű, így az irányzás nem érhető el.</string>
+    <string name="pointer_altitude_error">Magassági eltérés: %1$.1f°</string>
+    <string name="pointer_azimuth_error">Irányszög-eltérés: %1$.1f°</string>
+    <string name="pointer_accuracy_low">Az iránytű pontossága alacsony — mozgasd a telefont nyolcas alakban.</string>
+    <string name="pointer_title_short">Irányzó</string>
+    <string name="pointer_target">Célpont</string>
+    <string name="pointer_phone">Telefon</string>
+    <string name="pointer_az_alt">Az. %1$.1f°  Mag. %2$.1f°</string>
+    <string name="pointer_calibration_heading">Kalibrálás</string>
+    <string name="pointer_calibration_body">Irányítsd a telefont egy csillagra, amelyet felismersz, majd koppints rá alább.</string>
+    <string name="pointer_clear_calibration">Kalibrálás törlése</string>
+    <string name="pointer_total_error">Teljes eltérés</string>
+    <string name="pointer_error_a11y">Teljes irányzási hiba: %1$s. Irányszög: %2$s. Magasság: %3$s.</string>
+    <string name="pointer_arrow_a11y">Irányzási segéd. Kövesd a nyilat, hogy a távcső a célpontra álljon.</string>
+    <string name="pointer_az_short">Az.</string>
+    <string name="pointer_alt_short">Mag.</string>
+
+    <!-- értesítések -->
+    <string name="channel_conditions">Égi körülmények</string>
+    <string name="channel_conditions_detail">Derült ég és nyugodt levegő ma este</string>
+    <string name="channel_events">Események</string>
+    <string name="channel_events_detail">Meteorrajok, fogyatkozások, ISS-átvonulások</string>
+    <string name="channel_reminders">Emlékeztetők</string>
+    <string name="channel_reminders_detail">Újhold hete és egyéb tervezési megjegyzések</string>
+
+    <string name="notif_clear_sky_title">Ma este derült</string>
+    <string name="notif_clear_sky_body">%1$d%% felhőzet a sötét időszakban, %2$s – %3$s. Nyugodtság %4$d/5.</string>
+    <string name="notif_good_seeing_title">Nyugodt levegő ma este</string>
+    <string name="notif_good_seeing_body">Nyugodtság %1$d/5 — bolygókhoz és kettőscsillagokhoz való este.</string>
+    <string name="notif_window_opening_title">Derült ablak %1$s múlva</string>
+    <string name="notif_window_opening_body">%1$s – %2$s tűnik a mai est legjobbjának.</string>
+    <string name="notif_iss_title">ISS-átvonulás ma este</string>
+    <string name="notif_iss_body">%1$s-kor látható %2$d másodpercig, legfeljebb %3$d° magasan.</string>
+    <string name="notif_shower_title">%1$s maximuma ma éjjel</string>
+    <string name="notif_shower_body">Éjfél után óránként akár %1$d meteor. Hold %2$d%%.</string>
+    <string name="notif_new_moon_title">Ezen a héten újhold</string>
+    <string name="notif_new_moon_body">A hónap legsötétebb éjszakái. Érdemes tervezni valamit.</string>
+    <string name="notif_action_open">Mai est megnyitása</string>
+    <string name="notif_action_mute_tonight">Ma este ne</string>
+
+    <!-- modul -->
+    <string name="widget_description">A mai est az áttekintésben: értékelés, sötét időszak és a lényeges számok.</string>
+    <string name="widget_title">Ma este</string>
+    <string name="widget_no_data">Nyisd meg az AstroWeathert a mai est betöltéséhez</string>
+    <string name="widget_dark_starts_in">Sötét %1$s múlva</string>
+    <string name="widget_dark_now">Most sötét</string>
+    <string name="widget_window_in">Legjobb ablak %1$s múlva</string>
+    <string name="widget_window_now">Most a legjobb ablak</string>
+    <string name="widget_refresh">Frissítés</string>
+
+    <!-- többes szám -->
+    <plurals name="settings_site_samples">
+        <item quantity="one">%1$d jelentés alapján hangolva</item>
+        <item quantity="other">%1$d jelentés alapján hangolva</item>
+    </plurals>
+    <plurals name="support_count">
+        <item quantity="one">%1$d alkalommal támogattad</item>
+        <item quantity="other">%1$d alkalommal támogattad</item>
+    </plurals>
+    <plurals name="calibration_samples">
+        <item quantity="one">Erről a helyszínről %1$d jelentés alapján</item>
+        <item quantity="other">Erről a helyszínről %1$d jelentés alapján</item>
+    </plurals>
+    <plurals name="outlook_nights">
+        <item quantity="one">Következő %1$d éjszaka</item>
+        <item quantity="other">Következő %1$d éjszaka</item>
+    </plurals>
+</resources>

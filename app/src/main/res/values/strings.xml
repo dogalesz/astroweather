@@ -12,7 +12,7 @@
     * A string named *_a11y is spoken by a screen reader and is never displayed.
 -->
 <resources>
-    <string name="app_name">AstroWeather</string>
+    <string name="app_name" translatable="false">AstroWeather</string>
 
     <!-- ============================ navigation ============================ -->
     <string name="nav_weather">Tonight</string>
@@ -34,10 +34,10 @@
 
     <!-- ============================== header ============================== -->
     <string name="location_unknown">Unknown location</string>
-    <string name="coordinates">%1$s</string>
+    <string name="coordinates" translatable="false">%1$s</string>
     <string name="coordinates_a11y">Location %1$s</string>
     <string name="astro_dark">Astronomical dark</string>
-    <string name="astro_dark_range">%1$s – %2$s</string>
+    <string name="astro_dark_range" translatable="false">%1$s – %2$s</string>
     <string name="astro_dark_a11y">Astronomical darkness from %1$s to %2$s</string>
     <string name="astro_dark_none">No astronomical darkness tonight</string>
     <string name="astro_dark_none_detail">The Sun stays less than 18° below the horizon all night at this latitude and date. Darkest around %1$s.</string>
@@ -53,7 +53,7 @@
     <string name="verdict_a11y">Tonight looks %1$s</string>
 
     <string name="best_window">Best window</string>
-    <string name="best_window_value">%1$s – %2$s</string>
+    <string name="best_window_value" translatable="false">%1$s – %2$s</string>
     <string name="best_window_duration">%1$s – %2$s · %3$s</string>
     <string name="best_window_none">No usable window tonight</string>
     <string name="best_window_none_detail">Nothing tonight clears the bar for useful observing. The five-night outlook below shows when it next might.</string>
@@ -79,10 +79,10 @@
     <string name="metric_temperature">Temperature</string>
     <string name="metric_humidity">Humidity</string>
 
-    <string name="value_percent">%1$d%%</string>
-    <string name="value_out_of_five">%1$d/5</string>
+    <string name="value_percent" translatable="false">%1$d%%</string>
+    <string name="value_out_of_five" translatable="false">%1$d/5</string>
     <string name="value_wind_kmh">%1$d km/h</string>
-    <string name="value_celsius">%1$d°C</string>
+    <string name="value_celsius" translatable="false">%1$d°C</string>
     <string name="value_hours_minutes">%1$dh %2$dm</string>
     <string name="value_minutes">%1$dm</string>
 
@@ -122,7 +122,7 @@
     <string name="moon_impact_minor">Minor</string>
     <string name="moon_impact_moderate">Noticeable</string>
     <string name="moon_impact_severe">Washes out the sky</string>
-    <string name="moon_illumination">%1$d%% lit</string>
+    <string name="moon_illumination" translatable="false">%1$d%% lit</string>
     <string name="moon_a11y">Moon %1$d percent illuminated, %2$s</string>
     <string name="moon_down_all_night">Below the horizon all night</string>
     <string name="moon_up_all_night">Up all night</string>
@@ -267,10 +267,10 @@
     <string name="settings_alert_new_moon_detail">The darkest nights of the month, in advance</string>
 
     <string name="settings_alert_threshold">Alert me when cloud is below</string>
-    <string name="settings_alert_threshold_value">%1$d%%</string>
+    <string name="settings_alert_threshold_value" translatable="false">%1$d%%</string>
     <string name="settings_quiet_hours">Quiet hours</string>
     <string name="settings_quiet_hours_detail">No notifications between these times</string>
-    <string name="settings_quiet_hours_value">%1$s – %2$s</string>
+    <string name="settings_quiet_hours_value" translatable="false">%1$s – %2$s</string>
     <string name="settings_quiet_hours_off">Off</string>
 
     <string name="settings_appearance_heading">Appearance</string>
@@ -288,9 +288,9 @@
     <string name="settings_unit_celsius">Celsius</string>
     <string name="settings_unit_fahrenheit">Fahrenheit</string>
     <string name="settings_wind_unit">Wind speed</string>
-    <string name="settings_unit_kmh">km/h</string>
-    <string name="settings_unit_mph">mph</string>
-    <string name="settings_unit_ms">m/s</string>
+    <string name="settings_unit_kmh" translatable="false">km/h</string>
+    <string name="settings_unit_mph" translatable="false">mph</string>
+    <string name="settings_unit_ms" translatable="false">m/s</string>
 
     <string name="settings_site_heading">Site accuracy</string>
     <string name="settings_site_detail">Tell AstroWeather what you actually saw and it learns how this site differs from the forecast.</string>
@@ -350,14 +350,14 @@
     <string name="objects_not_visible">Not visible tonight</string>
     <string name="objects_transit_heading">Transit</string>
     <string name="objects_max_altitude">Highest</string>
-    <string name="objects_redshift">Redshift z = %1$.6f</string>
+    <string name="objects_redshift" translatable="false">Redshift z = %1$.6f</string>
     <string name="objects_phase_angle">Phase angle %1$.1f°</string>
-    <string name="objects_distance_au">%1$.3f AU</string>
+    <string name="objects_distance_au" translatable="false">%1$.3f AU</string>
     <string name="objects_distance_ly">%1$.1f light years</string>
     <string name="objects_angular_size">%1$.1f arcsec</string>
     <string name="objects_constellation">In %1$s</string>
-    <string name="objects_illumination">%1$.0f%% lit</string>
-    <string name="objects_type">%1$s</string>
+    <string name="objects_illumination" translatable="false">%1$.0f%% lit</string>
+    <string name="objects_type" translatable="false">%1$s</string>
     <string name="objects_searching">Searching…</string>
 
     <!-- ============================ calibration ========================== -->
@@ -402,7 +402,7 @@
     <string name="objects_circumpolar">Never sets</string>
     <string name="objects_never_rises">Never rises from here</string>
     <string name="objects_tonight_window">Up tonight %1$s – %2$s</string>
-    <string name="objects_degrees">%1$.1f°</string>
+    <string name="objects_degrees" translatable="false">%1$.1f°</string>
 
     <!-- ============================== pointer ============================ -->
     <string name="pointer_title">Pointing at %1$s</string>
@@ -448,7 +448,7 @@
     <string name="widget_window_in">Best window in %1$s</string>
     <string name="widget_window_now">Best window now</string>
     <string name="widget_refresh">Refresh</string>
-    <string name="widget_updated">%1$s</string>
+    <string name="widget_updated" translatable="false">%1$s</string>
 
 
     <!-- ======================== planner and equipment ==================== -->
@@ -461,14 +461,14 @@
     <string name="plan_priority_medium">medium</string>
     <string name="plan_priority_low">low</string>
     <string name="equipment_summary">%1$d mm · %2$s · limiting magnitude %3$s</string>
-    <string name="equipment_focal_ratio">f/%1$.0f</string>
+    <string name="equipment_focal_ratio" translatable="false">f/%1$.0f</string>
     <string name="equipment_focal_ratio_unknown">focal ratio unknown</string>
     <string name="equipment_eyepiece">Eyepiece (optional)</string>
     <string name="equipment_focal_length_optional">Focal length (optional)</string>
     <string name="equipment_limiting_magnitude_label">Limiting magnitude</string>
     <string name="equipment_magnification">Magnification</string>
-    <string name="equipment_magnification_value">%1$d×</string>
-    <string name="equipment_magnitude_value">%1$.1f</string>
+    <string name="equipment_magnification_value" translatable="false">%1$d×</string>
+    <string name="equipment_magnitude_value" translatable="false">%1$.1f</string>
 
     <!-- ===================== calibration and journal ====================== -->
     <string name="calibration_learned_heading">Learned for this site</string>
@@ -477,7 +477,7 @@
     <string name="calibration_observed_seeing">Seeing you got: %1$d/5</string>
     <string name="calibration_note">Note (optional)</string>
     <string name="calibration_correction_summary">%1$d reports · cloud %2$s%% · seeing %3$s</string>
-    <string name="journal_date_time">%1$s</string>
+    <string name="journal_date_time" translatable="false">%1$s</string>
 
     <!-- ========================= sky pointer =============================== -->
     <string name="pointer_title_short">Sky pointer</string>
@@ -492,10 +492,10 @@
     <string name="pointer_arrow_a11y">Pointing guide. Follow the arrow to bring the telescope onto the target.</string>
     <string name="pointer_az_short">Az</string>
     <string name="pointer_alt_short">Alt</string>
-    <string name="pointer_arcmin">%1$.1f′</string>
-    <string name="pointer_degrees">%1$.1f°</string>
-    <string name="pointer_arcmin_signed">%1$s%2$.1f′</string>
-    <string name="pointer_degrees_signed">%1$s%2$.1f°</string>
+    <string name="pointer_arcmin" translatable="false">%1$.1f′</string>
+    <string name="pointer_degrees" translatable="false">%1$.1f°</string>
+    <string name="pointer_arcmin_signed" translatable="false">%1$s%2$.1f′</string>
+    <string name="pointer_degrees_signed" translatable="false">%1$s%2$.1f°</string>
 
     <!-- ============================== plurals ============================ -->
     <plurals name="settings_site_samples">
@@ -516,6 +516,6 @@
     </plurals>
 
     <!-- ============================== formats ============================ -->
-    <string name="format_dot_separator">%1$s · %2$s</string>
-    <string name="format_range">%1$s – %2$s</string>
+    <string name="format_dot_separator" translatable="false">%1$s · %2$s</string>
+    <string name="format_range" translatable="false">%1$s – %2$s</string>
 </resources>
