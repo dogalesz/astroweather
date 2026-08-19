@@ -12,6 +12,11 @@ if (localPropertiesFile.exists()) {
     localProperties.load(localPropertiesFile.inputStream())
 }
 
+// Opt-in donation ads. Off by default, and "off" means the ads SDK is not a
+// dependency and its source is not compiled — not merely that a flag is false.
+// See docs/ADS_SETUP.md.
+val adsEnabled = localProperties.getProperty("ADS_ENABLED", "false").toBoolean()
+
 android {
     namespace = "com.astroweather"
     compileSdk = 35
@@ -73,6 +78,14 @@ android {
         compose = true
         buildConfig = true
     }
+
+    sourceSets {
+        getByName("main") {
+            if (adsEnabled) {
+                java.srcDir("src/ads/java")
+            }
+        }
+    }
 }
 
 dependencies {
@@ -131,6 +144,13 @@ dependencies {
 
     // Google Fonts for Compose
     implementation("androidx.compose.ui:ui-text-google-fonts")
+
+    // Google Mobile Ads and the certified consent flow, added only when the
+    // build opts in. Nothing else in the project references either.
+    if (adsEnabled) {
+        implementation("com.google.android.gms:play-services-ads:23.6.0")
+        implementation("com.google.android.ump:user-messaging-platform:3.1.0")
+    }
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")

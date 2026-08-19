@@ -6,3 +6,9 @@ STORMGLASS_API_KEY=your_stormglass_api_key_here
 
 # DeepSeek (get from https://platform.deepseek.com/)
 DEEPSEEK_API_KEY=your_deepseek_api_key_here
+
+# Optional donation ads. Off by default: with ADS_ENABLED unset the Google
+# Mobile Ads SDK is not a dependency and app/src/ads is not compiled, so the
+# Support section never appears. See docs/ADS_SETUP.md before turning this on.
+ADS_ENABLED=false
+ADMOB_REWARDED_UNIT_ID=

@@ -85,18 +85,40 @@ object NoOpRewardedAdProvider : RewardedAdProvider {
 /**
  * Resolves the provider for this build.
  *
- * Kept as a single lookup so that enabling ads is one edit here plus the
- * dependency, and so the rest of the app never refers to an ads SDK directly.
+ * The real AdMob implementation lives in the `ads` source set, which Gradle only
+ * compiles when `ADS_ENABLED=true` is set in local.properties — so a default
+ * build contains no ads SDK at all, not merely a disabled one. Because main
+ * cannot reference a class that may not exist, it is looked up by name once and
+ * cached; failing to find it is the expected case, not an error.
+ *
+ * See docs/ADS_SETUP.md.
  */
 object SupportProviders {
 
-    @Volatile
-    private var override: RewardedAdProvider? = null
+    private const val ADMOB_PROVIDER = "com.astroweather.support.AdMobRewardedAdProvider"
 
-    /** Installs a provider, normally from `Application.onCreate`. */
+    @Volatile
+    private var resolved: RewardedAdProvider? = null
+
+    /** Installs a provider explicitly. Used by tests and by manual wiring. */
     fun install(provider: RewardedAdProvider) {
-        override = provider
+        resolved = provider
     }
 
-    fun current(): RewardedAdProvider = override ?: NoOpRewardedAdProvider
+    fun current(): RewardedAdProvider {
+        resolved?.let { return it }
+        val provider = loadAdMobProvider() ?: NoOpRewardedAdProvider
+        resolved = provider
+        return provider
+    }
+
+    private fun loadAdMobProvider(): RewardedAdProvider? = try {
+        val type = Class.forName(ADMOB_PROVIDER)
+        // Kotlin objects expose their singleton through INSTANCE.
+        val instance = type.getDeclaredField("INSTANCE").get(null)
+        instance as? RewardedAdProvider
+    } catch (_: Throwable) {
+        // Absent in every build that did not opt in, which is the normal case.
+        null
+    }
 }
