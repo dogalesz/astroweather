@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Český překlad.
+
+  Terminologie podle úzu českých amatérských astronomů: „seeing“ zůstává
+  nepřeložený, „průzračnost“ pro transparency, „deep sky“ pro objekty vzdáleného
+  vesmíru. Počet a pořadí zástupných symbolů (%1$s, %2$d) odpovídá anglickému
+  originálu. Množné číslo používá tvary one/few/many/other podle českých pravidel.
+-->
+<resources>
+
+    <!-- navigace -->
+    <string name="nav_weather">Dnes v noci</string>
+    <string name="nav_objects">Objekty</string>
+    <string name="nav_tonight">Plán</string>
+    <string name="action_back">Zpět</string>
+    <string name="action_close">Zavřít</string>
+    <string name="action_done">Hotovo</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_save">Uložit</string>
+    <string name="action_settings">Nastavení</string>
+    <string name="action_refresh">Obnovit předpověď</string>
+    <string name="action_retry">Zkusit znovu</string>
+    <string name="action_plan_tonight">Naplánovat noc</string>
+    <string name="action_alerts">Upozornění</string>
+    <string name="action_expand">Zobrazit více</string>
+    <string name="action_collapse">Zobrazit méně</string>
+    <string name="action_learn_more">Co to znamená?</string>
+
+    <!-- záhlaví -->
+    <string name="location_unknown">Neznámé místo</string>
+    <string name="coordinates_a11y">Poloha %1$s</string>
+    <string name="astro_dark">Astronomická tma</string>
+    <string name="astro_dark_a11y">Astronomická tma od %1$s do %2$s</string>
+    <string name="astro_dark_none">Dnes v noci nenastane astronomická tma</string>
+    <string name="astro_dark_none_detail">Na této zeměpisné šířce a v tomto datu zůstává Slunce celou noc méně než 18° pod obzorem. Nejtmavší kolem %1$s.</string>
+
+    <!-- verdikt -->
+    <string name="verdict_clear">Jasno</string>
+    <string name="verdict_fair">Snesitelné</string>
+    <string name="verdict_cloudy">Zataženo</string>
+    <string name="verdict_socked_in">Úplně zataženo</string>
+    <string name="verdict_heading">Dnes v noci</string>
+    <string name="verdict_summary">%1$d%% oblačnosti během tmy</string>
+    <string name="verdict_summary_with_rain">%1$d%% oblačnosti během tmy · %2$d%% pravděpodobnost deště</string>
+    <string name="verdict_a11y">Dnes v noci se čeká %1$s</string>
+
+    <string name="best_window">Nejlepší okno</string>
+    <string name="best_window_duration">%1$s – %2$s · %3$s</string>
+    <string name="best_window_none">Dnes v noci není použitelné okno</string>
+    <string name="best_window_none_detail">Nic dnes v noci nedosahuje úrovně vhodné k pozorování. Následující noci níže ukazují, kdy by to mohlo znovu vyjít.</string>
+    <string name="best_window_score">%1$d ze 100</string>
+    <string name="best_window_a11y">Nejlepší pozorovací okno od %1$s do %2$s, kvalita %3$s</string>
+
+    <string name="window_quality_excellent">Výborná</string>
+    <string name="window_quality_good">Dobrá</string>
+    <string name="window_quality_mixed">Proměnlivá</string>
+    <string name="window_quality_poor">Špatná</string>
+    <string name="window_quality_unavailable">Nedostupná</string>
+
+    <!-- čtyři veličiny -->
+    <string name="conditions_during_darkness">Během tmy</string>
+    <string name="conditions_right_now">Právě teď</string>
+
+    <string name="metric_cloud">Oblačnost</string>
+    <string name="metric_seeing">Seeing</string>
+    <string name="metric_transparency">Průzračnost</string>
+    <string name="metric_moon">Měsíc</string>
+    <string name="metric_wind">Vítr</string>
+    <string name="metric_dew">Rosa</string>
+    <string name="metric_temperature">Teplota</string>
+    <string name="metric_humidity">Vlhkost</string>
+
+    <string name="value_wind_kmh">%1$d km/h</string>
+    <string name="value_hours_minutes">%1$d h %2$d min</string>
+    <string name="value_minutes">%1$d min</string>
+
+    <string name="cloud_clear">Jasno</string>
+    <string name="cloud_partly_cloudy">Polojasno</string>
+    <string name="cloud_cloudy">Zataženo</string>
+    <string name="cloud_a11y">%1$d procent oblačnosti, %2$s</string>
+
+    <string name="seeing_poor">Špatný</string>
+    <string name="seeing_mediocre">Podprůměrný</string>
+    <string name="seeing_moderate">Průměrný</string>
+    <string name="seeing_good">Dobrý</string>
+    <string name="seeing_excellent">Výborný</string>
+    <string name="seeing_a11y">Seeing %1$d z 5, %2$s</string>
+    <string name="seeing_explainer">Jak klidný je vzduch. Při špatném seeingu se planety rozmazávají a dvojhvězdy nelze rozdělit, ať je obloha jakkoli jasná.</string>
+
+    <string name="transparency_poor">Špatná</string>
+    <string name="transparency_below_average">Podprůměrná</string>
+    <string name="transparency_average">Průměrná</string>
+    <string name="transparency_good">Dobrá</string>
+    <string name="transparency_excellent">Výborná</string>
+    <string name="transparency_a11y">Průzračnost %1$d z 5, %2$s</string>
+    <string name="transparency_explainer">Kolik hvězdného světla projde. Zákal a tenká vysoká oblačnost nechají oblohu zdánlivě jasnou, a přesto skryjí slabé galaxie.</string>
+    <string name="transparency_estimated">Odhadnuto z vlhkosti, dohlednosti a vysoké oblačnosti.</string>
+
+    <string name="dew_none">Nepravděpodobná</string>
+    <string name="dew_low">Možná</string>
+    <string name="dew_moderate">Pravděpodobná</string>
+    <string name="dew_high">Téměř jistá</string>
+    <string name="dew_spread">Rozdíl %1$.1f°C</string>
+    <string name="dew_a11y">Rosa %1$s, rozdíl proti rosnému bodu %2$.1f stupně</string>
+    <string name="dew_advice_moderate">Rosa je pravděpodobná — vezmi topnou pásku nebo rosnou clonu.</string>
+    <string name="dew_advice_high">Optika orosí. Dnes v noci není vyhřívání volba.</string>
+    <string name="dew_explainer">Vzduch blízko nasycení usazuje rosu na skle. Za jasné bezvětrné noci se optika ochladí pod teplotu vzduchu a orosí ještě dřív.</string>
+
+    <string name="moon_impact_none">Nevadí</string>
+    <string name="moon_impact_minor">Malý</string>
+    <string name="moon_impact_moderate">Znatelný</string>
+    <string name="moon_impact_severe">Přesvítí oblohu</string>
+    <string name="moon_a11y">Měsíc osvětlen z %1$d procent, %2$s</string>
+    <string name="moon_down_all_night">Celou noc pod obzorem</string>
+    <string name="moon_up_all_night">Celou noc nad obzorem</string>
+    <string name="moon_dark_window">Bez Měsíce %1$s – %2$s</string>
+    <string name="moon_dark_window_advice">Slabé objekty deep sky si nech na %1$s – %2$s, kdy je Měsíc pod obzorem.</string>
+    <string name="moon_explainer">Jasný Měsíc zvedá jas pozadí oblohy a skrývá slabé objekty. Jeho výška hraje stejnou roli jako fáze.</string>
+
+    <string name="phase_new">Nov</string>
+    <string name="phase_waxing_crescent">Dorůstající srpek</string>
+    <string name="phase_first_quarter">První čtvrť</string>
+    <string name="phase_waxing_gibbous">Dorůstající měsíc</string>
+    <string name="phase_full">Úplněk</string>
+    <string name="phase_waning_gibbous">Couvající měsíc</string>
+    <string name="phase_last_quarter">Poslední čtvrť</string>
+    <string name="phase_waning_crescent">Couvající srpek</string>
+
+    <!-- hodinu po hodině -->
+    <string name="hourly_heading">Hodinu po hodině</string>
+    <string name="hourly_legend_dark">Zvýrazněné hodiny jsou v astronomické tmě</string>
+    <string name="hourly_metric_cloud">Oblačnost</string>
+    <string name="hourly_metric_transparency">Průzračnost</string>
+    <string name="hourly_metric_seeing">Seeing</string>
+    <string name="hourly_selected">%1$s · %2$d%% oblačnosti · seeing %3$d/5 · průzračnost %4$d/5</string>
+    <string name="hourly_bar_a11y">%1$s, %2$d procent oblačnosti, seeing %3$d z 5, průzračnost %4$d z 5</string>
+    <string name="hourly_chart_a11y">Hodinové podmínky od %1$s do %2$s. Přejeď pro poslech jednotlivých hodin.</string>
+    <string name="hourly_unavailable">Zatím žádná hodinová data pro dnešní noc</string>
+    <string name="hour_now">Teď</string>
+
+    <!-- vrstvy oblačnosti -->
+    <string name="cloud_layers">Vrstvy oblačnosti</string>
+    <string name="cloud_layers_period">V %1$s, uprostřed tmy</string>
+    <string name="cloud_high">Vysoká · cirrus</string>
+    <string name="cloud_mid">Střední · alto</string>
+    <string name="cloud_low">Nízká · cumulus</string>
+    <string name="cloud_layer_a11y">%1$s, %2$d procent</string>
+    <string name="cloud_layers_explainer">Hlídat je třeba vysokou oblačnost: cirry jsou v noci téměř neviditelné a přesto berou průzračnost.</string>
+
+    <!-- další noci -->
+    <string name="outlook_heading">Další noci</string>
+    <string name="outlook_night_a11y">%1$s: %2$s, %3$d procent oblačnosti, Měsíc osvětlen z %4$d procent</string>
+    <string name="outlook_quality_good">Dobrá</string>
+    <string name="outlook_quality_mixed">Proměnlivá</string>
+    <string name="outlook_quality_poor">Špatná</string>
+    <string name="outlook_best_night">%1$s vypadá nejlépe · %2$d%% oblačnosti, Měsíc %3$d%%</string>
+    <string name="outlook_none_good">V období předpovědi žádná jasná noc.</string>
+    <string name="outlook_moon">Měsíc %1$d%%</string>
+
+    <!-- zdroje -->
+    <string name="footer_updated">Aktualizováno v %1$s</string>
+    <string name="footer_updated_never">Zatím neaktualizováno</string>
+    <string name="footer_confidence">Spolehlivost: %1$s</string>
+    <string name="footer_confidence_score">Spolehlivost: %1$s (%2$d/100)</string>
+    <string name="confidence_high">Vysoká</string>
+    <string name="confidence_moderate">Střední</string>
+    <string name="confidence_low">Nízká</string>
+    <string name="confidence_unavailable">Nedostupná</string>
+    <string name="confidence_single_model">Jediný meteorologický model, takže tohle měří pokrytí daty — nikoli shodu mezi modely.</string>
+    <string name="confidence_specialist_none">Není nastaven žádný specializovaný zdroj seeingu ani astronomických dat.</string>
+    <string name="confidence_specialist_seeing">Používají se specializovaná data o seeingu.</string>
+    <string name="confidence_specialist_astronomy">Používají se specializovaná astronomická data.</string>
+    <string name="confidence_specialist_both">Používají se specializovaná data o seeingu i astronomická data.</string>
+    <string name="footer_sources">Počasí: Open-Meteo. Polohy se počítají na tomto zařízení.</string>
+
+    <!-- stavy -->
+    <string name="loading_forecast">Čtení oblohy…</string>
+    <string name="loading_forecast_detail">Počítá se tma, oblačnost, seeing a Měsíc pro dnešní noc.</string>
+    <string name="forecast_unavailable">Zatím žádná předpověď</string>
+    <string name="forecast_empty_detail">AstroWeather potřebuje tvou polohu a připojení, aby noc spočítal.</string>
+    <string name="cached_forecast_warning">Zobrazuje se poslední předpověď — %1$s</string>
+    <string name="cached_forecast_age">Aktualizováno před %1$s</string>
+
+    <string name="error_no_connection">Bez připojení k internetu</string>
+    <string name="error_location_permission">Je potřeba oprávnění k poloze</string>
+    <string name="error_location_unavailable">Polohu se nepodařilo zjistit</string>
+    <string name="error_generic">Při načítání předpovědi se něco pokazilo</string>
+
+    <!-- oprávnění -->
+    <string name="permission_location_title">Použít tvé pozorovací místo?</string>
+    <string name="permission_location_body">AstroWeather potřebuje polohu, aby spočítal, kdy se u tebe setmí, co udělá obloha a které objekty jsou nad obzorem. Souřadnice zůstávají v tomto zařízení, kromě dotazu na předpověď.</string>
+    <string name="permission_location_allow">Povolit polohu</string>
+    <string name="permission_location_deny">Teď ne</string>
+    <string name="permission_location_required">Je potřeba poloha</string>
+    <string name="permission_notifications_title">Dát vědět, až se vyjasní?</string>
+    <string name="permission_notifications_body">Jedno tiché oznámení, když se dnes v noci otevře jasné okno. Nikdy reklama.</string>
+    <string name="permission_notifications_allow">Zapnout upozornění</string>
+    <string name="permission_denied_settings">Oprávnění je vypnuté. Otevři nastavení Androidu a změň ho.</string>
+    <string name="action_open_system_settings">Otevřít nastavení Androidu</string>
+
+    <!-- první spuštění -->
+    <string name="onboarding_skip">Přeskočit</string>
+    <string name="onboarding_next">Dále</string>
+    <string name="onboarding_start">Začít pozorovat</string>
+    <string name="onboarding_progress_a11y">Krok %1$d z %2$d</string>
+
+    <string name="onboarding_welcome_title">Jasno není totéž co dobré</string>
+    <string name="onboarding_welcome_body">I noc bez mraků může být k ničemu: zakalený vzduch skryje slabé galaxie, neklidný vzduch rozmaže planety a rosa ukončí pozorování předčasně. AstroWeather je ukazuje odděleně, a to pro hodiny, kdy je opravdu tma.</string>
+
+    <string name="onboarding_location_title">Odkud pozoruješ?</string>
+    <string name="onboarding_location_body">Časy tmy, poloha Měsíce i předpověď závisí na tom, kde jsi. AstroWeather používá tvou polohu jen k tomu.</string>
+
+    <string name="onboarding_alerts_title">Jen když to stojí za to</string>
+    <string name="onboarding_alerts_body">AstroWeather ti může dát vědět, když se noc vyjasní, a jinak mlčí. Ty určuješ hodiny, kdy smí promluvit.</string>
+    <string name="onboarding_alerts_enable">Upozorňovat na jasné noci</string>
+    <string name="onboarding_alerts_skip">Bez upozornění</string>
+
+    <string name="onboarding_equipment_title">Čím pozoruješ?</string>
+    <string name="onboarding_equipment_body">Tím se ladí, které objekty se budou navrhovat. Můžeš to kdykoli změnit a přeskočit nevadí.</string>
+
+    <!-- vybavení -->
+    <string name="equipment_naked_eye">Pouhým okem</string>
+    <string name="equipment_naked_eye_detail">Souhvězdí, jasné planety, meteorické roje</string>
+    <string name="equipment_binoculars">Binokulár</string>
+    <string name="equipment_binoculars_detail">Kolem 50 mm · otevřené hvězdokupy, jasnější Messierovy objekty</string>
+    <string name="equipment_small_telescope">Malý dalekohled</string>
+    <string name="equipment_small_telescope_detail">Do 100 mm · Měsíc, planety, jasné deep sky</string>
+    <string name="equipment_medium_telescope">Střední dalekohled</string>
+    <string name="equipment_medium_telescope_detail">100–200 mm · většina Messierova katalogu</string>
+    <string name="equipment_large_telescope">Velký dalekohled</string>
+    <string name="equipment_large_telescope_detail">Nad 200 mm · slabé galaxie a mlhoviny</string>
+    <string name="equipment_custom">Zadat přesné údaje</string>
+    <string name="equipment_aperture">Průměr (mm)</string>
+    <string name="equipment_focal_length">Ohnisko (mm)</string>
+    <string name="equipment_limiting_magnitude">Mezní magnituda %1$.1f</string>
+    <string name="equipment_current">%1$d mm · %2$s</string>
+    <string name="equipment_not_set">Vybavení není nastaveno</string>
+    <string name="equipment_change">Změnit</string>
+    <string name="equipment_heading">Vybavení</string>
+    <string name="equipment_eyepiece">Okulár (volitelně)</string>
+    <string name="equipment_focal_length_optional">Ohnisko (volitelně)</string>
+    <string name="equipment_limiting_magnitude_label">Mezní magnituda</string>
+    <string name="equipment_magnification">Zvětšení</string>
+    <string name="equipment_summary">%1$d mm · %2$s · mezní magnituda %3$s</string>
+    <string name="equipment_focal_ratio_unknown">neznámá světelnost</string>
+
+    <!-- nastavení -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_alerts_heading">Upozornění</string>
+    <string name="settings_alerts_blocked">Android blokuje oznámení aplikace AstroWeather.</string>
+    <string name="settings_alert_clear_sky">Jasná obloha dnes v noci</string>
+    <string name="settings_alert_clear_sky_detail">Když se dnešní tma jeví dost jasná, aby to stálo za to</string>
+    <string name="settings_alert_good_seeing">Klidný vzduch</string>
+    <string name="settings_alert_good_seeing_detail">Když seeing stačí na planety a dvojhvězdy</string>
+    <string name="settings_alert_iss">Přelety ISS</string>
+    <string name="settings_alert_iss_detail">Jasné přelety nad tvou polohou</string>
+    <string name="settings_alert_events">Úkazy a meteorické roje</string>
+    <string name="settings_alert_events_detail">Maxima rojů, zatmění, konjunkce</string>
+    <string name="settings_alert_new_moon">Týden novu</string>
+    <string name="settings_alert_new_moon_detail">Nejtmavší noci měsíce, s předstihem</string>
+
+    <string name="settings_alert_threshold">Upozornit, když oblačnost klesne pod</string>
+    <string name="settings_quiet_hours">Tiché hodiny</string>
+    <string name="settings_quiet_hours_detail">Mezi těmito časy žádná oznámení</string>
+    <string name="settings_quiet_hours_off">Vypnuto</string>
+
+    <string name="settings_appearance_heading">Vzhled</string>
+    <string name="settings_field_mode">Červený terénní režim</string>
+    <string name="settings_field_mode_detail">Tlumená červená paleta, která chrání adaptaci na tmu</string>
+    <string name="settings_keep_screen_on">Nechat obrazovku zapnutou</string>
+    <string name="settings_keep_screen_on_detail">Užitečné u dalekohledu; ubírá baterii</string>
+
+    <string name="settings_language_heading">Jazyk</string>
+    <string name="settings_language">Jazyk aplikace</string>
+    <string name="settings_language_system">Podle zařízení</string>
+
+    <string name="settings_units_heading">Jednotky</string>
+    <string name="settings_temperature_unit">Teplota</string>
+    <string name="settings_unit_celsius">Celsius</string>
+    <string name="settings_unit_fahrenheit">Fahrenheit</string>
+    <string name="settings_wind_unit">Rychlost větru</string>
+
+    <string name="settings_site_heading">Přesnost místa</string>
+    <string name="settings_site_detail">Řekni AstroWeatheru, co jsi doopravdy viděl, a naučí se, čím se toto místo liší od předpovědi.</string>
+    <string name="settings_site_action">Zaznamenat, co jsi viděl</string>
+
+    <string name="settings_about_heading">O aplikaci</string>
+    <string name="settings_version">Verze %1$s</string>
+    <string name="settings_licenses">Licence otevřeného softwaru</string>
+    <string name="settings_privacy">Soukromí</string>
+    <string name="settings_privacy_detail">Tvá poloha se posílá poskytovateli počasí kvůli předpovědi a jinde se neukládá. Žádná analytika a žádný účet.</string>
+
+    <!-- podpora -->
+    <string name="support_heading">Podpořit AstroWeather</string>
+    <string name="support_body">AstroWeather je zdarma a bez reklam. Pokud chceš přispět, můžeš si pustit krátkou reklamu — je to jediné místo, kde se reklama kdy objeví, a jen když stiskneš toto tlačítko.</string>
+    <string name="support_watch_ad">Přehrát reklamu na podporu</string>
+    <string name="support_loading">Načítání…</string>
+    <string name="support_unavailable">Momentálně není dostupná žádná reklama. Zkus to později.</string>
+    <string name="support_not_configured">V této verzi není podpora reklamou zapnutá.</string>
+    <string name="support_thanks">Děkujeme — opravdu to pomáhá.</string>
+    <string name="support_badge">Podporovatel</string>
+    <string name="support_consent_note">Tato volba nejdřív otevře nastavení soukromí reklam od Googlu.</string>
+    <string name="support_privacy_options">Nastavení soukromí reklam</string>
+
+    <!-- plán -->
+    <string name="plan_title">Plán</string>
+    <string name="plan_journal">Deník</string>
+    <string name="plan_computing">Počítá se, co je dnes v noci vidět…</string>
+    <string name="plan_refining">Řadí se cíle podle tvého vybavení…</string>
+    <string name="plan_recommended">Dnes v noci stojí za podívání</string>
+    <string name="plan_regenerate">Navrhnout jiné cíle</string>
+    <string name="plan_no_objects">S tímto vybavením dnes v noci nic pozorovatelného nevystoupá nad obzor.</string>
+    <string name="plan_offline_note">Spočítáno na tomto zařízení — online doladění nebylo dostupné.</string>
+    <string name="plan_events">Dnes v noci se děje</string>
+    <string name="plan_conditions_footer">Seeing %1$d/5 · %2$d%% oblačnosti · Měsíc %3$d%% · tma %4$s–%5$s</string>
+    <string name="plan_generated_at">Naplánováno v %1$s</string>
+    <string name="plan_sources">Naplánováno na tomto zařízení · počasí z Open-Meteo</string>
+    <string name="plan_updated">Aktualizováno v %1$s</string>
+    <string name="plan_hours">%1$.1f h</string>
+    <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_object_a11y">%1$s, priorita %2$s, nejlépe v %3$s, nejvýše %4$d stupňů. %5$s</string>
+    <string name="plan_priority_high">vysoká</string>
+    <string name="plan_priority_medium">střední</string>
+    <string name="plan_priority_low">nízká</string>
+
+    <!-- deník -->
+    <string name="journal_title">Pozorovací deník</string>
+    <string name="journal_empty">Zatím není zaznamenané žádné pozorování.</string>
+    <string name="journal_empty_detail">Zaznamenávat, co jsi doopravdy viděl, je to, co AstroWeather učí o tvém místě.</string>
+    <string name="journal_new">Zaznamenat pozorování</string>
+    <string name="journal_edit">Upravit záznam</string>
+    <string name="journal_default_title">Pozorování · %1$s</string>
+    <string name="journal_field_title">Název</string>
+    <string name="journal_field_notes">Poznámky</string>
+    <string name="journal_snapshot">Předpověď té noci: %1$d%% oblačnosti, seeing %2$d/5, okno %3$s–%4$s</string>
+    <string name="journal_delete">Smazat záznam</string>
+    <string name="journal_saved">Záznam uložen</string>
+    <string name="journal_targets">Cíle: %1$s</string>
+
+    <!-- kalibrace místa -->
+    <string name="calibration_title">Co jsi doopravdy viděl?</string>
+    <string name="calibration_body">Porovnání s předpovědí učí AstroWeather, jak se tvé místo chová. Záznamy zůstávají v tomto zařízení.</string>
+    <string name="calibration_cloud">Oblačnost, kterou jsi viděl</string>
+    <string name="calibration_seeing">Seeing, který jsi měl</string>
+    <string name="calibration_submit">Uložit záznam</string>
+    <string name="calibration_saved">Uloženo. Budoucí předpovědi pro toto místo se upraví.</string>
+    <string name="calibration_correction_cloud">Oblačnost upravena o %1$+d%%</string>
+    <string name="calibration_correction_seeing">Seeing upraven o %1$+.1f</string>
+    <string name="calibration_cloud_value">%1$d%% oblačnosti</string>
+    <string name="calibration_seeing_value">Seeing %1$d/5</string>
+    <string name="calibration_forecast_was">Předpověď uváděla %1$d%% oblačnosti, seeing %2$d/5</string>
+    <string name="calibration_learned_heading">Naučeno pro toto místo</string>
+    <string name="calibration_recent_heading">Poslední záznamy</string>
+    <string name="calibration_observed_cloud">Oblačnost, kterou jsi viděl: %1$d%%</string>
+    <string name="calibration_observed_seeing">Seeing, který jsi měl: %1$d/5</string>
+    <string name="calibration_note">Poznámka (volitelně)</string>
+    <string name="calibration_correction_summary">%1$d záznamů · oblačnost %2$s%% · seeing %3$s</string>
+
+    <!-- objekty -->
+    <string name="objects_title">Objekty</string>
+    <string name="objects_search_hint">Hledej hvězdu, planetu nebo katalogové číslo</string>
+    <string name="objects_search_clear">Vymazat hledání</string>
+    <string name="objects_recent">Nedávné</string>
+    <string name="objects_no_results">Nic nenalezeno pro „%1$s“</string>
+    <string name="objects_point_telescope">Naveď mě</string>
+    <string name="objects_altitude">Výška</string>
+    <string name="objects_azimuth">Azimut</string>
+    <string name="objects_transit">Nejvýše v</string>
+    <string name="objects_rises">Východ</string>
+    <string name="objects_sets">Západ</string>
+    <string name="objects_magnitude">Magnituda %1$.1f</string>
+    <string name="objects_below_horizon">Pod obzorem</string>
+    <string name="objects_circumpolar">Nikdy nezapadá</string>
+    <string name="objects_never_rises">Odtud nikdy nevychází</string>
+    <string name="objects_tonight_window">Dnes v noci vidět %1$s – %2$s</string>
+    <string name="objects_details">Podrobnosti</string>
+    <string name="objects_alt_short">Výš.</string>
+    <string name="objects_az_short">Az.</string>
+    <string name="objects_rise_short">Vých.</string>
+    <string name="objects_set_short">Záp.</string>
+    <string name="objects_search_a11y">Hledat astronomické objekty</string>
+    <string name="objects_solar_system">Sluneční soustava</string>
+    <string name="objects_tonight_window_heading">Dnes v noci vidět</string>
+    <string name="objects_not_visible">Dnes v noci není vidět</string>
+    <string name="objects_transit_heading">Kulminace</string>
+    <string name="objects_max_altitude">Nejvýše</string>
+    <string name="objects_phase_angle">Fázový úhel %1$.1f°</string>
+    <string name="objects_distance_ly">%1$.1f světelných let</string>
+    <string name="objects_angular_size">%1$.1f úhlové vteřiny</string>
+    <string name="objects_constellation">V souhvězdí %1$s</string>
+    <string name="objects_searching">Hledání…</string>
+
+    <!-- navádění -->
+    <string name="pointer_title">Cíl: %1$s</string>
+    <string name="pointer_calibrate">Kalibrovat</string>
+    <string name="pointer_interference">Magnetické rušení — odstup od kovu a elektrických kabelů</string>
+    <string name="pointer_on_target">Na cíli</string>
+    <string name="pointer_error_readout">Odchylka %1$.1f°</string>
+    <string name="pointer_move_up">Zvednout</string>
+    <string name="pointer_move_down">Snížit</string>
+    <string name="pointer_move_left">Otočit doleva</string>
+    <string name="pointer_move_right">Otočit doprava</string>
+    <string name="pointer_sound">Zvukové navádění</string>
+    <string name="pointer_no_compass">Toto zařízení nemá kompas, navádění proto není dostupné.</string>
+    <string name="pointer_altitude_error">Výška se liší o %1$.1f°</string>
+    <string name="pointer_azimuth_error">Azimut se liší o %1$.1f°</string>
+    <string name="pointer_accuracy_low">Kompas je nepřesný — zamávej telefonem do osmičky.</string>
+    <string name="pointer_title_short">Navádění</string>
+    <string name="pointer_target">Cíl</string>
+    <string name="pointer_phone">Telefon</string>
+    <string name="pointer_az_alt">Az. %1$.1f°  Výš. %2$.1f°</string>
+    <string name="pointer_calibration_heading">Kalibrace</string>
+    <string name="pointer_calibration_body">Namiř telefon na hvězdu, kterou poznáš, a pak na ni níže klepni.</string>
+    <string name="pointer_clear_calibration">Vymazat kalibraci</string>
+    <string name="pointer_total_error">Celková odchylka</string>
+    <string name="pointer_error_a11y">Celková odchylka navádění %1$s. Azimut %2$s. Výška %3$s.</string>
+    <string name="pointer_arrow_a11y">Naváděcí ukazatel. Sleduj šipku, abys dalekohled dostal na cíl.</string>
+    <string name="pointer_az_short">Az.</string>
+    <string name="pointer_alt_short">Výš.</string>
+
+    <!-- oznámení -->
+    <string name="channel_conditions">Podmínky na obloze</string>
+    <string name="channel_conditions_detail">Jasná obloha a klidný vzduch dnes v noci</string>
+    <string name="channel_events">Úkazy</string>
+    <string name="channel_events_detail">Meteorické roje, zatmění, přelety ISS</string>
+    <string name="channel_reminders">Připomínky</string>
+    <string name="channel_reminders_detail">Týden novu a další plánovací poznámky</string>
+
+    <string name="notif_clear_sky_title">Dnes v noci jasno</string>
+    <string name="notif_clear_sky_body">%1$d%% oblačnosti během tmy, %2$s – %3$s. Seeing %4$d/5.</string>
+    <string name="notif_good_seeing_title">Dnes v noci klidný vzduch</string>
+    <string name="notif_good_seeing_body">Seeing %1$d/5 — noc na planety a dvojhvězdy.</string>
+    <string name="notif_window_opening_title">Jasné okno za %1$s</string>
+    <string name="notif_window_opening_body">%1$s – %2$s vypadá jako nejlepší část noci.</string>
+    <string name="notif_iss_title">Přelet ISS dnes v noci</string>
+    <string name="notif_iss_body">Vidět v %1$s po dobu %2$d sekund, až %3$d° vysoko.</string>
+    <string name="notif_shower_title">Maximum roje %1$s dnes v noci</string>
+    <string name="notif_shower_body">Až %1$d meteorů za hodinu po půlnoci. Měsíc %2$d%%.</string>
+    <string name="notif_new_moon_title">Tento týden nov</string>
+    <string name="notif_new_moon_body">Nejtmavší noci měsíce. Stojí za to něco naplánovat.</string>
+    <string name="notif_action_open">Otevřít noc</string>
+    <string name="notif_action_mute_tonight">Dnes ne</string>
+
+    <!-- widget -->
+    <string name="widget_description">Noc na první pohled: verdikt, okno tmy a čísla, na kterých záleží.</string>
+    <string name="widget_title">Dnes v noci</string>
+    <string name="widget_no_data">Otevři AstroWeather a načti noc</string>
+    <string name="widget_dark_starts_in">Tma za %1$s</string>
+    <string name="widget_dark_now">Tma teď</string>
+    <string name="widget_window_in">Nejlepší okno za %1$s</string>
+    <string name="widget_window_now">Nejlepší okno teď</string>
+    <string name="widget_refresh">Obnovit</string>
+
+    <!-- množné číslo -->
+    <plurals name="settings_site_samples">
+        <item quantity="one">Doladěno podle %1$d záznamu</item>
+        <item quantity="few">Doladěno podle %1$d záznamů</item>
+        <item quantity="many">Doladěno podle %1$d záznamu</item>
+        <item quantity="other">Doladěno podle %1$d záznamů</item>
+    </plurals>
+    <plurals name="support_count">
+        <item quantity="one">Podpořil jsi %1$d krát</item>
+        <item quantity="few">Podpořil jsi %1$d krát</item>
+        <item quantity="many">Podpořil jsi %1$d krát</item>
+        <item quantity="other">Podpořil jsi %1$d krát</item>
+    </plurals>
+    <plurals name="calibration_samples">
+        <item quantity="one">Na základě %1$d záznamu z tohoto místa</item>
+        <item quantity="few">Na základě %1$d záznamů z tohoto místa</item>
+        <item quantity="many">Na základě %1$d záznamu z tohoto místa</item>
+        <item quantity="other">Na základě %1$d záznamů z tohoto místa</item>
+    </plurals>
+    <plurals name="outlook_nights">
+        <item quantity="one">Následující %1$d noc</item>
+        <item quantity="few">Následující %1$d noci</item>
+        <item quantity="many">Následujících %1$d noci</item>
+        <item quantity="other">Následujících %1$d nocí</item>
+    </plurals>
+</resources>

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tłumaczenie polskie.
+
+  Terminologia zgodna z użyciem polskich astronomów amatorów: „seeing” pozostaje
+  nieprzetłumaczony, „przejrzystość” dla transparency, „deep sky” dla obiektów
+  głębokiego nieba. Liczba i kolejność znaczników (%1$s, %2$d) są takie same jak
+  w oryginale angielskim. Liczba mnoga używa form one/few/many/other zgodnie z
+  polskimi regułami.
+-->
+<resources>
+
+    <!-- nawigacja -->
+    <string name="nav_weather">Dziś w nocy</string>
+    <string name="nav_objects">Obiekty</string>
+    <string name="nav_tonight">Plan</string>
+    <string name="action_back">Wstecz</string>
+    <string name="action_close">Zamknij</string>
+    <string name="action_done">Gotowe</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_settings">Ustawienia</string>
+    <string name="action_refresh">Odśwież prognozę</string>
+    <string name="action_retry">Spróbuj ponownie</string>
+    <string name="action_plan_tonight">Zaplanuj noc</string>
+    <string name="action_alerts">Powiadomienia</string>
+    <string name="action_expand">Pokaż więcej</string>
+    <string name="action_collapse">Pokaż mniej</string>
+    <string name="action_learn_more">Co to znaczy?</string>
+
+    <!-- nagłówek -->
+    <string name="location_unknown">Nieznane miejsce</string>
+    <string name="coordinates_a11y">Położenie %1$s</string>
+    <string name="astro_dark">Noc astronomiczna</string>
+    <string name="astro_dark_a11y">Noc astronomiczna od %1$s do %2$s</string>
+    <string name="astro_dark_none">Dziś w nocy nie ma nocy astronomicznej</string>
+    <string name="astro_dark_none_detail">Na tej szerokości geograficznej i w tym dniu Słońce przez całą noc pozostaje mniej niż 18° pod horyzontem. Najciemniej około %1$s.</string>
+
+    <!-- ocena -->
+    <string name="verdict_clear">Bezchmurnie</string>
+    <string name="verdict_fair">Znośnie</string>
+    <string name="verdict_cloudy">Pochmurno</string>
+    <string name="verdict_socked_in">Całkowite zachmurzenie</string>
+    <string name="verdict_heading">Dziś w nocy</string>
+    <string name="verdict_summary">%1$d%% zachmurzenia w czasie ciemności</string>
+    <string name="verdict_summary_with_rain">%1$d%% zachmurzenia w czasie ciemności · %2$d%% szans na deszcz</string>
+    <string name="verdict_a11y">Dziś w nocy zapowiada się %1$s</string>
+
+    <string name="best_window">Najlepsze okno</string>
+    <string name="best_window_duration">%1$s – %2$s · %3$s</string>
+    <string name="best_window_none">Dziś w nocy brak użytecznego okna</string>
+    <string name="best_window_none_detail">Nic dziś w nocy nie osiąga poziomu przydatnego do obserwacji. Kolejne noce poniżej pokazują, kiedy może się to zmienić.</string>
+    <string name="best_window_score">%1$d na 100</string>
+    <string name="best_window_a11y">Najlepsze okno obserwacyjne od %1$s do %2$s, jakość %3$s</string>
+
+    <string name="window_quality_excellent">Doskonała</string>
+    <string name="window_quality_good">Dobra</string>
+    <string name="window_quality_mixed">Zmienna</string>
+    <string name="window_quality_poor">Słaba</string>
+    <string name="window_quality_unavailable">Niedostępna</string>
+
+    <!-- cztery miary -->
+    <string name="conditions_during_darkness">W czasie ciemności</string>
+    <string name="conditions_right_now">Teraz</string>
+
+    <string name="metric_cloud">Zachmurzenie</string>
+    <string name="metric_seeing">Seeing</string>
+    <string name="metric_transparency">Przejrzystość</string>
+    <string name="metric_moon">Księżyc</string>
+    <string name="metric_wind">Wiatr</string>
+    <string name="metric_dew">Rosa</string>
+    <string name="metric_temperature">Temperatura</string>
+    <string name="metric_humidity">Wilgotność</string>
+
+    <string name="value_wind_kmh">%1$d km/h</string>
+    <string name="value_hours_minutes">%1$d godz %2$d min</string>
+    <string name="value_minutes">%1$d min</string>
+
+    <string name="cloud_clear">Bezchmurnie</string>
+    <string name="cloud_partly_cloudy">Częściowe zachmurzenie</string>
+    <string name="cloud_cloudy">Pochmurno</string>
+    <string name="cloud_a11y">%1$d procent zachmurzenia, %2$s</string>
+
+    <string name="seeing_poor">Słaby</string>
+    <string name="seeing_mediocre">Mierny</string>
+    <string name="seeing_moderate">Umiarkowany</string>
+    <string name="seeing_good">Dobry</string>
+    <string name="seeing_excellent">Doskonały</string>
+    <string name="seeing_a11y">Seeing %1$d na 5, %2$s</string>
+    <string name="seeing_explainer">Jak spokojne jest powietrze. Przy słabym seeingu planety się rozmywają, a gwiazd podwójnych nie da się rozdzielić, choćby niebo było zupełnie czyste.</string>
+
+    <string name="transparency_poor">Słaba</string>
+    <string name="transparency_below_average">Poniżej średniej</string>
+    <string name="transparency_average">Przeciętna</string>
+    <string name="transparency_good">Dobra</string>
+    <string name="transparency_excellent">Doskonała</string>
+    <string name="transparency_a11y">Przejrzystość %1$d na 5, %2$s</string>
+    <string name="transparency_explainer">Ile światła gwiazd przedostaje się do obserwatora. Zamglenie i cienkie chmury wysokie zostawiają niebo z pozoru czyste, które jednak ukrywa słabe galaktyki.</string>
+    <string name="transparency_estimated">Szacowana na podstawie wilgotności, widzialności i chmur wysokich.</string>
+
+    <string name="dew_none">Mało prawdopodobna</string>
+    <string name="dew_low">Możliwa</string>
+    <string name="dew_moderate">Prawdopodobna</string>
+    <string name="dew_high">Niemal pewna</string>
+    <string name="dew_spread">%1$.1f°C różnicy</string>
+    <string name="dew_a11y">Rosa %1$s, różnica do punktu rosy %2$.1f stopnia</string>
+    <string name="dew_advice_moderate">Rosa jest prawdopodobna — weź opaskę grzewczą lub osłonę przeciwrosną.</string>
+    <string name="dew_advice_high">Optyka zaparuje. Dziś w nocy grzałka nie jest opcjonalna.</string>
+    <string name="dew_explainer">Powietrze bliskie nasycenia osadza rosę na szkle. W bezchmurną, bezwietrzną noc optyka schładza się poniżej temperatury powietrza i zaparowuje jeszcze wcześniej.</string>
+
+    <string name="moon_impact_none">Nie przeszkadza</string>
+    <string name="moon_impact_minor">Niewielki</string>
+    <string name="moon_impact_moderate">Zauważalny</string>
+    <string name="moon_impact_severe">Zaświetla niebo</string>
+    <string name="moon_a11y">Księżyc oświetlony w %1$d procentach, %2$s</string>
+    <string name="moon_down_all_night">Przez całą noc pod horyzontem</string>
+    <string name="moon_up_all_night">Przez całą noc nad horyzontem</string>
+    <string name="moon_dark_window">Bez Księżyca %1$s – %2$s</string>
+    <string name="moon_dark_window_advice">Słabe obiekty deep sky zostaw na %1$s – %2$s, gdy Księżyc będzie już pod horyzontem.</string>
+    <string name="moon_explainer">Jasny Księżyc podnosi tło nieba i ukrywa słabe obiekty. Jego wysokość liczy się tak samo jak faza.</string>
+
+    <string name="phase_new">Nów</string>
+    <string name="phase_waxing_crescent">Sierp przybywający</string>
+    <string name="phase_first_quarter">Pierwsza kwadra</string>
+    <string name="phase_waxing_gibbous">Garbaty przybywający</string>
+    <string name="phase_full">Pełnia</string>
+    <string name="phase_waning_gibbous">Garbaty ubywający</string>
+    <string name="phase_last_quarter">Ostatnia kwadra</string>
+    <string name="phase_waning_crescent">Sierp ubywający</string>
+
+    <!-- godzina po godzinie -->
+    <string name="hourly_heading">Godzina po godzinie</string>
+    <string name="hourly_legend_dark">Wyróżnione godziny są w nocy astronomicznej</string>
+    <string name="hourly_metric_cloud">Zachmurzenie</string>
+    <string name="hourly_metric_transparency">Przejrzystość</string>
+    <string name="hourly_metric_seeing">Seeing</string>
+    <string name="hourly_selected">%1$s · %2$d%% zachmurzenia · seeing %3$d/5 · przejrzystość %4$d/5</string>
+    <string name="hourly_bar_a11y">%1$s, %2$d procent zachmurzenia, seeing %3$d na 5, przejrzystość %4$d na 5</string>
+    <string name="hourly_chart_a11y">Warunki godzinowe od %1$s do %2$s. Przesuń, aby usłyszeć każdą godzinę.</string>
+    <string name="hourly_unavailable">Brak jeszcze danych godzinowych na dziś w nocy</string>
+    <string name="hour_now">Teraz</string>
+
+    <!-- warstwy chmur -->
+    <string name="cloud_layers">Warstwy chmur</string>
+    <string name="cloud_layers_period">O %1$s, w środku ciemności</string>
+    <string name="cloud_high">Wysokie · cirrus</string>
+    <string name="cloud_mid">Średnie · alto</string>
+    <string name="cloud_low">Niskie · cumulus</string>
+    <string name="cloud_layer_a11y">%1$s, %2$d procent</string>
+    <string name="cloud_layers_explainer">To chmury wysokie trzeba obserwować: cirrusy w nocy są prawie niewidoczne, a mimo to zabierają przejrzystość.</string>
+
+    <!-- kolejne noce -->
+    <string name="outlook_heading">Kolejne noce</string>
+    <string name="outlook_night_a11y">%1$s: %2$s, %3$d procent zachmurzenia, Księżyc oświetlony w %4$d procentach</string>
+    <string name="outlook_quality_good">Dobra</string>
+    <string name="outlook_quality_mixed">Zmienna</string>
+    <string name="outlook_quality_poor">Słaba</string>
+    <string name="outlook_best_night">%1$s wygląda najlepiej · %2$d%% zachmurzenia, Księżyc %3$d%%</string>
+    <string name="outlook_none_good">W okresie prognozy brak bezchmurnej nocy.</string>
+    <string name="outlook_moon">Księżyc %1$d%%</string>
+
+    <!-- źródła -->
+    <string name="footer_updated">Zaktualizowano o %1$s</string>
+    <string name="footer_updated_never">Jeszcze nie zaktualizowano</string>
+    <string name="footer_confidence">Wiarygodność: %1$s</string>
+    <string name="footer_confidence_score">Wiarygodność: %1$s (%2$d/100)</string>
+    <string name="confidence_high">Wysoka</string>
+    <string name="confidence_moderate">Umiarkowana</string>
+    <string name="confidence_low">Niska</string>
+    <string name="confidence_unavailable">Niedostępna</string>
+    <string name="confidence_single_model">Jeden model pogodowy, więc ta wartość mierzy pokrycie danymi, a nie zgodność między modelami.</string>
+    <string name="confidence_specialist_none">Nie skonfigurowano żadnego specjalistycznego źródła seeingu ani danych astronomicznych.</string>
+    <string name="confidence_specialist_seeing">Używane są specjalistyczne dane o seeingu.</string>
+    <string name="confidence_specialist_astronomy">Używane są specjalistyczne dane astronomiczne.</string>
+    <string name="confidence_specialist_both">Używane są specjalistyczne dane o seeingu i dane astronomiczne.</string>
+    <string name="footer_sources">Pogoda: Open-Meteo. Pozycje obliczane na tym urządzeniu.</string>
+
+    <!-- stany -->
+    <string name="loading_forecast">Odczyt nieba…</string>
+    <string name="loading_forecast_detail">Obliczanie ciemności, zachmurzenia, seeingu i Księżyca na dziś w nocy.</string>
+    <string name="forecast_unavailable">Brak jeszcze prognozy</string>
+    <string name="forecast_empty_detail">AstroWeather potrzebuje twojej lokalizacji i połączenia, aby obliczyć noc.</string>
+    <string name="cached_forecast_warning">Pokazywana jest ostatnia prognoza — %1$s</string>
+    <string name="cached_forecast_age">Zaktualizowano %1$s temu</string>
+
+    <string name="error_no_connection">Brak połączenia z internetem</string>
+    <string name="error_location_permission">Potrzebne uprawnienie do lokalizacji</string>
+    <string name="error_location_unavailable">Nie udało się ustalić położenia</string>
+    <string name="error_generic">Coś poszło nie tak przy wczytywaniu prognozy</string>
+
+    <!-- uprawnienia -->
+    <string name="permission_location_title">Użyć twojego miejsca obserwacji?</string>
+    <string name="permission_location_body">AstroWeather potrzebuje lokalizacji, aby obliczyć, kiedy u ciebie robi się ciemno, co zrobi niebo i które obiekty są nad horyzontem. Współrzędne pozostają na tym urządzeniu, poza zapytaniem o prognozę.</string>
+    <string name="permission_location_allow">Zezwól na lokalizację</string>
+    <string name="permission_location_deny">Nie teraz</string>
+    <string name="permission_location_required">Potrzebna lokalizacja</string>
+    <string name="permission_notifications_title">Powiadomić, gdy się przejaśni?</string>
+    <string name="permission_notifications_body">Jedno dyskretne powiadomienie, gdy dziś w nocy otworzy się bezchmurne okno. Nigdy reklam.</string>
+    <string name="permission_notifications_allow">Włącz powiadomienia</string>
+    <string name="permission_denied_settings">Uprawnienie jest wyłączone. Otwórz ustawienia Androida, aby je zmienić.</string>
+    <string name="action_open_system_settings">Otwórz ustawienia Androida</string>
+
+    <!-- pierwsze uruchomienie -->
+    <string name="onboarding_skip">Pomiń</string>
+    <string name="onboarding_next">Dalej</string>
+    <string name="onboarding_start">Zacznij obserwować</string>
+    <string name="onboarding_progress_a11y">Krok %1$d z %2$d</string>
+
+    <string name="onboarding_welcome_title">Bezchmurnie to nie to samo co dobrze</string>
+    <string name="onboarding_welcome_body">Noc bez chmur wciąż może być bezużyteczna: zamglone powietrze ukrywa słabe galaktyki, niespokojne rozmywa planety, a rosa kończy sesję przedwcześnie. AstroWeather pokazuje je osobno i dla godzin, w których naprawdę jest ciemno.</string>
+
+    <string name="onboarding_location_title">Skąd obserwujesz?</string>
+    <string name="onboarding_location_body">Godziny ciemności, położenie Księżyca i prognoza zależą od tego, gdzie jesteś. AstroWeather używa twojej lokalizacji wyłącznie do tego.</string>
+
+    <string name="onboarding_alerts_title">Tylko wtedy, gdy warto</string>
+    <string name="onboarding_alerts_body">AstroWeather może dać znać, gdy noc się przejaśni, a poza tym milczy. To ty wybierasz godziny, w których może się odezwać.</string>
+    <string name="onboarding_alerts_enable">Powiadamiaj w bezchmurne noce</string>
+    <string name="onboarding_alerts_skip">Bez powiadomień</string>
+
+    <string name="onboarding_equipment_title">Czym obserwujesz?</string>
+    <string name="onboarding_equipment_body">To dostraja proponowane obiekty. Możesz to zmienić w każdej chwili, a pominięcie niczego nie psuje.</string>
+
+    <!-- sprzęt -->
+    <string name="equipment_naked_eye">Gołym okiem</string>
+    <string name="equipment_naked_eye_detail">Gwiazdozbiory, jasne planety, roje meteorów</string>
+    <string name="equipment_binoculars">Lornetka</string>
+    <string name="equipment_binoculars_detail">Około 50 mm · gromady otwarte, jaśniejsze obiekty Messiera</string>
+    <string name="equipment_small_telescope">Mały teleskop</string>
+    <string name="equipment_small_telescope_detail">Do 100 mm · Księżyc, planety, jasne deep sky</string>
+    <string name="equipment_medium_telescope">Średni teleskop</string>
+    <string name="equipment_medium_telescope_detail">100–200 mm · większość katalogu Messiera</string>
+    <string name="equipment_large_telescope">Duży teleskop</string>
+    <string name="equipment_large_telescope_detail">Powyżej 200 mm · słabe galaktyki i mgławice</string>
+    <string name="equipment_custom">Podaj dokładne dane</string>
+    <string name="equipment_aperture">Średnica (mm)</string>
+    <string name="equipment_focal_length">Ogniskowa (mm)</string>
+    <string name="equipment_limiting_magnitude">Zasięg %1$.1f mag</string>
+    <string name="equipment_current">%1$d mm · %2$s</string>
+    <string name="equipment_not_set">Nie ustawiono sprzętu</string>
+    <string name="equipment_change">Zmień</string>
+    <string name="equipment_heading">Sprzęt</string>
+    <string name="equipment_eyepiece">Okular (opcjonalnie)</string>
+    <string name="equipment_focal_length_optional">Ogniskowa (opcjonalnie)</string>
+    <string name="equipment_limiting_magnitude_label">Zasięg</string>
+    <string name="equipment_magnification">Powiększenie</string>
+    <string name="equipment_summary">%1$d mm · %2$s · zasięg %3$s mag</string>
+    <string name="equipment_focal_ratio_unknown">nieznana światłosiła</string>
+
+    <!-- ustawienia -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_alerts_heading">Powiadomienia</string>
+    <string name="settings_alerts_blocked">Android blokuje powiadomienia AstroWeather.</string>
+    <string name="settings_alert_clear_sky">Bezchmurne niebo dziś w nocy</string>
+    <string name="settings_alert_clear_sky_detail">Gdy dzisiejsza ciemność zapowiada się dostatecznie bezchmurna</string>
+    <string name="settings_alert_good_seeing">Spokojne powietrze</string>
+    <string name="settings_alert_good_seeing_detail">Gdy seeing wystarcza na planety i gwiazdy podwójne</string>
+    <string name="settings_alert_iss">Przeloty ISS</string>
+    <string name="settings_alert_iss_detail">Jasne przeloty nad twoim położeniem</string>
+    <string name="settings_alert_events">Zjawiska i roje meteorów</string>
+    <string name="settings_alert_events_detail">Maksima rojów, zaćmienia, koniunkcje</string>
+    <string name="settings_alert_new_moon">Tydzień nowiu</string>
+    <string name="settings_alert_new_moon_detail">Najciemniejsze noce miesiąca, z wyprzedzeniem</string>
+
+    <string name="settings_alert_threshold">Powiadom, gdy zachmurzenie spadnie poniżej</string>
+    <string name="settings_quiet_hours">Godziny ciszy</string>
+    <string name="settings_quiet_hours_detail">Brak powiadomień między tymi godzinami</string>
+    <string name="settings_quiet_hours_off">Wyłączone</string>
+
+    <string name="settings_appearance_heading">Wygląd</string>
+    <string name="settings_field_mode">Czerwony tryb terenowy</string>
+    <string name="settings_field_mode_detail">Przygaszona czerwona paleta chroniąca adaptację wzroku do ciemności</string>
+    <string name="settings_keep_screen_on">Nie wygaszaj ekranu</string>
+    <string name="settings_keep_screen_on_detail">Przydatne przy teleskopie; zużywa baterię</string>
+
+    <string name="settings_language_heading">Język</string>
+    <string name="settings_language">Język aplikacji</string>
+    <string name="settings_language_system">Jak urządzenie</string>
+
+    <string name="settings_units_heading">Jednostki</string>
+    <string name="settings_temperature_unit">Temperatura</string>
+    <string name="settings_unit_celsius">Celsjusz</string>
+    <string name="settings_unit_fahrenheit">Fahrenheit</string>
+    <string name="settings_wind_unit">Prędkość wiatru</string>
+
+    <string name="settings_site_heading">Dokładność miejsca</string>
+    <string name="settings_site_detail">Powiedz AstroWeather, co naprawdę widziałeś, a nauczy się, czym to miejsce różni się od prognozy.</string>
+    <string name="settings_site_action">Zanotuj, co widziałeś</string>
+
+    <string name="settings_about_heading">O aplikacji</string>
+    <string name="settings_version">Wersja %1$s</string>
+    <string name="settings_licenses">Licencje open source</string>
+    <string name="settings_privacy">Prywatność</string>
+    <string name="settings_privacy_detail">Twoja lokalizacja trafia do dostawcy pogody, aby pobrać prognozę, i nie jest nigdzie indziej przechowywana. Brak analityki i brak konta.</string>
+
+    <!-- wsparcie -->
+    <string name="support_heading">Wesprzyj AstroWeather</string>
+    <string name="support_body">AstroWeather jest darmowy i nie zawiera reklam. Jeśli chcesz się dołożyć, możesz obejrzeć krótką reklamę — to jedyne miejsce, w którym reklama się kiedykolwiek pojawia, i tylko po naciśnięciu tego przycisku.</string>
+    <string name="support_watch_ad">Obejrzyj reklamę, aby wesprzeć</string>
+    <string name="support_loading">Wczytywanie…</string>
+    <string name="support_unavailable">W tej chwili nie ma dostępnej reklamy. Spróbuj później.</string>
+    <string name="support_not_configured">W tej wersji wsparcie reklamami nie jest włączone.</string>
+    <string name="support_thanks">Dziękujemy — to naprawdę pomaga.</string>
+    <string name="support_badge">Wspierający</string>
+    <string name="support_consent_note">Ten wybór najpierw otwiera opcje prywatności reklam Google.</string>
+    <string name="support_privacy_options">Opcje prywatności reklam</string>
+
+    <!-- plan -->
+    <string name="plan_title">Plan</string>
+    <string name="plan_journal">Dziennik</string>
+    <string name="plan_computing">Obliczanie, co widać dziś w nocy…</string>
+    <string name="plan_refining">Porządkowanie celów pod twój sprzęt…</string>
+    <string name="plan_recommended">Warto na to spojrzeć dziś w nocy</string>
+    <string name="plan_regenerate">Zaproponuj inne cele</string>
+    <string name="plan_no_objects">Przy tym sprzęcie dziś w nocy nic obserwowalnego nie wznosi się nad horyzont.</string>
+    <string name="plan_offline_note">Obliczone na tym urządzeniu — dopracowanie online było niedostępne.</string>
+    <string name="plan_events">Dziś w nocy dzieje się</string>
+    <string name="plan_conditions_footer">Seeing %1$d/5 · %2$d%% zachmurzenia · Księżyc %3$d%% · ciemno %4$s–%5$s</string>
+    <string name="plan_generated_at">Zaplanowano o %1$s</string>
+    <string name="plan_sources">Zaplanowane na tym urządzeniu · pogoda z Open-Meteo</string>
+    <string name="plan_updated">Zaktualizowano o %1$s</string>
+    <string name="plan_hours">%1$.1f godz</string>
+    <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_object_a11y">%1$s, priorytet %2$s, najlepiej o %3$s, najwyżej %4$d stopni. %5$s</string>
+    <string name="plan_priority_high">wysoki</string>
+    <string name="plan_priority_medium">średni</string>
+    <string name="plan_priority_low">niski</string>
+
+    <!-- dziennik -->
+    <string name="journal_title">Dziennik obserwacji</string>
+    <string name="journal_empty">Nie zapisano jeszcze żadnej sesji.</string>
+    <string name="journal_empty_detail">Zapisywanie tego, co naprawdę widziałeś, uczy AstroWeather twojego miejsca.</string>
+    <string name="journal_new">Zapisz sesję</string>
+    <string name="journal_edit">Edytuj wpis</string>
+    <string name="journal_default_title">Sesja obserwacyjna · %1$s</string>
+    <string name="journal_field_title">Tytuł</string>
+    <string name="journal_field_notes">Notatki</string>
+    <string name="journal_snapshot">Prognoza tej nocy: %1$d%% zachmurzenia, seeing %2$d/5, okno %3$s–%4$s</string>
+    <string name="journal_delete">Usuń wpis</string>
+    <string name="journal_saved">Wpis zapisany</string>
+    <string name="journal_targets">Cele: %1$s</string>
+
+    <!-- kalibracja miejsca -->
+    <string name="calibration_title">Co naprawdę widziałeś?</string>
+    <string name="calibration_body">Porównanie tego z prognozą uczy AstroWeather, jak zachowuje się twoje miejsce. Wpisy pozostają na tym urządzeniu.</string>
+    <string name="calibration_cloud">Zachmurzenie, które widziałeś</string>
+    <string name="calibration_seeing">Seeing, który miałeś</string>
+    <string name="calibration_submit">Zapisz wpis</string>
+    <string name="calibration_saved">Zapisano. Przyszłe prognozy dla tego miejsca będą korygowane.</string>
+    <string name="calibration_correction_cloud">Zachmurzenie skorygowane o %1$+d%%</string>
+    <string name="calibration_correction_seeing">Seeing skorygowany o %1$+.1f</string>
+    <string name="calibration_cloud_value">%1$d%% zachmurzenia</string>
+    <string name="calibration_seeing_value">Seeing %1$d/5</string>
+    <string name="calibration_forecast_was">Prognoza mówiła %1$d%% zachmurzenia, seeing %2$d/5</string>
+    <string name="calibration_learned_heading">Wyuczone dla tego miejsca</string>
+    <string name="calibration_recent_heading">Ostatnie wpisy</string>
+    <string name="calibration_observed_cloud">Zachmurzenie, które widziałeś: %1$d%%</string>
+    <string name="calibration_observed_seeing">Seeing, który miałeś: %1$d/5</string>
+    <string name="calibration_note">Notatka (opcjonalnie)</string>
+    <string name="calibration_correction_summary">%1$d wpisów · zachmurzenie %2$s%% · seeing %3$s</string>
+
+    <!-- obiekty -->
+    <string name="objects_title">Obiekty</string>
+    <string name="objects_search_hint">Szukaj gwiazdy, planety lub numeru katalogowego</string>
+    <string name="objects_search_clear">Wyczyść wyszukiwanie</string>
+    <string name="objects_recent">Ostatnie</string>
+    <string name="objects_no_results">Brak wyników dla „%1$s”</string>
+    <string name="objects_point_telescope">Naprowadź mnie</string>
+    <string name="objects_altitude">Wysokość</string>
+    <string name="objects_azimuth">Azymut</string>
+    <string name="objects_transit">Najwyżej o</string>
+    <string name="objects_rises">Wschód</string>
+    <string name="objects_sets">Zachód</string>
+    <string name="objects_magnitude">Jasność %1$.1f mag</string>
+    <string name="objects_below_horizon">Pod horyzontem</string>
+    <string name="objects_circumpolar">Nigdy nie zachodzi</string>
+    <string name="objects_never_rises">Stąd nigdy nie wschodzi</string>
+    <string name="objects_tonight_window">Widoczny dziś w nocy %1$s – %2$s</string>
+    <string name="objects_details">Szczegóły</string>
+    <string name="objects_alt_short">Wys.</string>
+    <string name="objects_az_short">Az.</string>
+    <string name="objects_rise_short">Wsch.</string>
+    <string name="objects_set_short">Zach.</string>
+    <string name="objects_search_a11y">Szukaj obiektów astronomicznych</string>
+    <string name="objects_solar_system">Układ Słoneczny</string>
+    <string name="objects_tonight_window_heading">Widoczny dziś w nocy</string>
+    <string name="objects_not_visible">Dziś w nocy niewidoczny</string>
+    <string name="objects_transit_heading">Górowanie</string>
+    <string name="objects_max_altitude">Najwyżej</string>
+    <string name="objects_phase_angle">Kąt fazowy %1$.1f°</string>
+    <string name="objects_distance_ly">%1$.1f lat świetlnych</string>
+    <string name="objects_angular_size">%1$.1f sekundy kątowej</string>
+    <string name="objects_constellation">W gwiazdozbiorze %1$s</string>
+    <string name="objects_searching">Szukanie…</string>
+
+    <!-- naprowadzanie -->
+    <string name="pointer_title">Cel: %1$s</string>
+    <string name="pointer_calibrate">Kalibruj</string>
+    <string name="pointer_interference">Zakłócenia magnetyczne — odsuń się od metalu i kabli elektrycznych</string>
+    <string name="pointer_on_target">Na celu</string>
+    <string name="pointer_error_readout">Odchyłka %1$.1f°</string>
+    <string name="pointer_move_up">W górę</string>
+    <string name="pointer_move_down">W dół</string>
+    <string name="pointer_move_left">Obróć w lewo</string>
+    <string name="pointer_move_right">Obróć w prawo</string>
+    <string name="pointer_sound">Prowadzenie dźwiękiem</string>
+    <string name="pointer_no_compass">To urządzenie nie ma kompasu, więc naprowadzanie jest niedostępne.</string>
+    <string name="pointer_altitude_error">Wysokość odchylona o %1$.1f°</string>
+    <string name="pointer_azimuth_error">Azymut odchylony o %1$.1f°</string>
+    <string name="pointer_accuracy_low">Kompas jest mało dokładny — pomachaj telefonem, rysując ósemkę.</string>
+    <string name="pointer_title_short">Naprowadzanie</string>
+    <string name="pointer_target">Cel</string>
+    <string name="pointer_phone">Telefon</string>
+    <string name="pointer_az_alt">Az. %1$.1f°  Wys. %2$.1f°</string>
+    <string name="pointer_calibration_heading">Kalibracja</string>
+    <string name="pointer_calibration_body">Skieruj telefon na gwiazdę, którą rozpoznajesz, a potem dotknij jej poniżej.</string>
+    <string name="pointer_clear_calibration">Wyczyść kalibrację</string>
+    <string name="pointer_total_error">Odchyłka całkowita</string>
+    <string name="pointer_error_a11y">Całkowita odchyłka naprowadzania %1$s. Azymut %2$s. Wysokość %3$s.</string>
+    <string name="pointer_arrow_a11y">Wskaźnik naprowadzania. Podążaj za strzałką, aby ustawić teleskop na cel.</string>
+    <string name="pointer_az_short">Az.</string>
+    <string name="pointer_alt_short">Wys.</string>
+
+    <!-- powiadomienia -->
+    <string name="channel_conditions">Warunki na niebie</string>
+    <string name="channel_conditions_detail">Bezchmurne niebo i spokojne powietrze dziś w nocy</string>
+    <string name="channel_events">Zjawiska</string>
+    <string name="channel_events_detail">Roje meteorów, zaćmienia, przeloty ISS</string>
+    <string name="channel_reminders">Przypomnienia</string>
+    <string name="channel_reminders_detail">Tydzień nowiu i inne notatki planistyczne</string>
+
+    <string name="notif_clear_sky_title">Dziś w nocy bezchmurnie</string>
+    <string name="notif_clear_sky_body">%1$d%% zachmurzenia w czasie ciemności, %2$s – %3$s. Seeing %4$d/5.</string>
+    <string name="notif_good_seeing_title">Dziś w nocy spokojne powietrze</string>
+    <string name="notif_good_seeing_body">Seeing %1$d/5 — noc na planety i gwiazdy podwójne.</string>
+    <string name="notif_window_opening_title">Bezchmurne okno za %1$s</string>
+    <string name="notif_window_opening_body">%1$s – %2$s zapowiada się najlepiej tej nocy.</string>
+    <string name="notif_iss_title">Przelot ISS dziś w nocy</string>
+    <string name="notif_iss_body">Widoczny o %1$s przez %2$d sekund, do %3$d° wysokości.</string>
+    <string name="notif_shower_title">Maksimum roju %1$s dziś w nocy</string>
+    <string name="notif_shower_body">Do %1$d meteorów na godzinę po północy. Księżyc %2$d%%.</string>
+    <string name="notif_new_moon_title">Nów w tym tygodniu</string>
+    <string name="notif_new_moon_body">Najciemniejsze noce miesiąca. Warto coś zaplanować.</string>
+    <string name="notif_action_open">Otwórz noc</string>
+    <string name="notif_action_mute_tonight">Nie dziś</string>
+
+    <!-- widżet -->
+    <string name="widget_description">Noc w skrócie: ocena, okno ciemności i liczby, które się liczą.</string>
+    <string name="widget_title">Dziś w nocy</string>
+    <string name="widget_no_data">Otwórz AstroWeather, aby wczytać noc</string>
+    <string name="widget_dark_starts_in">Ciemno za %1$s</string>
+    <string name="widget_dark_now">Ciemno teraz</string>
+    <string name="widget_window_in">Najlepsze okno za %1$s</string>
+    <string name="widget_window_now">Najlepsze okno teraz</string>
+    <string name="widget_refresh">Odśwież</string>
+
+    <!-- liczba mnoga -->
+    <plurals name="settings_site_samples">
+        <item quantity="one">Dostrojone na podstawie %1$d wpisu</item>
+        <item quantity="few">Dostrojone na podstawie %1$d wpisów</item>
+        <item quantity="many">Dostrojone na podstawie %1$d wpisów</item>
+        <item quantity="other">Dostrojone na podstawie %1$d wpisu</item>
+    </plurals>
+    <plurals name="support_count">
+        <item quantity="one">Wsparłeś %1$d raz</item>
+        <item quantity="few">Wsparłeś %1$d razy</item>
+        <item quantity="many">Wsparłeś %1$d razy</item>
+        <item quantity="other">Wsparłeś %1$d raza</item>
+    </plurals>
+    <plurals name="calibration_samples">
+        <item quantity="one">Na podstawie %1$d wpisu z tego miejsca</item>
+        <item quantity="few">Na podstawie %1$d wpisów z tego miejsca</item>
+        <item quantity="many">Na podstawie %1$d wpisów z tego miejsca</item>
+        <item quantity="other">Na podstawie %1$d wpisu z tego miejsca</item>
+    </plurals>
+    <plurals name="outlook_nights">
+        <item quantity="one">Najbliższa %1$d noc</item>
+        <item quantity="few">Najbliższe %1$d noce</item>
+        <item quantity="many">Najbliższych %1$d nocy</item>
+        <item quantity="other">Najbliższych %1$d nocy</item>
+    </plurals>
+</resources>

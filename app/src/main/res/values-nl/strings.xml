@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nederlandse vertaling.
+
+  Vakterminologie volgt het gebruik onder Nederlandstalige amateurastronomen:
+  «seeing» blijft onvertaald, «transparantie» voor transparency, «deep sky» voor
+  deep-sky. Aantal en volgorde van de plaatshouders (%1$s, %2$d) zijn gelijk aan
+  het Engelse origineel.
+-->
+<resources>
+
+    <!-- navigatie -->
+    <string name="nav_weather">Vannacht</string>
+    <string name="nav_objects">Objecten</string>
+    <string name="nav_tonight">Plan</string>
+    <string name="action_back">Terug</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_done">Klaar</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_save">Opslaan</string>
+    <string name="action_settings">Instellingen</string>
+    <string name="action_refresh">Verwachting verversen</string>
+    <string name="action_retry">Opnieuw proberen</string>
+    <string name="action_plan_tonight">Nacht plannen</string>
+    <string name="action_alerts">Meldingen</string>
+    <string name="action_expand">Meer tonen</string>
+    <string name="action_collapse">Minder tonen</string>
+    <string name="action_learn_more">Wat betekent dit?</string>
+
+    <!-- kop -->
+    <string name="location_unknown">Onbekende locatie</string>
+    <string name="coordinates_a11y">Locatie %1$s</string>
+    <string name="astro_dark">Astronomische duisternis</string>
+    <string name="astro_dark_a11y">Astronomische duisternis van %1$s tot %2$s</string>
+    <string name="astro_dark_none">Vannacht geen astronomische duisternis</string>
+    <string name="astro_dark_none_detail">Op deze breedte en op deze datum blijft de Zon de hele nacht minder dan 18° onder de horizon. Het donkerst rond %1$s.</string>
+
+    <!-- oordeel -->
+    <string name="verdict_clear">Helder</string>
+    <string name="verdict_fair">Redelijk</string>
+    <string name="verdict_cloudy">Bewolkt</string>
+    <string name="verdict_socked_in">Dichtgetrokken</string>
+    <string name="verdict_heading">Vannacht</string>
+    <string name="verdict_summary">%1$d%% bewolking tijdens de duisternis</string>
+    <string name="verdict_summary_with_rain">%1$d%% bewolking tijdens de duisternis · %2$d%% kans op regen</string>
+    <string name="verdict_a11y">Vannacht wordt het %1$s</string>
+
+    <string name="best_window">Beste venster</string>
+    <string name="best_window_duration">%1$s – %2$s · %3$s</string>
+    <string name="best_window_none">Vannacht geen bruikbaar venster</string>
+    <string name="best_window_none_detail">Niets vannacht haalt het niveau om zinvol te waarnemen. De komende nachten hieronder laten zien wanneer het weer zou kunnen.</string>
+    <string name="best_window_score">%1$d van de 100</string>
+    <string name="best_window_a11y">Beste waarneemvenster van %1$s tot %2$s, kwaliteit %3$s</string>
+
+    <string name="window_quality_excellent">Uitstekend</string>
+    <string name="window_quality_good">Goed</string>
+    <string name="window_quality_mixed">Wisselend</string>
+    <string name="window_quality_poor">Slecht</string>
+    <string name="window_quality_unavailable">Niet beschikbaar</string>
+
+    <!-- de vier maten -->
+    <string name="conditions_during_darkness">Tijdens de duisternis</string>
+    <string name="conditions_right_now">Nu</string>
+
+    <string name="metric_cloud">Bewolking</string>
+    <string name="metric_seeing">Seeing</string>
+    <string name="metric_transparency">Transparantie</string>
+    <string name="metric_moon">Maan</string>
+    <string name="metric_wind">Wind</string>
+    <string name="metric_dew">Dauw</string>
+    <string name="metric_temperature">Temperatuur</string>
+    <string name="metric_humidity">Vochtigheid</string>
+
+    <string name="value_wind_kmh">%1$d km/u</string>
+    <string name="value_hours_minutes">%1$d u %2$d min</string>
+    <string name="value_minutes">%1$d min</string>
+
+    <string name="cloud_clear">Helder</string>
+    <string name="cloud_partly_cloudy">Half bewolkt</string>
+    <string name="cloud_cloudy">Bewolkt</string>
+    <string name="cloud_a11y">%1$d procent bewolking, %2$s</string>
+
+    <string name="seeing_poor">Slecht</string>
+    <string name="seeing_mediocre">Matig</string>
+    <string name="seeing_moderate">Redelijk</string>
+    <string name="seeing_good">Goed</string>
+    <string name="seeing_excellent">Uitstekend</string>
+    <string name="seeing_a11y">Seeing %1$d van 5, %2$s</string>
+    <string name="seeing_explainer">Hoe rustig de lucht is. Bij slechte seeing vervagen planeten en zijn dubbelsterren niet te scheiden, hoe helder de hemel ook is.</string>
+
+    <string name="transparency_poor">Slecht</string>
+    <string name="transparency_below_average">Onder gemiddeld</string>
+    <string name="transparency_average">Gemiddeld</string>
+    <string name="transparency_good">Goed</string>
+    <string name="transparency_excellent">Uitstekend</string>
+    <string name="transparency_a11y">Transparantie %1$d van 5, %2$s</string>
+    <string name="transparency_explainer">Hoeveel sterlicht doorkomt. Nevel en dun hoog bewolking laten een hemel achter die helder oogt maar zwakke sterrenstelsels verbergt.</string>
+    <string name="transparency_estimated">Geschat uit vochtigheid, zicht en hoge bewolking.</string>
+
+    <string name="dew_none">Onwaarschijnlijk</string>
+    <string name="dew_low">Mogelijk</string>
+    <string name="dew_moderate">Waarschijnlijk</string>
+    <string name="dew_high">Vrijwel zeker</string>
+    <string name="dew_spread">%1$.1f°C verschil</string>
+    <string name="dew_a11y">Dauw %1$s, verschil met het dauwpunt %2$.1f graden</string>
+    <string name="dew_advice_moderate">Dauw is waarschijnlijk — neem een dauwlint of dauwkap mee.</string>
+    <string name="dew_advice_high">De optiek zal beslaan. Vannacht is verwarming geen keuze.</string>
+    <string name="dew_explainer">Lucht dicht bij verzadiging zet dauw af op glas. In een heldere, windstille nacht koelt de optiek onder de luchttemperatuur en beslaat nog eerder.</string>
+
+    <string name="moon_impact_none">Geen hinder</string>
+    <string name="moon_impact_minor">Gering</string>
+    <string name="moon_impact_moderate">Merkbaar</string>
+    <string name="moon_impact_severe">Overstraalt de hemel</string>
+    <string name="moon_a11y">Maan voor %1$d procent verlicht, %2$s</string>
+    <string name="moon_down_all_night">De hele nacht onder de horizon</string>
+    <string name="moon_up_all_night">De hele nacht boven de horizon</string>
+    <string name="moon_dark_window">Zonder Maan %1$s – %2$s</string>
+    <string name="moon_dark_window_advice">Bewaar zwakke deep-sky-objecten voor %1$s – %2$s, wanneer de Maan onder is.</string>
+    <string name="moon_explainer">Een heldere Maan tilt de hemelachtergrond op en verbergt zwakke objecten. Haar hoogte telt net zo zwaar als haar fase.</string>
+
+    <string name="phase_new">Nieuwe maan</string>
+    <string name="phase_waxing_crescent">Wassende sikkel</string>
+    <string name="phase_first_quarter">Eerste kwartier</string>
+    <string name="phase_waxing_gibbous">Wassend gibbeus</string>
+    <string name="phase_full">Volle maan</string>
+    <string name="phase_waning_gibbous">Afnemend gibbeus</string>
+    <string name="phase_last_quarter">Laatste kwartier</string>
+    <string name="phase_waning_crescent">Afnemende sikkel</string>
+
+    <!-- uur voor uur -->
+    <string name="hourly_heading">Uur voor uur</string>
+    <string name="hourly_legend_dark">De gemarkeerde uren zijn astronomisch donker</string>
+    <string name="hourly_metric_cloud">Bewolking</string>
+    <string name="hourly_metric_transparency">Transparantie</string>
+    <string name="hourly_metric_seeing">Seeing</string>
+    <string name="hourly_selected">%1$s · %2$d%% bewolking · seeing %3$d/5 · transparantie %4$d/5</string>
+    <string name="hourly_bar_a11y">%1$s, %2$d procent bewolking, seeing %3$d van 5, transparantie %4$d van 5</string>
+    <string name="hourly_chart_a11y">Omstandigheden per uur van %1$s tot %2$s. Veeg om elk uur te horen.</string>
+    <string name="hourly_unavailable">Nog geen uurgegevens voor vannacht</string>
+    <string name="hour_now">Nu</string>
+
+    <!-- wolkenlagen -->
+    <string name="cloud_layers">Wolkenlagen</string>
+    <string name="cloud_layers_period">Om %1$s, midden in de duisternis</string>
+    <string name="cloud_high">Hoog · cirrus</string>
+    <string name="cloud_mid">Midden · alto</string>
+    <string name="cloud_low">Laag · cumulus</string>
+    <string name="cloud_layer_a11y">%1$s, %2$d procent</string>
+    <string name="cloud_layers_explainer">Op hoge bewolking moet je letten: cirrus is \'s nachts nauwelijks te zien en kost toch transparantie.</string>
+
+    <!-- komende nachten -->
+    <string name="outlook_heading">Komende nachten</string>
+    <string name="outlook_night_a11y">%1$s: %2$s, %3$d procent bewolking, Maan voor %4$d procent verlicht</string>
+    <string name="outlook_quality_good">Goed</string>
+    <string name="outlook_quality_mixed">Wisselend</string>
+    <string name="outlook_quality_poor">Slecht</string>
+    <string name="outlook_best_night">%1$s lijkt de beste · %2$d%% bewolking, Maan %3$d%%</string>
+    <string name="outlook_none_good">Geen heldere nacht in de verwachtingsperiode.</string>
+    <string name="outlook_moon">Maan %1$d%%</string>
+
+    <!-- bronnen -->
+    <string name="footer_updated">Bijgewerkt om %1$s</string>
+    <string name="footer_updated_never">Nog niet bijgewerkt</string>
+    <string name="footer_confidence">Betrouwbaarheid: %1$s</string>
+    <string name="footer_confidence_score">Betrouwbaarheid: %1$s (%2$d/100)</string>
+    <string name="confidence_high">Hoog</string>
+    <string name="confidence_moderate">Gemiddeld</string>
+    <string name="confidence_low">Laag</string>
+    <string name="confidence_unavailable">Niet beschikbaar</string>
+    <string name="confidence_single_model">Eén weermodel, dus dit meet de dekking van de gegevens — niet de overeenstemming tussen modellen.</string>
+    <string name="confidence_specialist_none">Er is geen gespecialiseerde seeing- of astronomiebron ingesteld.</string>
+    <string name="confidence_specialist_seeing">Er worden gespecialiseerde seeinggegevens gebruikt.</string>
+    <string name="confidence_specialist_astronomy">Er worden gespecialiseerde astronomiegegevens gebruikt.</string>
+    <string name="confidence_specialist_both">Er worden gespecialiseerde seeing- en astronomiegegevens gebruikt.</string>
+    <string name="footer_sources">Weer: Open-Meteo. Posities worden op dit toestel berekend.</string>
+
+    <!-- toestanden -->
+    <string name="loading_forecast">De hemel wordt gelezen…</string>
+    <string name="loading_forecast_detail">Duisternis, bewolking, seeing en Maan voor vannacht worden berekend.</string>
+    <string name="forecast_unavailable">Nog geen verwachting</string>
+    <string name="forecast_empty_detail">AstroWeather heeft je locatie en een verbinding nodig om de nacht te berekenen.</string>
+    <string name="cached_forecast_warning">De laatste verwachting wordt getoond — %1$s</string>
+    <string name="cached_forecast_age">%1$s geleden bijgewerkt</string>
+
+    <string name="error_no_connection">Geen internetverbinding</string>
+    <string name="error_location_permission">Locatietoestemming nodig</string>
+    <string name="error_location_unavailable">Kon geen locatie bepalen</string>
+    <string name="error_generic">Er ging iets mis bij het laden van de verwachting</string>
+
+    <!-- toestemmingen -->
+    <string name="permission_location_title">Je waarneemlocatie gebruiken?</string>
+    <string name="permission_location_body">AstroWeather heeft een locatie nodig om te berekenen wanneer het bij jou donker wordt, wat de hemel gaat doen en welke objecten boven de horizon staan. De coördinaten blijven op dit toestel, behalve bij het opvragen van de verwachting.</string>
+    <string name="permission_location_allow">Locatie toestaan</string>
+    <string name="permission_location_deny">Nu niet</string>
+    <string name="permission_location_required">Locatie nodig</string>
+    <string name="permission_notifications_title">Waarschuwen als het opklaart?</string>
+    <string name="permission_notifications_body">Eén rustige melding als er vannacht een helder venster opengaat. Nooit reclame.</string>
+    <string name="permission_notifications_allow">Meldingen inschakelen</string>
+    <string name="permission_denied_settings">De toestemming staat uit. Open de Android-instellingen om dit te wijzigen.</string>
+    <string name="action_open_system_settings">Android-instellingen openen</string>
+
+    <!-- eerste start -->
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_start">Beginnen met waarnemen</string>
+    <string name="onboarding_progress_a11y">Stap %1$d van %2$d</string>
+
+    <string name="onboarding_welcome_title">Helder is niet hetzelfde als goed</string>
+    <string name="onboarding_welcome_body">Een wolkeloze nacht kan alsnog waardeloos zijn: nevelige lucht verbergt zwakke sterrenstelsels, onrustige lucht vervaagt planeten, en dauw maakt de sessie vroeg af. AstroWeather toont die apart, voor de uren dat het echt donker is.</string>
+
+    <string name="onboarding_location_title">Waar waarneem je?</string>
+    <string name="onboarding_location_body">De tijden van duisternis, de stand van de Maan en de verwachting hangen allemaal af van waar je bent. AstroWeather gebruikt je locatie alleen daarvoor.</string>
+
+    <string name="onboarding_alerts_title">Alleen als het de moeite waard is</string>
+    <string name="onboarding_alerts_body">AstroWeather kan je waarschuwen als het vannacht opklaart, en zwijgt verder. Jij bepaalt op welke uren het iets mag zeggen.</string>
+    <string name="onboarding_alerts_enable">Waarschuw me bij heldere nachten</string>
+    <string name="onboarding_alerts_skip">Geen meldingen</string>
+
+    <string name="onboarding_equipment_title">Waarmee kijk je?</string>
+    <string name="onboarding_equipment_body">Dit stemt af welke objecten worden voorgesteld. Je kunt het altijd wijzigen, en overslaan mag.</string>
+
+    <!-- uitrusting -->
+    <string name="equipment_naked_eye">Met het blote oog</string>
+    <string name="equipment_naked_eye_detail">Sterrenbeelden, heldere planeten, meteorenzwermen</string>
+    <string name="equipment_binoculars">Verrekijker</string>
+    <string name="equipment_binoculars_detail">Ongeveer 50 mm · open sterrenhopen, de helderste Messiers</string>
+    <string name="equipment_small_telescope">Kleine telescoop</string>
+    <string name="equipment_small_telescope_detail">Tot 100 mm · Maan, planeten, heldere deep sky</string>
+    <string name="equipment_medium_telescope">Middelgrote telescoop</string>
+    <string name="equipment_medium_telescope_detail">100–200 mm · het grootste deel van de Messier-catalogus</string>
+    <string name="equipment_large_telescope">Grote telescoop</string>
+    <string name="equipment_large_telescope_detail">Meer dan 200 mm · zwakke sterrenstelsels en nevels</string>
+    <string name="equipment_custom">Exacte gegevens invoeren</string>
+    <string name="equipment_aperture">Diameter (mm)</string>
+    <string name="equipment_focal_length">Brandpuntsafstand (mm)</string>
+    <string name="equipment_limiting_magnitude">Grensmagnitude %1$.1f</string>
+    <string name="equipment_current">%1$d mm · %2$s</string>
+    <string name="equipment_not_set">Geen uitrusting ingesteld</string>
+    <string name="equipment_change">Wijzigen</string>
+    <string name="equipment_heading">Uitrusting</string>
+    <string name="equipment_eyepiece">Oculair (optioneel)</string>
+    <string name="equipment_focal_length_optional">Brandpuntsafstand (optioneel)</string>
+    <string name="equipment_limiting_magnitude_label">Grensmagnitude</string>
+    <string name="equipment_magnification">Vergroting</string>
+    <string name="equipment_summary">%1$d mm · %2$s · grensmagnitude %3$s</string>
+    <string name="equipment_focal_ratio_unknown">diafragmagetal onbekend</string>
+
+    <!-- instellingen -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_alerts_heading">Meldingen</string>
+    <string name="settings_alerts_blocked">Android blokkeert meldingen van AstroWeather.</string>
+    <string name="settings_alert_clear_sky">Heldere hemel vannacht</string>
+    <string name="settings_alert_clear_sky_detail">Als de duisternis vannacht helder genoeg lijkt</string>
+    <string name="settings_alert_good_seeing">Rustige lucht</string>
+    <string name="settings_alert_good_seeing_detail">Als de seeing goed genoeg is voor planeten en dubbelsterren</string>
+    <string name="settings_alert_iss">ISS-passages</string>
+    <string name="settings_alert_iss_detail">Heldere passages boven je locatie</string>
+    <string name="settings_alert_events">Gebeurtenissen en meteorenzwermen</string>
+    <string name="settings_alert_events_detail">Maxima van zwermen, verduisteringen, conjuncties</string>
+    <string name="settings_alert_new_moon">Week van nieuwe maan</string>
+    <string name="settings_alert_new_moon_detail">De donkerste nachten van de maand, vooraf</string>
+
+    <string name="settings_alert_threshold">Waarschuw me als de bewolking onder</string>
+    <string name="settings_quiet_hours">Stille uren</string>
+    <string name="settings_quiet_hours_detail">Geen meldingen tussen deze tijden</string>
+    <string name="settings_quiet_hours_off">Uit</string>
+
+    <string name="settings_appearance_heading">Weergave</string>
+    <string name="settings_field_mode">Rode veldmodus</string>
+    <string name="settings_field_mode_detail">Gedempt rood palet dat je donkeradaptatie spaart</string>
+    <string name="settings_keep_screen_on">Scherm aan houden</string>
+    <string name="settings_keep_screen_on_detail">Handig bij de telescoop; kost accu</string>
+
+    <string name="settings_language_heading">Taal</string>
+    <string name="settings_language">Taal van de app</string>
+    <string name="settings_language_system">Zoals het toestel</string>
+
+    <string name="settings_units_heading">Eenheden</string>
+    <string name="settings_temperature_unit">Temperatuur</string>
+    <string name="settings_unit_celsius">Celsius</string>
+    <string name="settings_unit_fahrenheit">Fahrenheit</string>
+    <string name="settings_wind_unit">Windsnelheid</string>
+
+    <string name="settings_site_heading">Nauwkeurigheid van de locatie</string>
+    <string name="settings_site_detail">Vertel AstroWeather wat je werkelijk zag, dan leert het hoe deze locatie van de verwachting afwijkt.</string>
+    <string name="settings_site_action">Noteren wat je zag</string>
+
+    <string name="settings_about_heading">Over</string>
+    <string name="settings_version">Versie %1$s</string>
+    <string name="settings_licenses">Opensourcelicenties</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_detail">Je locatie gaat naar de weerdienst om een verwachting op te halen en wordt nergens anders bewaard. Geen analytics en geen account.</string>
+
+    <!-- steun -->
+    <string name="support_heading">AstroWeather steunen</string>
+    <string name="support_body">AstroWeather is gratis en heeft geen reclame. Wil je toch bijdragen, dan kun je een korte advertentie bekijken — dat is de enige plek waar ooit reclame verschijnt, en alleen als je op deze knop drukt.</string>
+    <string name="support_watch_ad">Advertentie bekijken als steun</string>
+    <string name="support_loading">Laden…</string>
+    <string name="support_unavailable">Op dit moment is er geen advertentie beschikbaar. Probeer het later.</string>
+    <string name="support_not_configured">In deze versie is steun via advertenties niet ingeschakeld.</string>
+    <string name="support_thanks">Dank je — dat helpt echt.</string>
+    <string name="support_badge">Steunt de app</string>
+    <string name="support_consent_note">Deze keuze opent eerst Googles privacyopties voor advertenties.</string>
+    <string name="support_privacy_options">Privacyopties voor advertenties</string>
+
+    <!-- plan -->
+    <string name="plan_title">Plan</string>
+    <string name="plan_journal">Logboek</string>
+    <string name="plan_computing">Berekenen wat er vannacht te zien is…</string>
+    <string name="plan_refining">Objecten ordenen voor jouw uitrusting…</string>
+    <string name="plan_recommended">De moeite waard vannacht</string>
+    <string name="plan_regenerate">Andere objecten voorstellen</string>
+    <string name="plan_no_objects">Met deze uitrusting komt er vannacht niets waarneembaars boven de horizon.</string>
+    <string name="plan_offline_note">Op dit toestel berekend — de online verfijning was niet beschikbaar.</string>
+    <string name="plan_events">Vannacht gebeurt er</string>
+    <string name="plan_conditions_footer">Seeing %1$d/5 · %2$d%% bewolking · Maan %3$d%% · donker %4$s–%5$s</string>
+    <string name="plan_generated_at">Gepland om %1$s</string>
+    <string name="plan_sources">Op dit toestel gepland · weer van Open-Meteo</string>
+    <string name="plan_updated">Bijgewerkt om %1$s</string>
+    <string name="plan_hours">%1$.1f u</string>
+    <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_object_a11y">%1$s, prioriteit %2$s, het best om %3$s, hoogste stand %4$d graden. %5$s</string>
+    <string name="plan_priority_high">hoog</string>
+    <string name="plan_priority_medium">gemiddeld</string>
+    <string name="plan_priority_low">laag</string>
+
+    <!-- logboek -->
+    <string name="journal_title">Waarneemlogboek</string>
+    <string name="journal_empty">Nog geen sessies genoteerd.</string>
+    <string name="journal_empty_detail">Noteren wat je werkelijk zag is wat AstroWeather over jouw locatie leert.</string>
+    <string name="journal_new">Sessie noteren</string>
+    <string name="journal_edit">Notitie bewerken</string>
+    <string name="journal_default_title">Waarneemsessie · %1$s</string>
+    <string name="journal_field_title">Titel</string>
+    <string name="journal_field_notes">Notities</string>
+    <string name="journal_snapshot">Verwachting die nacht: %1$d%% bewolking, seeing %2$d/5, venster %3$s–%4$s</string>
+    <string name="journal_delete">Notitie verwijderen</string>
+    <string name="journal_saved">Notitie opgeslagen</string>
+    <string name="journal_targets">Objecten: %1$s</string>
+
+    <!-- locatiekalibratie -->
+    <string name="calibration_title">Wat zag je werkelijk?</string>
+    <string name="calibration_body">Dit met de verwachting vergelijken leert AstroWeather hoe jouw locatie zich gedraagt. De notities blijven op dit toestel.</string>
+    <string name="calibration_cloud">Bewolking die je zag</string>
+    <string name="calibration_seeing">Seeing die je had</string>
+    <string name="calibration_submit">Notitie opslaan</string>
+    <string name="calibration_saved">Opgeslagen. Toekomstige verwachtingen voor deze locatie worden bijgesteld.</string>
+    <string name="calibration_correction_cloud">Bewolking bijgesteld met %1$+d%%</string>
+    <string name="calibration_correction_seeing">Seeing bijgesteld met %1$+.1f</string>
+    <string name="calibration_cloud_value">%1$d%% bewolking</string>
+    <string name="calibration_seeing_value">Seeing %1$d/5</string>
+    <string name="calibration_forecast_was">De verwachting gaf %1$d%% bewolking, seeing %2$d/5</string>
+    <string name="calibration_learned_heading">Geleerd voor deze locatie</string>
+    <string name="calibration_recent_heading">Recente notities</string>
+    <string name="calibration_observed_cloud">Bewolking die je zag: %1$d%%</string>
+    <string name="calibration_observed_seeing">Seeing die je had: %1$d/5</string>
+    <string name="calibration_note">Notitie (optioneel)</string>
+    <string name="calibration_correction_summary">%1$d notities · bewolking %2$s%% · seeing %3$s</string>
+
+    <!-- objecten -->
+    <string name="objects_title">Objecten</string>
+    <string name="objects_search_hint">Zoek een ster, planeet of catalogusnummer</string>
+    <string name="objects_search_clear">Zoekopdracht wissen</string>
+    <string name="objects_recent">Recent</string>
+    <string name="objects_no_results">Niets gevonden voor „%1$s”</string>
+    <string name="objects_point_telescope">Wijs me de weg</string>
+    <string name="objects_altitude">Hoogte</string>
+    <string name="objects_azimuth">Azimut</string>
+    <string name="objects_transit">Hoogst om</string>
+    <string name="objects_rises">Komt op</string>
+    <string name="objects_sets">Gaat onder</string>
+    <string name="objects_magnitude">Magnitude %1$.1f</string>
+    <string name="objects_below_horizon">Onder de horizon</string>
+    <string name="objects_circumpolar">Gaat nooit onder</string>
+    <string name="objects_never_rises">Komt hier nooit op</string>
+    <string name="objects_tonight_window">Vannacht zichtbaar %1$s – %2$s</string>
+    <string name="objects_details">Details</string>
+    <string name="objects_alt_short">Hgt.</string>
+    <string name="objects_az_short">Az.</string>
+    <string name="objects_rise_short">Op</string>
+    <string name="objects_set_short">Onder</string>
+    <string name="objects_search_a11y">Astronomische objecten zoeken</string>
+    <string name="objects_solar_system">Zonnestelsel</string>
+    <string name="objects_tonight_window_heading">Vannacht zichtbaar</string>
+    <string name="objects_not_visible">Vannacht niet zichtbaar</string>
+    <string name="objects_transit_heading">Culminatie</string>
+    <string name="objects_max_altitude">Hoogste stand</string>
+    <string name="objects_phase_angle">Fasehoek %1$.1f°</string>
+    <string name="objects_distance_ly">%1$.1f lichtjaar</string>
+    <string name="objects_angular_size">%1$.1f boogseconden</string>
+    <string name="objects_constellation">In %1$s</string>
+    <string name="objects_searching">Zoeken…</string>
+
+    <!-- aanwijzer -->
+    <string name="pointer_title">Doel: %1$s</string>
+    <string name="pointer_calibrate">Kalibreren</string>
+    <string name="pointer_interference">Magnetische storing — ga weg bij metaal en stroomkabels</string>
+    <string name="pointer_on_target">Op het doel</string>
+    <string name="pointer_error_readout">Afwijking %1$.1f°</string>
+    <string name="pointer_move_up">Omhoog</string>
+    <string name="pointer_move_down">Omlaag</string>
+    <string name="pointer_move_left">Naar links draaien</string>
+    <string name="pointer_move_right">Naar rechts draaien</string>
+    <string name="pointer_sound">Geluidsbegeleiding</string>
+    <string name="pointer_no_compass">Dit toestel heeft geen kompas, dus richten is niet beschikbaar.</string>
+    <string name="pointer_altitude_error">Hoogte wijkt %1$.1f° af</string>
+    <string name="pointer_azimuth_error">Azimut wijkt %1$.1f° af</string>
+    <string name="pointer_accuracy_low">Het kompas is onnauwkeurig — beweeg de telefoon in een acht.</string>
+    <string name="pointer_title_short">Aanwijzer</string>
+    <string name="pointer_target">Doel</string>
+    <string name="pointer_phone">Telefoon</string>
+    <string name="pointer_az_alt">Az. %1$.1f°  Hgt. %2$.1f°</string>
+    <string name="pointer_calibration_heading">Kalibratie</string>
+    <string name="pointer_calibration_body">Richt de telefoon op een ster die je herkent en tik hem hieronder aan.</string>
+    <string name="pointer_clear_calibration">Kalibratie wissen</string>
+    <string name="pointer_total_error">Totale afwijking</string>
+    <string name="pointer_error_a11y">Totale richtafwijking %1$s. Azimut %2$s. Hoogte %3$s.</string>
+    <string name="pointer_arrow_a11y">Richthulp. Volg de pijl om de telescoop op het doel te brengen.</string>
+    <string name="pointer_az_short">Az.</string>
+    <string name="pointer_alt_short">Hgt.</string>
+
+    <!-- meldingen -->
+    <string name="channel_conditions">Hemelomstandigheden</string>
+    <string name="channel_conditions_detail">Heldere hemel en rustige lucht vannacht</string>
+    <string name="channel_events">Gebeurtenissen</string>
+    <string name="channel_events_detail">Meteorenzwermen, verduisteringen, ISS-passages</string>
+    <string name="channel_reminders">Herinneringen</string>
+    <string name="channel_reminders_detail">Week van nieuwe maan en andere planningsnotities</string>
+
+    <string name="notif_clear_sky_title">Vannacht helder</string>
+    <string name="notif_clear_sky_body">%1$d%% bewolking tijdens de duisternis, %2$s – %3$s. Seeing %4$d/5.</string>
+    <string name="notif_good_seeing_title">Vannacht rustige lucht</string>
+    <string name="notif_good_seeing_body">Seeing %1$d/5 — een nacht voor planeten en dubbelsterren.</string>
+    <string name="notif_window_opening_title">Helder venster over %1$s</string>
+    <string name="notif_window_opening_body">%1$s – %2$s lijkt het beste van de nacht.</string>
+    <string name="notif_iss_title">ISS-passage vannacht</string>
+    <string name="notif_iss_body">Zichtbaar om %1$s gedurende %2$d seconden, tot %3$d° hoog.</string>
+    <string name="notif_shower_title">Maximum van de %1$s vannacht</string>
+    <string name="notif_shower_body">Tot %1$d meteoren per uur na middernacht. Maan %2$d%%.</string>
+    <string name="notif_new_moon_title">Nieuwe maan deze week</string>
+    <string name="notif_new_moon_body">De donkerste nachten van de maand. De moeite waard om iets te plannen.</string>
+    <string name="notif_action_open">Nacht openen</string>
+    <string name="notif_action_mute_tonight">Vannacht niet</string>
+
+    <!-- widget -->
+    <string name="widget_description">De nacht in één oogopslag: oordeel, duisternisvenster en de cijfers die ertoe doen.</string>
+    <string name="widget_title">Vannacht</string>
+    <string name="widget_no_data">Open AstroWeather om de nacht te laden</string>
+    <string name="widget_dark_starts_in">Donker over %1$s</string>
+    <string name="widget_dark_now">Nu donker</string>
+    <string name="widget_window_in">Beste venster over %1$s</string>
+    <string name="widget_window_now">Nu het beste venster</string>
+    <string name="widget_refresh">Verversen</string>
+
+    <!-- meervouden -->
+    <plurals name="settings_site_samples">
+        <item quantity="one">Afgestemd op %1$d notitie</item>
+        <item quantity="other">Afgestemd op %1$d notities</item>
+    </plurals>
+    <plurals name="support_count">
+        <item quantity="one">Je hebt %1$d keer gesteund</item>
+        <item quantity="other">Je hebt %1$d keer gesteund</item>
+    </plurals>
+    <plurals name="calibration_samples">
+        <item quantity="one">Op basis van %1$d notitie van deze locatie</item>
+        <item quantity="other">Op basis van %1$d notities van deze locatie</item>
+    </plurals>
+    <plurals name="outlook_nights">
+        <item quantity="one">Komende %1$d nacht</item>
+        <item quantity="other">Komende %1$d nachten</item>
+    </plurals>
+</resources>
