@@ -203,7 +203,12 @@ class TonightViewModel(application: Application) : AndroidViewModel(application)
                         profile = profile,
                         latitude = lat,
                         longitude = lon,
-                        moonSetTime = moonSetStr
+                        moonSetTime = moonSetStr,
+                        // Written in English because the model follows English
+                        // instructions best; the prose it returns is the user's.
+                        languageName = java.util.Locale.getDefault()
+                            .getDisplayLanguage(java.util.Locale.ENGLISH)
+                            .ifBlank { "English" }
                     )
                 } catch (_: Exception) {
                     // Fallback to on-device scoring

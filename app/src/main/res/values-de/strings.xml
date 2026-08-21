@@ -320,6 +320,8 @@
     <string name="plan_updated">Aktualisiert %1$s</string>
     <string name="plan_hours">%1$.1f Std</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Auf diesem Gerät nach den Bedingungen der Nacht sortiert.</string>
+    <string name="plan_object_reason">Wertung %1$d · höchster Stand %2$d° · %3$d° vom Mond</string>
     <string name="plan_object_a11y">%1$s, Priorität %2$s, am besten um %3$s, höchster Stand %4$d Grad. %5$s</string>
     <string name="plan_priority_high">hoch</string>
     <string name="plan_priority_medium">mittel</string>

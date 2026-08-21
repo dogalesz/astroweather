@@ -156,7 +156,13 @@ fun TonightScreen(
                     }
 
                     // Summary card
-                    item { SummaryCard(summary = plan.summary) }
+                    item {
+                        SummaryCard(
+                            summary = plan.summary.ifBlank {
+                                stringResource(R.string.plan_fallback_summary)
+                            }
+                        )
+                    }
 
                     // Special events
                     if (plan.specialEvents.isNotEmpty()) {

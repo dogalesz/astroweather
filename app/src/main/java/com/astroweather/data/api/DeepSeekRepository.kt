@@ -11,13 +11,20 @@ class DeepSeekRepository(private val api: DeepSeekApi) {
 
     private val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
 
+    /**
+     * @param languageName the language to answer in, written in English
+     *   ("Hungarian"). The prompt itself stays in English because the model
+     *   follows English instructions more reliably, but the prose it returns is
+     *   shown to the user and so has to be in their language.
+     */
     suspend fun getPlan(
         candidates: List<CandidateObject>,
         conditions: ConditionsSnapshot,
         profile: TelescopeProfile,
         latitude: Double,
         longitude: Double,
-        moonSetTime: String?
+        moonSetTime: String?,
+        languageName: String = "English"
     ): SessionPlan {
         val candidatesJson = buildCandidatesJson(candidates)
 
@@ -30,7 +37,10 @@ class DeepSeekRepository(private val api: DeepSeekApi) {
 
         val userMessage = DeepSeekMessage(
             role = "user",
-            content = buildUserPrompt(candidates, candidatesJson, conditions, profile, latitude, longitude, moonSetTime)
+            content = buildUserPrompt(
+                candidates, candidatesJson, conditions, profile,
+                latitude, longitude, moonSetTime, languageName
+            )
         )
 
         val request = DeepSeekRequest(
@@ -73,7 +83,8 @@ class DeepSeekRepository(private val api: DeepSeekApi) {
         profile: TelescopeProfile,
         latitude: Double,
         longitude: Double,
-        moonSetTime: String?
+        moonSetTime: String?,
+        languageName: String
     ): String {
         val latDir = if (latitude >= 0) "N" else "S"
         val lonDir = if (longitude >= 0) "E" else "W"
@@ -97,6 +108,8 @@ Instructions:
 3. For each object write a reason of maximum 12 words explaining why it is recommended tonight.
 4. Flag any special events (oppositions, conjunctions, favorable elongations, seasonal peaks).
 5. Add a one-sentence overall session summary at the top.
+6. Write every reason and the summary in $languageName. Keep object names,
+   catalogue designations and numbers exactly as given.
 
 Return this exact JSON structure:
 {
@@ -157,19 +170,23 @@ Return this exact JSON structure:
             PlannedObject(
                 name = c.commonName ?: c.name,
                 type = c.type,
-                reason = "score ${String.format(Locale.ROOT, "%.0f", c.score)} — alt ${c.peakAltitudeDeg.toInt()}°, moon sep ${c.moonSeparationDeg.toInt()}°",
+                // Left blank on purpose: the UI words this from the numbers
+                // below, so an on-device plan is not English in a Hungarian app.
+                reason = "",
                 bestTime = c.peakTimeTonightUtc,
                 priority = when {
                     c.score >= 70 -> Priority.HIGH
                     c.score >= 50 -> Priority.MEDIUM
                     else -> Priority.LOW
                 },
-                peakAltitudeDeg = c.peakAltitudeDeg
+                peakAltitudeDeg = c.peakAltitudeDeg,
+                scorePercent = c.score.toInt().coerceIn(0, 100),
+                moonSeparationDeg = c.moonSeparationDeg.toInt().coerceIn(0, 180)
             )
         }
 
         return SessionPlan(
-            summary = "ai unavailable — showing scored candidates",
+            summary = "",
             specialEvents = emptyList(),
             objects = objects,
             generatedAt = ZonedDateTime.now(),

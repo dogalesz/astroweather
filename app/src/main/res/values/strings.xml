@@ -457,6 +457,8 @@
     <string name="plan_updated">Updated %1$s</string>
     <string name="plan_hours">%1$.1f h</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Ranked on this device from tonight\'s conditions.</string>
+    <string name="plan_object_reason">Score %1$d · highest %2$d° · %3$d° from the Moon</string>
     <string name="plan_object_a11y">%1$s, %2$s priority, best at %3$s, highest %4$d degrees. %5$s</string>
     <string name="plan_priority_high">high</string>
     <string name="plan_priority_medium">medium</string>

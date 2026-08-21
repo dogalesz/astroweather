@@ -320,6 +320,8 @@
     <string name="plan_updated">Actualizado a las %1$s</string>
     <string name="plan_hours">%1$.1f h</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Ordenado en este dispositivo según las condiciones de la noche.</string>
+    <string name="plan_object_reason">Puntuación %1$d · altura máxima %2$d° · a %3$d° de la Luna</string>
     <string name="plan_object_a11y">%1$s, prioridad %2$s, mejor a las %3$s, altura máxima %4$d grados. %5$s</string>
     <string name="plan_priority_high">alta</string>
     <string name="plan_priority_medium">media</string>

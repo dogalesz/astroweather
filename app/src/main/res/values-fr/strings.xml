@@ -320,6 +320,8 @@
     <string name="plan_updated">Mis à jour à %1$s</string>
     <string name="plan_hours">%1$.1f h</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Classé sur cet appareil d\'après les conditions de la nuit.</string>
+    <string name="plan_object_reason">Score %1$d · au plus haut %2$d° · à %3$d° de la Lune</string>
     <string name="plan_object_a11y">%1$s, priorité %2$s, au mieux à %3$s, hauteur maximale %4$d degrés. %5$s</string>
     <string name="plan_priority_high">haute</string>
     <string name="plan_priority_medium">moyenne</string>

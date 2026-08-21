@@ -37,13 +37,25 @@ fun ObjectPlanRow(
             Priority.LOW -> R.string.plan_priority_low
         }
     )
+    // An on-device plan leaves the reason blank so it can be worded here rather
+    // than arriving as English from the scorer.
+    val reason = if (obj.needsLocalisedReason) {
+        stringResource(
+            R.string.plan_object_reason,
+            obj.scorePercent,
+            obj.peakAltitudeDeg.toInt(),
+            obj.moonSeparationDeg
+        )
+    } else {
+        obj.reason
+    }
     val rowDescription = stringResource(
         R.string.plan_object_a11y,
         obj.name,
         priorityLabel,
         obj.bestTime,
         obj.peakAltitudeDeg.toInt(),
-        obj.reason
+        reason
     )
 
     Column(
@@ -96,7 +108,7 @@ fun ObjectPlanRow(
                     text = stringResource(
                         R.string.plan_object_summary,
                         obj.type.replace("_", " "),
-                        obj.reason
+                        reason
                     ),
                     style = SectionLabel.copy(fontSize = 11.sp, color = TextMuted, letterSpacing = 0.5.sp),
                     maxLines = 1

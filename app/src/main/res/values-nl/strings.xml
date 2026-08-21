@@ -320,6 +320,8 @@
     <string name="plan_updated">Bijgewerkt om %1$s</string>
     <string name="plan_hours">%1$.1f u</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Op dit toestel gerangschikt op de omstandigheden van vannacht.</string>
+    <string name="plan_object_reason">Score %1$d · hoogste stand %2$d° · %3$d° van de Maan</string>
     <string name="plan_object_a11y">%1$s, prioriteit %2$s, het best om %3$s, hoogste stand %4$d graden. %5$s</string>
     <string name="plan_priority_high">hoog</string>
     <string name="plan_priority_medium">gemiddeld</string>

@@ -320,6 +320,8 @@
     <string name="plan_updated">Frissítve: %1$s</string>
     <string name="plan_hours">%1$.1f ó</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">A készüléken rangsorolva a mai est körülményei alapján.</string>
+    <string name="plan_object_reason">Pontszám %1$d · legmagasabban %2$d° · %3$d°-ra a Holdtól</string>
     <string name="plan_object_a11y">%1$s, %2$s prioritás, legjobb ekkor: %3$s, legmagasabban %4$d fok. %5$s</string>
     <string name="plan_priority_high">magas</string>
     <string name="plan_priority_medium">közepes</string>

@@ -320,6 +320,8 @@
     <string name="plan_updated">Aktualizováno v %1$s</string>
     <string name="plan_hours">%1$.1f h</string>
     <string name="plan_object_summary">%1$s · %2$s</string>
+    <string name="plan_fallback_summary">Seřazeno na tomto zařízení podle podmínek této noci.</string>
+    <string name="plan_object_reason">Skóre %1$d · nejvýše %2$d° · %3$d° od Měsíce</string>
     <string name="plan_object_a11y">%1$s, priorita %2$s, nejlépe v %3$s, nejvýše %4$d stupňů. %5$s</string>
     <string name="plan_priority_high">vysoká</string>
     <string name="plan_priority_medium">střední</string>
